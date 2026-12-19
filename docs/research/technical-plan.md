@@ -2,7 +2,7 @@
 
 **Technical planning and architectural exploration · Owner review**
 
-Start here for the current analysis. The [initial research](README.md) and [experimental record](evidence.md) are preserved as historical evidence. Their technology recommendations are hypotheses. The separate approved Product Vision was unavailable in the supplied materials and repository. This document uses the owner’s stated product requirements from both rounds, with the latest clarifications taking precedence. Check the original before attributing further commitments to it.
+The [owner-approved Product Vision](../product-vision.md) establishes product direction. This plan explores implementation choices. The [initial study](README.md) and [experimental record](evidence.md) preserve earlier evidence. Their recommendations remain hypotheses. The [station study](graphics.md) follows the data-to-graphics relationship through editing, execution and selection.
 
 [Product](#1-product-and-technical-objectives) · [Capabilities](#2-technical-landscape) · [System](#3-how-a-work-operates) · [Workflows](#4-end-to-end-workflows) · [Alternatives](#5-architectural-alternatives) · [Graphics futures](#graphics-futures) · [Dependencies](#6-decision-dependencies) · [Reassessment](#7-what-survives-the-first-study) · [Validation](#8-research-sequence) · [Owner questions](#9-owner-decisions)
 
@@ -26,9 +26,9 @@ A text-only developer must be able to perform the first two jobs. A work therefo
 
 ### Commitments and scope
 
-The current direction gives equal standing to visual and textual authoring. The DSL covers dynamic visual expressions and simple interaction. Separate scripts in an established language provide advanced behavior. Fundamental 2D drawing, editing, animation and live visualization need to work together from the outset. Richer effects and eventual 2D/3D integration must remain plausible.
+The vision gives equal standing to visual and textual authoring. The document preserves structure and behavior references. DSL L1 expresses bindings, conversions and conditions. L2 connects values to visual properties, animation, events and simple local state. Custom scripts (L3) use an established language with explicit permissions and lifetimes. A blink interval belongs in the DSL. Equipment recovery, request retries and timeouts stay outside it. Fundamental 2D drawing, editing, animation and live visualization need to work together from the outset. Richer effects and eventual 2D/3D integration must remain plausible.
 
-Designer, Runtime, SDK and CLI name capabilities. Standalone use can be as small as a browser environment that supplies a surface, a work and simulated inputs. A third-party application can do the same with live resources. There is no assumed separate Player product or required delivery format. An ordinary work change must be loadable with the existing compatible host and Runtime. Preparing the revised work is allowed.
+Designer, Runtime, SDK and CLI name capabilities. Standalone use can be as small as a browser environment that supplies a surface, a work and simulated inputs. A third-party application can do the same with live resources. Standalone use requires neither Designer nor a separate playback product. No delivery format is prescribed. An ordinary work change must be loadable with the existing compatible host and Runtime. Preparing the revised work is allowed.
 
 DSJ owns visual meaning and interaction. Hosts or external services own site connectivity, identity, authorization, actual equipment operations and durable operational records. A host can delegate storage or resource lookup without transferring those responsibilities to the drawing. DSJ has no mandate for automation, business workflows, BI, reports, device administration, a marketplace or hosting. Browser use comes first. Native desktop is outside scope and mobile presentation is deferred.
 
@@ -255,6 +255,8 @@ These approaches can overlap. B can draw through native objects without making t
 
 ### Where the DSL and scripts fit
 
+Investigate compilation to the scripting language first, as requested in [the vision’s research questions](../product-vision.md#4-open-questions-for-technical-research). Compare against direct evaluation and prepared operations under the same loading restrictions. The vision leaves the outcome open.
+
 A small expression should produce the same observable result whichever architecture carries it. Consider a conditional that paints an unavailable level differently from a measured zero and evaluates a division only in the valid branch. Define that behavior once. Require a source diagnostic for invalid units, a clear result on zero denominator and no evaluation of an unselected expression branch and no resulting operation. Distinguish conservative static dependency discovery from actually evaluating a branch.
 
 | Execution strategy | Fit and attraction | Cost that could reverse the choice |
@@ -361,7 +363,7 @@ Arrows indicate information needed for a useful comparison. A two-way arrow mean
 
 ## 7. What survives the first study
 
-The [initial report](README.md) is useful as a source of counterexamples and candidate mechanisms. Its proposed stack, Player framing, delivery defaults and validation order have no decision status. No new benchmark was run for this plan.
+The [initial report](README.md) is useful as a source of counterexamples and candidate mechanisms. Its proposed stack, Player framing, delivery defaults and validation order have no decision status. The observations in this section refer to the first study. See the [follow-up measurements](graphics-evidence.md) for the hardware-backed investigation.
 
 | Prior proposal or finding | Need, assumption and evidence | Disposition and next comparison |
 |---|---|---|
@@ -371,7 +373,7 @@ The [initial report](README.md) is useful as a source of counterexamples and can
 | GPU effects and 3D deferred | A submitted Pixi circle establishes initialization only. Chromium reported software rendering. Neither acceleration nor the visual ceiling was tested. | **Reverse the investigation order.** Compare GPU vector and real-time scene routes immediately alongside established ones. Defer shipping advanced features until justified. |
 | JSONC source plus expressions | Structured text can help tools in B or C. [One token edit](evidence.md#source-editing-and-script-loading) preserved surrounding content. Duplicate names escaped syntax detection. | **Reconsider.** Compare native annotated artwork, structured source and compact domain text on nested edits, expressions, comments, rename and tool generation. Preserve valid input before deciding formatting guarantees. |
 | CodeMirror, Lezer and schema validation | A capable buffer, parsing and structural checks help text authors. No evidence that they solve semantic resolution or cross-file edits. | **Defer tools.** First exercise shared diagnostics, completion and inverse edits across visual, command-line and external clients. |
-| Fixed operations as the portable baseline | Browser tests under one restrictive policy blocked dynamically constructed functions, blob imports and Wasm compilation. An allowed external module loaded. This describes that page’s policy only. | **Reopen equally with compilation to the script language.** Test independent revised work loading, immediate preview and diagnostic parity under real host policies. Distinguish installed code from code supplied inside a work. |
+| Fixed operations as the portable baseline | Browser tests under one restrictive policy blocked dynamically constructed functions, blob imports and Wasm compilation. An allowed external module loaded. This describes that page’s policy only. | **Investigate compilation to the script language first, then compare.** Test independent revised work loading, immediate preview and diagnostic parity under real host policies. Distinguish installed code from code supplied inside a work. |
 | JavaScript extensions and optional QuickJS | One language engine could simplify authoring. The old layer trial does not prove isolation, work portability or acceptable resource use. | **Reconsider after trust requirements.** Compare installed callbacks, generated functions and constrained guest execution. Budget guest lifetime and cancellation explicitly. |
 | Local transitions, distinct facts and instance paths | [Prior source and threshold probes](evidence.md#previous-runtime-and-threshold-comparison) show an empty scene starting sources, startup coupling and 1,053 below-threshold results in 8,500 nominally equal pairs. [Earlier composition review](README.md#two-prs-with-different-decision-states) supplies scenarios, not passing behavior. | **Retain the failure tests.** Compare state mechanisms using the same traces. Numerical evidence justifies a conversion policy, not a universal rounding rule. |
 | React or Vue shell, Vite, framework wrappers | Useful for browser authoring if independent of work and host semantics. The first study supplied no cross-host editing proof. | **Defer.** Exercise keyboard, focus, text composition, save conflicts and mount/dispose inside a different host before choosing integration or UI tooling. |
@@ -380,7 +382,7 @@ The [initial report](README.md) is useful as a source of counterexamples and can
 
 ## 8. Research sequence
 
-The next investigation should compare complete paths through a small work. The experiments below are proposals for disposable validation. They authorize no implementation and create no permanent component boundaries. Use the same examples and expected outcomes across alternatives. Record where an approach prevents an author from doing something, even if execution is fast.
+The [graphics study](graphics.md) tests part of 3B and a narrow in-memory revision from step 1. The complete investigations below remain open. The experiments below are proposals for disposable validation. They authorize no implementation and create no permanent component boundaries. Use the same examples and expected outcomes across alternatives. Record where an approach prevents an author from doing something, even if execution is fast.
 
 ### First establish what a successful work must do
 

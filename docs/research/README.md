@@ -6,7 +6,7 @@
 
 **Validate a TypeScript browser kit with native SVG for editable 2D, a small expression compiler, and a framework-independent Player.** Use Canvas 2D as the performance challenger. Choose React for the Designer shell only if the team values its inspector and application UI ecosystem. A Vue shell would leave the important decisions intact. Keep the Player usable from a plain HTML page.
 
-**Status.** These are recommendations for investigation. The product interpretation follows section 4 of the owner’s research brief. The separately approved Product Vision was unavailable during research. This interpretation cannot substitute for the approved document. [New main at 6b78cc0](https://github.com/clinkzzzzzzzz/dsj/tree/6b78cc0fb0ff16c785a56f7fd20dd7b5bf0b10ed) contained only LICENSE. Reconcile this report with the full vision before accepting decisions. No production changes, architecture approval or field qualification are implied.
+**Historical scope.** This first study used the research brief before the owner committed the [Product Vision](../product-vision.md). Its stack and delivery suggestions record the original hypotheses. The vision defines independent work updates and standalone use without a separate Player product. Read the [technical plan](technical-plan.md) and [graphics study](graphics.md) for the subsequent reassessment. No production changes, architecture approval or field qualification are implied.
 
 | Decision worth making first | Evidence and consequence |
 |---|---|
@@ -289,7 +289,7 @@ For diagnosis, expose a selected mark's source range, resolved instance, input q
 
 These are invitations to test specific uncertainties. No repository structure, delivery schedule or production authorization follows.
 
-1. **Resolve the deployment envelope.** Review the missing vision, two actual host policies, representative artwork, local language fonts, a telemetry trace and one minimum machine. Agree on acceptable interaction latency, frame tails, memory and degradation. Without those inputs, there is no defensible maximum scene size.
+1. **Resolve the deployment envelope.** Review the [Product Vision](../product-vision.md), two actual host policies, representative artwork, local language fonts, a telemetry trace and one minimum machine. Agree on acceptable interaction latency, frame tails, memory and degradation. Without those inputs, there is no defensible maximum scene size.
 2. **Prove one source survives two authors.** Write a tank without Designer, drag an unrelated part, edit a formula, undo, reopen, then build and load offline. Check comments, omission, unknown fields, duplicate rejection, escaped spans and precise invalid-edit diagnostics. If common edits require reserialization, revisit the grammar.
 3. **Compare SVG and Canvas on the same demanding work.** Include curving pipes, masks, gradients, live labels, rotated text, high DPI, sparse and dense replay, concurrent pan and snapping. Record image differences and pointer latency on the owner's machines. If SVG misses targets after narrowing changes and Canvas passes, choose Canvas. If neither passes or shaders are mandatory, challenge with Pixi and a real custom effect.
 4. **Resolve execution policy.** Compare generated JS and fixed operations for the same small corpus under actual host headers. Include missing values, decimal thresholds, conditional reads and cyclic definitions. Test malformed or over-budget scripts separately. If no trusted code channel exists, keep portable works inert until isolation is demonstrated.
