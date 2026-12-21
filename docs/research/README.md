@@ -2,6 +2,8 @@
 
 20 December 2026 · Independent research for owner review
 
+**Latest graphics review** · [Two water works and the revised recommendation](water.md) · [Visual comparisons and measurements](water-evidence.md) · [Run the experiments](../../experiments/water/README.md)
+
 ## 1. Decision brief
 
 **Validate a TypeScript browser kit with native SVG for editable 2D, a small expression compiler, and a framework-independent Player.** Use Canvas 2D as the performance challenger. Choose React for the Designer shell only if the team values its inspector and application UI ecosystem. A Vue shell would leave the important decisions intact. Keep the Player usable from a plain HTML page.

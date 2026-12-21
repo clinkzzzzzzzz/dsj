@@ -1,0 +1,172 @@
+{
+  "canvas": {
+    "paths": 164,
+    "chars": 340,
+    "rotorPixels": [
+      1500,
+      0
+    ],
+    "edited": [
+      [
+        1147,
+        682
+      ],
+      [
+        1362,
+        561
+      ],
+      636,
+      294,
+      0.83,
+      "C",
+      0,
+      1380,
+      "B",
+      {
+        "text": "回流 / FT-02",
+        "note": "calibration pending"
+      }
+    ],
+    "changed": 0
+  },
+  "kit": {
+    "paths": 164,
+    "paragraphs": 107,
+    "wasmBytes": 134217728,
+    "chars": 338.84967041015625,
+    "rotorPixels": [
+      1547,
+      0
+    ],
+    "edited": [
+      [
+        1147,
+        682
+      ],
+      [
+        1362,
+        561
+      ],
+      636,
+      294,
+      0.83,
+      "C",
+      0,
+      1380,
+      "B",
+      {
+        "text": "回流 / FT-02",
+        "note": "calibration pending"
+      }
+    ],
+    "changed": 17952
+  },
+  "three": {
+    "calls": 466,
+    "geometries": 225,
+    "textures": 0,
+    "slots": 18,
+    "chars": 340,
+    "rotorPixels": [
+      1523,
+      0
+    ],
+    "hits": [
+      {
+        "id": "P-101",
+        "slot": 3
+      },
+      {
+        "id": "P-102",
+        "slot": 10
+      },
+      {
+        "id": "P-103",
+        "slot": 12
+      }
+    ],
+    "edited": [
+      [
+        1147,
+        682
+      ],
+      [
+        1362,
+        561
+      ],
+      636,
+      294,
+      0.83,
+      "C",
+      0,
+      1380,
+      "B",
+      {
+        "text": "回流 / FT-02",
+        "note": "calibration pending"
+      }
+    ],
+    "changed": 2845
+  },
+  "space": {
+    "hits": [
+      {
+        "yaw": 0,
+        "visible": {
+          "id": "Impeller"
+        },
+        "stack": [
+          "Impeller",
+          "Shaft",
+          "Casing"
+        ],
+        "rgb": [
+          225,
+          224,
+          187
+        ]
+      },
+      {
+        "yaw": 0.55,
+        "visible": {
+          "id": "Shaft"
+        },
+        "stack": [
+          "Shaft",
+          "Impeller",
+          "Casing"
+        ],
+        "rgb": [
+          184,
+          191,
+          168
+        ]
+      }
+    ],
+    "paths": 140,
+    "calls": 431,
+    "triangles": 185760,
+    "geometries": 201,
+    "textures": 18
+  },
+  "layer": {
+    "paths": 140,
+    "paragraphs": 45,
+    "wasmBytes": 134217728,
+    "calls": 431,
+    "triangles": 185760,
+    "geometries": 201,
+    "textures": 17,
+    "edited": {
+      "y": -0.4,
+      "gain": 1.3,
+      "paths": 140,
+      "paragraphs": 58,
+      "wasmBytes": 134217728,
+      "calls": 431,
+      "triangles": 186528,
+      "geometries": 201,
+      "textures": 18
+    }
+  }
+}

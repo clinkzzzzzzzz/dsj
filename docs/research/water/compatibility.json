@@ -1,0 +1,68 @@
+[
+  {
+    "engine": "chromium",
+    "browser": "153.0.8010.12",
+    "mode": "kit",
+    "failure": "CanvasKit needs WebGL2"
+  },
+  {
+    "engine": "chromium",
+    "browser": "153.0.8010.12",
+    "mode": "three",
+    "failure": "THREE.WebGLRenderer: Error creating WebGL context."
+  },
+  {
+    "engine": "chromium",
+    "browser": "153.0.8010.12",
+    "mode": "space",
+    "failure": "THREE.WebGLRenderer: Error creating WebGL context."
+  },
+  {
+    "engine": "chromium",
+    "browser": "153.0.8010.12",
+    "mode": "canvas",
+    "measurement": null,
+    "total": null,
+    "pressure": 0.27,
+    "flags": {
+      "paths": 161
+    },
+    "colors": 11193
+  },
+  {
+    "engine": "chromium",
+    "browser": "153.0.8010.12",
+    "mode": "reduced",
+    "measurement": null,
+    "total": null,
+    "pressure": 0.27,
+    "flags": {
+      "paths": 129
+    },
+    "colors": 2333
+  },
+  {
+    "engine": "firefox",
+    "browser": "155.0",
+    "mode": "canvas",
+    "measurement": null,
+    "total": null,
+    "pressure": 0.27,
+    "flags": {
+      "paths": 161
+    },
+    "colors": 10955
+  },
+  {
+    "engine": "firefox",
+    "browser": "155.0",
+    "mode": "reduced",
+    "measurement": null,
+    "total": null,
+    "pressure": 0.27,
+    "flags": {
+      "paths": 129
+    },
+    "colors": 2595
+  }
+]

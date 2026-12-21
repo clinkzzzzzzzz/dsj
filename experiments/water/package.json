@@ -1,0 +1,19 @@
+{
+  "name": "dsj-water-study",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test *.test.mjs",
+    "capture": "node capture.mjs",
+    "measure": "node measure.mjs"
+  },
+  "dependencies": {
+    "canvaskit-wasm": "0.42.0",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0",
+    "pngjs": "7.0.0"
+  }
+}

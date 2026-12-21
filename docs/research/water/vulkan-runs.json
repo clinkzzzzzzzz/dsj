@@ -1,0 +1,718 @@
+{
+  "browser": "153.0.8010.12",
+  "node": "v22.23.1",
+  "profile": "vulkan-runs",
+  "runs": [
+    {
+      "pass": 0,
+      "mode": "kit",
+      "load": "static",
+      "device": {
+        "renderer": "ANGLE (NVIDIA, Vulkan 1.4.354 (NVIDIA NVIDIA GeForce GTX 1660 SUPER (NVK TU116) (0x000021C4)), NVK)",
+        "samples": 4,
+        "timer": true,
+        "adapter": [
+          "nvidia",
+          "turing",
+          false
+        ]
+      },
+      "resources": {
+        "paths": 164,
+        "paragraphs": 107,
+        "wasmBytes": 134217728
+      },
+      "disjoint": false,
+      "memory": [
+        3.747,
+        17.101
+      ],
+      "callback": [
+        90,
+        16.7,
+        16.7,
+        16.8
+      ],
+      "long": 0,
+      "sync": null,
+      "gpu": null
+    },
+    {
+      "pass": 0,
+      "mode": "kit",
+      "load": "sparse",
+      "device": {
+        "renderer": "ANGLE (NVIDIA, Vulkan 1.4.354 (NVIDIA NVIDIA GeForce GTX 1660 SUPER (NVK TU116) (0x000021C4)), NVK)",
+        "samples": 4,
+        "timer": true,
+        "adapter": [
+          "nvidia",
+          "turing",
+          false
+        ]
+      },
+      "resources": {
+        "paths": 164,
+        "paragraphs": 111,
+        "wasmBytes": 134217728
+      },
+      "disjoint": false,
+      "memory": [
+        3.825,
+        17.101
+      ],
+      "callback": [
+        90,
+        16.7,
+        16.8,
+        16.8
+      ],
+      "long": 0,
+      "sync": [
+        9,
+        7.3,
+        10,
+        10
+      ],
+      "gpu": [
+        9,
+        3.94,
+        3.963,
+        3.963
+      ]
+    },
+    {
+      "pass": 0,
+      "mode": "kit",
+      "load": "dense",
+      "device": {
+        "renderer": "ANGLE (NVIDIA, Vulkan 1.4.354 (NVIDIA NVIDIA GeForce GTX 1660 SUPER (NVK TU116) (0x000021C4)), NVK)",
+        "samples": 4,
+        "timer": true,
+        "adapter": [
+          "nvidia",
+          "turing",
+          false
+        ]
+      },
+      "resources": {
+        "paths": 160,
+        "paragraphs": 191,
+        "wasmBytes": 134217728
+      },
+      "disjoint": false,
+      "memory": [
+        7.486,
+        17.101
+      ],
+      "callback": [
+        90,
+        16.7,
+        16.8,
+        16.8
+      ],
+      "long": 0,
+      "sync": [
+        90,
+        5.9,
+        11.1,
+        22.6
+      ],
+      "gpu": [
+        90,
+        3.82,
+        3.894,
+        5.18
+      ]
+    },
+    {
+      "pass": 0,
+      "mode": "kit",
+      "load": "edit",
+      "device": {
+        "renderer": "ANGLE (NVIDIA, Vulkan 1.4.354 (NVIDIA NVIDIA GeForce GTX 1660 SUPER (NVK TU116) (0x000021C4)), NVK)",
+        "samples": 4,
+        "timer": true,
+        "adapter": [
+          "nvidia",
+          "turing",
+          false
+        ]
+      },
+      "resources": {
+        "paths": 160,
+        "paragraphs": 191,
+        "wasmBytes": 134217728
+      },
+      "disjoint": false,
+      "memory": [
+        6.84,
+        17.101
+      ],
+      "callback": [
+        90,
+        16.7,
+        16.7,
+        16.8
+      ],
+      "long": 0,
+      "sync": [
+        90,
+        6,
+        11.2,
+        22.6
+      ],
+      "gpu": [
+        90,
+        1.747,
+        3.873,
+        3.938
+      ]
+    },
+    {
+      "pass": 0,
+      "mode": "kit",
+      "load": "repeat",
+      "device": {
+        "renderer": "ANGLE (NVIDIA, Vulkan 1.4.354 (NVIDIA NVIDIA GeForce GTX 1660 SUPER (NVK TU116) (0x000021C4)), NVK)",
+        "samples": 4,
+        "timer": true,
+        "adapter": [
+          "nvidia",
+          "turing",
+          false
+        ]
+      },
+      "resources": {
+        "paths": 34,
+        "paragraphs": 126,
+        "wasmBytes": 134217728
+      },
+      "disjoint": false,
+      "memory": [
+        10.979,
+        17.15
+      ],
+      "callback": [
+        90,
+        16.7,
+        33.4,
+        33.5
+      ],
+      "long": 0,
+      "sync": [
+        90,
+        21.4,
+        23.3,
+        31
+      ],
+      "gpu": [
+        90,
+        4.014,
+        4.049,
+        4.114
+      ]
+    },
+    {
+      "pass": 0,
+      "mode": "layer",
+      "load": "effects",
+      "device": {
+        "renderer": "ANGLE (NVIDIA, Vulkan 1.4.354 (NVIDIA NVIDIA GeForce GTX 1660 SUPER (NVK TU116) (0x000021C4)), NVK)",
+        "samples": 4,
+        "timer": true,
+        "adapter": [
+          "nvidia",
+          "turing",
+          false
+        ]
+      },
+      "resources": {
+        "paths": 140,
+        "paragraphs": 96,
+        "wasmBytes": 134217728,
+        "calls": 431,
+        "triangles": 185760,
+        "geometries": 201,
+        "textures": 18
+      },
+      "disjoint": false,
+      "memory": [
+        12.362,
+        23.242
+      ],
+      "callback": [
+        90,
+        16.7,
+        16.7,
+        16.8
+      ],
+      "long": 0,
+      "sync": [
+        90,
+        3.5,
+        6.1,
+        13
+      ],
+      "gpu": [
+        90,
+        2.316,
+        2.678,
+        2.9
+      ]
+    },
+    {
+      "pass": 1,
+      "mode": "layer",
+      "load": "effects",
+      "device": {
+        "renderer": "ANGLE (NVIDIA, Vulkan 1.4.354 (NVIDIA NVIDIA GeForce GTX 1660 SUPER (NVK TU116) (0x000021C4)), NVK)",
+        "samples": 4,
+        "timer": true,
+        "adapter": [
+          "nvidia",
+          "turing",
+          false
+        ]
+      },
+      "resources": {
+        "paths": 140,
+        "paragraphs": 96,
+        "wasmBytes": 134217728,
+        "calls": 431,
+        "triangles": 185760,
+        "geometries": 201,
+        "textures": 18
+      },
+      "disjoint": false,
+      "memory": [
+        12.498,
+        23.242
+      ],
+      "callback": [
+        90,
+        16.7,
+        16.8,
+        16.8
+      ],
+      "long": 0,
+      "sync": [
+        90,
+        3.5,
+        6,
+        13.1
+      ],
+      "gpu": [
+        90,
+        4.438,
+        4.655,
+        4.668
+      ]
+    },
+    {
+      "pass": 1,
+      "mode": "kit",
+      "load": "repeat",
+      "device": {
+        "renderer": "ANGLE (NVIDIA, Vulkan 1.4.354 (NVIDIA NVIDIA GeForce GTX 1660 SUPER (NVK TU116) (0x000021C4)), NVK)",
+        "samples": 4,
+        "timer": true,
+        "adapter": [
+          "nvidia",
+          "turing",
+          false
+        ]
+      },
+      "resources": {
+        "paths": 34,
+        "paragraphs": 126,
+        "wasmBytes": 134217728
+      },
+      "disjoint": false,
+      "memory": [
+        10.651,
+        17.15
+      ],
+      "callback": [
+        90,
+        16.7,
+        33.4,
+        33.4
+      ],
+      "long": 0,
+      "sync": [
+        90,
+        19.6,
+        21.9,
+        26.9
+      ],
+      "gpu": [
+        90,
+        1.075,
+        2.095,
+        2.104
+      ]
+    },
+    {
+      "pass": 1,
+      "mode": "kit",
+      "load": "edit",
+      "device": {
+        "renderer": "ANGLE (NVIDIA, Vulkan 1.4.354 (NVIDIA NVIDIA GeForce GTX 1660 SUPER (NVK TU116) (0x000021C4)), NVK)",
+        "samples": 4,
+        "timer": true,
+        "adapter": [
+          "nvidia",
+          "turing",
+          false
+        ]
+      },
+      "resources": {
+        "paths": 160,
+        "paragraphs": 191,
+        "wasmBytes": 134217728
+      },
+      "disjoint": false,
+      "memory": [
+        7.424,
+        17.101
+      ],
+      "callback": [
+        90,
+        16.7,
+        16.7,
+        16.8
+      ],
+      "long": 0,
+      "sync": [
+        90,
+        6.2,
+        11.3,
+        23.1
+      ],
+      "gpu": [
+        90,
+        1.778,
+        3.898,
+        5.298
+      ]
+    },
+    {
+      "pass": 1,
+      "mode": "kit",
+      "load": "dense",
+      "device": {
+        "renderer": "ANGLE (NVIDIA, Vulkan 1.4.354 (NVIDIA NVIDIA GeForce GTX 1660 SUPER (NVK TU116) (0x000021C4)), NVK)",
+        "samples": 4,
+        "timer": true,
+        "adapter": [
+          "nvidia",
+          "turing",
+          false
+        ]
+      },
+      "resources": {
+        "paths": 160,
+        "paragraphs": 191,
+        "wasmBytes": 134217728
+      },
+      "disjoint": false,
+      "memory": [
+        6.629,
+        17.101
+      ],
+      "callback": [
+        90,
+        16.7,
+        16.8,
+        16.8
+      ],
+      "long": 0,
+      "sync": [
+        90,
+        6.1,
+        11.4,
+        22.7
+      ],
+      "gpu": [
+        90,
+        1.735,
+        1.766,
+        3.868
+      ]
+    },
+    {
+      "pass": 1,
+      "mode": "kit",
+      "load": "sparse",
+      "device": {
+        "renderer": "ANGLE (NVIDIA, Vulkan 1.4.354 (NVIDIA NVIDIA GeForce GTX 1660 SUPER (NVK TU116) (0x000021C4)), NVK)",
+        "samples": 4,
+        "timer": true,
+        "adapter": [
+          "nvidia",
+          "turing",
+          false
+        ]
+      },
+      "resources": {
+        "paths": 164,
+        "paragraphs": 111,
+        "wasmBytes": 134217728
+      },
+      "disjoint": false,
+      "memory": [
+        3.825,
+        17.101
+      ],
+      "callback": [
+        90,
+        16.7,
+        16.8,
+        16.8
+      ],
+      "long": 0,
+      "sync": [
+        9,
+        7.1,
+        10.4,
+        10.4
+      ],
+      "gpu": [
+        9,
+        3.897,
+        3.92,
+        3.92
+      ]
+    },
+    {
+      "pass": 1,
+      "mode": "kit",
+      "load": "static",
+      "device": {
+        "renderer": "ANGLE (NVIDIA, Vulkan 1.4.354 (NVIDIA NVIDIA GeForce GTX 1660 SUPER (NVK TU116) (0x000021C4)), NVK)",
+        "samples": 4,
+        "timer": true,
+        "adapter": [
+          "nvidia",
+          "turing",
+          false
+        ]
+      },
+      "resources": {
+        "paths": 164,
+        "paragraphs": 107,
+        "wasmBytes": 134217728
+      },
+      "disjoint": false,
+      "memory": [
+        3.747,
+        17.101
+      ],
+      "callback": [
+        90,
+        16.7,
+        16.7,
+        16.8
+      ],
+      "long": 0,
+      "sync": null,
+      "gpu": null
+    }
+  ],
+  "lifetime": {
+    "kit": {
+      "cycles": [
+        {
+          "ms": [
+            3.8,
+            182.3
+          ],
+          "diff": 0,
+          "heap": [
+            3.428,
+            17.101
+          ],
+          "resources": {
+            "paths": 158,
+            "paragraphs": 95,
+            "wasmBytes": 134217728
+          }
+        },
+        {
+          "ms": [
+            2,
+            188
+          ],
+          "diff": 0,
+          "heap": [
+            3.507,
+            17.101
+          ],
+          "resources": {
+            "paths": 158,
+            "paragraphs": 95,
+            "wasmBytes": 134217728
+          }
+        },
+        {
+          "ms": [
+            2,
+            161.5
+          ],
+          "diff": 0,
+          "heap": [
+            3.527,
+            17.101
+          ],
+          "resources": {
+            "paths": 158,
+            "paragraphs": 95,
+            "wasmBytes": 161087488
+          }
+        },
+        {
+          "ms": [
+            2,
+            162.1
+          ],
+          "diff": 0,
+          "heap": [
+            3.574,
+            17.101
+          ],
+          "resources": {
+            "paths": 158,
+            "paragraphs": 95,
+            "wasmBytes": 161087488
+          }
+        },
+        {
+          "ms": [
+            1.9,
+            163.5
+          ],
+          "diff": 0,
+          "heap": [
+            3.61,
+            17.101
+          ],
+          "resources": {
+            "paths": 158,
+            "paragraphs": 95,
+            "wasmBytes": 193331200
+          }
+        },
+        {
+          "ms": [
+            1.7,
+            163.4
+          ],
+          "diff": 0,
+          "heap": [
+            3.615,
+            17.101
+          ],
+          "resources": {
+            "paths": 158,
+            "paragraphs": 95,
+            "wasmBytes": 231997440
+          }
+        }
+      ],
+      "withdrawn": true,
+      "afterLoss": 0
+    }
+  },
+  "latency": {
+    "kit": {
+      "data": [
+        [
+          70.18,
+          0
+        ],
+        [
+          84.365,
+          0
+        ],
+        [
+          70.847,
+          0
+        ],
+        [
+          72.221,
+          0
+        ],
+        [
+          75.011,
+          0
+        ],
+        [
+          79.322,
+          0
+        ],
+        [
+          78.572,
+          0
+        ],
+        [
+          75.321,
+          0
+        ]
+      ],
+      "pointer": [
+        [
+          0.4,
+          8.8
+        ],
+        [
+          0.1,
+          7.4
+        ],
+        [
+          0.1,
+          6.7
+        ],
+        [
+          0.2,
+          6.8
+        ],
+        [
+          0.2,
+          7.6
+        ],
+        [
+          0.2,
+          7
+        ],
+        [
+          0.2,
+          7.4
+        ],
+        [
+          0.2,
+          6.5
+        ]
+      ],
+      "separation": 17802
+    }
+  },
+  "features": {
+    "2d_canvas": "enabled",
+    "direct_rendering_display_compositor": "disabled_off_ok",
+    "gpu_compositing": "enabled",
+    "multiple_raster_threads": "enabled_on",
+    "opengl": "enabled_on",
+    "rasterization": "enabled",
+    "raw_draw": "disabled_off_ok",
+    "skia_graphite": "disabled_off",
+    "trees_in_viz": "disabled_off",
+    "video_decode": "enabled",
+    "video_encode": "disabled_software",
+    "vulkan": "enabled_on",
+    "webgl": "enabled",
+    "webgpu": "enabled",
+    "webgpu_on_vk_via_gl_interop": "disabled_off",
+    "webnn": "disabled_off"
+  }
+}

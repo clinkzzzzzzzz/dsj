@@ -1,0 +1,518 @@
+[
+  {
+    "width": 1200,
+    "height": 480,
+    "forceWebGL": true,
+    "kind": "basic",
+    "device": {
+      "renderer": "ANGLE (NVIDIA, Vulkan 1.4.354 (NVIDIA NVIDIA GeForce GTX 1660 SUPER (NVK TU116) (0x000021C4)), NVK)",
+      "backend": "WebGL2",
+      "adapter": null
+    },
+    "errors": [],
+    "samples": [
+      {
+        "lost": true,
+        "amber": 1124,
+        "green": 0,
+        "blue": 1116,
+        "background": 573428,
+        "expected": true
+      },
+      {
+        "lost": false,
+        "amber": 0,
+        "green": 1124,
+        "blue": 1120,
+        "background": 573448,
+        "expected": true
+      },
+      {
+        "lost": true,
+        "amber": 1124,
+        "green": 0,
+        "blue": 1116,
+        "background": 573428,
+        "expected": true
+      },
+      {
+        "lost": false,
+        "amber": 0,
+        "green": 1124,
+        "blue": 1120,
+        "background": 573448,
+        "expected": true
+      },
+      {
+        "lost": true,
+        "amber": 1124,
+        "green": 0,
+        "blue": 1116,
+        "background": 573428,
+        "expected": true
+      },
+      {
+        "lost": false,
+        "amber": 0,
+        "green": 1124,
+        "blue": 1120,
+        "background": 573448,
+        "expected": true
+      }
+    ]
+  },
+  {
+    "width": 1200,
+    "height": 480,
+    "forceWebGL": true,
+    "kind": "uniform",
+    "device": {
+      "renderer": "ANGLE (NVIDIA, Vulkan 1.4.354 (NVIDIA NVIDIA GeForce GTX 1660 SUPER (NVK TU116) (0x000021C4)), NVK)",
+      "backend": "WebGL2",
+      "adapter": null
+    },
+    "errors": [],
+    "samples": [
+      {
+        "lost": true,
+        "amber": 1124,
+        "green": 0,
+        "blue": 1116,
+        "background": 573428,
+        "expected": true
+      },
+      {
+        "lost": false,
+        "amber": 0,
+        "green": 1124,
+        "blue": 1120,
+        "background": 573448,
+        "expected": true
+      },
+      {
+        "lost": true,
+        "amber": 1124,
+        "green": 0,
+        "blue": 1116,
+        "background": 573428,
+        "expected": true
+      },
+      {
+        "lost": false,
+        "amber": 0,
+        "green": 1124,
+        "blue": 1120,
+        "background": 573448,
+        "expected": true
+      },
+      {
+        "lost": true,
+        "amber": 1124,
+        "green": 0,
+        "blue": 1116,
+        "background": 573428,
+        "expected": true
+      },
+      {
+        "lost": false,
+        "amber": 0,
+        "green": 1124,
+        "blue": 1120,
+        "background": 573448,
+        "expected": true
+      }
+    ]
+  },
+  {
+    "width": 1200,
+    "height": 480,
+    "forceWebGL": false,
+    "kind": "basic",
+    "device": {
+      "renderer": "ANGLE (NVIDIA, Vulkan 1.4.354 (NVIDIA NVIDIA GeForce GTX 1660 SUPER (NVK TU116) (0x000021C4)), NVK)",
+      "backend": "WebGPU",
+      "adapter": [
+        "nvidia",
+        "turing",
+        false
+      ]
+    },
+    "errors": [],
+    "samples": [
+      {
+        "lost": true,
+        "amber": 1116,
+        "green": 0,
+        "blue": 1124,
+        "background": 573428,
+        "expected": true
+      },
+      {
+        "lost": false,
+        "amber": 0,
+        "green": 1116,
+        "blue": 1112,
+        "background": 573424,
+        "expected": true
+      },
+      {
+        "lost": true,
+        "amber": 1116,
+        "green": 0,
+        "blue": 1124,
+        "background": 573428,
+        "expected": true
+      },
+      {
+        "lost": false,
+        "amber": 0,
+        "green": 1116,
+        "blue": 1112,
+        "background": 573424,
+        "expected": true
+      },
+      {
+        "lost": true,
+        "amber": 1116,
+        "green": 0,
+        "blue": 1124,
+        "background": 573428,
+        "expected": true
+      },
+      {
+        "lost": false,
+        "amber": 0,
+        "green": 1116,
+        "blue": 1112,
+        "background": 573424,
+        "expected": true
+      }
+    ],
+    "loss": "destroyed"
+  },
+  {
+    "width": 1200,
+    "height": 480,
+    "forceWebGL": false,
+    "kind": "uniform",
+    "device": {
+      "renderer": "ANGLE (NVIDIA, Vulkan 1.4.354 (NVIDIA NVIDIA GeForce GTX 1660 SUPER (NVK TU116) (0x000021C4)), NVK)",
+      "backend": "WebGPU",
+      "adapter": [
+        "nvidia",
+        "turing",
+        false
+      ]
+    },
+    "errors": [],
+    "samples": [
+      {
+        "lost": true,
+        "amber": 1116,
+        "green": 0,
+        "blue": 1124,
+        "background": 573428,
+        "expected": true
+      },
+      {
+        "lost": false,
+        "amber": 0,
+        "green": 1116,
+        "blue": 1112,
+        "background": 573424,
+        "expected": true
+      },
+      {
+        "lost": true,
+        "amber": 1116,
+        "green": 0,
+        "blue": 1124,
+        "background": 573428,
+        "expected": true
+      },
+      {
+        "lost": false,
+        "amber": 0,
+        "green": 1116,
+        "blue": 1112,
+        "background": 573424,
+        "expected": true
+      },
+      {
+        "lost": true,
+        "amber": 1116,
+        "green": 0,
+        "blue": 1124,
+        "background": 573428,
+        "expected": true
+      },
+      {
+        "lost": false,
+        "amber": 0,
+        "green": 1116,
+        "blue": 1112,
+        "background": 573424,
+        "expected": true
+      }
+    ],
+    "loss": "destroyed"
+  },
+  {
+    "width": 1280,
+    "height": 512,
+    "forceWebGL": true,
+    "kind": "basic",
+    "device": {
+      "renderer": "ANGLE (NVIDIA, Vulkan 1.4.354 (NVIDIA NVIDIA GeForce GTX 1660 SUPER (NVK TU116) (0x000021C4)), NVK)",
+      "backend": "WebGL2",
+      "adapter": null
+    },
+    "errors": [],
+    "samples": [
+      {
+        "lost": true,
+        "amber": 1124,
+        "green": 0,
+        "blue": 1116,
+        "background": 652788,
+        "expected": true
+      },
+      {
+        "lost": false,
+        "amber": 0,
+        "green": 1124,
+        "blue": 1120,
+        "background": 652808,
+        "expected": true
+      },
+      {
+        "lost": true,
+        "amber": 1124,
+        "green": 0,
+        "blue": 1116,
+        "background": 652788,
+        "expected": true
+      },
+      {
+        "lost": false,
+        "amber": 0,
+        "green": 1124,
+        "blue": 1120,
+        "background": 652808,
+        "expected": true
+      },
+      {
+        "lost": true,
+        "amber": 1124,
+        "green": 0,
+        "blue": 1116,
+        "background": 652788,
+        "expected": true
+      },
+      {
+        "lost": false,
+        "amber": 0,
+        "green": 1124,
+        "blue": 1120,
+        "background": 652808,
+        "expected": true
+      }
+    ]
+  },
+  {
+    "width": 1280,
+    "height": 512,
+    "forceWebGL": true,
+    "kind": "uniform",
+    "device": {
+      "renderer": "ANGLE (NVIDIA, Vulkan 1.4.354 (NVIDIA NVIDIA GeForce GTX 1660 SUPER (NVK TU116) (0x000021C4)), NVK)",
+      "backend": "WebGL2",
+      "adapter": null
+    },
+    "errors": [],
+    "samples": [
+      {
+        "lost": true,
+        "amber": 1124,
+        "green": 0,
+        "blue": 1116,
+        "background": 652788,
+        "expected": true
+      },
+      {
+        "lost": false,
+        "amber": 0,
+        "green": 1124,
+        "blue": 1120,
+        "background": 652808,
+        "expected": true
+      },
+      {
+        "lost": true,
+        "amber": 1124,
+        "green": 0,
+        "blue": 1116,
+        "background": 652788,
+        "expected": true
+      },
+      {
+        "lost": false,
+        "amber": 0,
+        "green": 1124,
+        "blue": 1120,
+        "background": 652808,
+        "expected": true
+      },
+      {
+        "lost": true,
+        "amber": 1124,
+        "green": 0,
+        "blue": 1116,
+        "background": 652788,
+        "expected": true
+      },
+      {
+        "lost": false,
+        "amber": 0,
+        "green": 1124,
+        "blue": 1120,
+        "background": 652808,
+        "expected": true
+      }
+    ]
+  },
+  {
+    "width": 1280,
+    "height": 512,
+    "forceWebGL": false,
+    "kind": "basic",
+    "device": {
+      "renderer": "ANGLE (NVIDIA, Vulkan 1.4.354 (NVIDIA NVIDIA GeForce GTX 1660 SUPER (NVK TU116) (0x000021C4)), NVK)",
+      "backend": "WebGPU",
+      "adapter": [
+        "nvidia",
+        "turing",
+        false
+      ]
+    },
+    "errors": [],
+    "samples": [
+      {
+        "lost": true,
+        "amber": 1116,
+        "green": 0,
+        "blue": 1124,
+        "background": 652788,
+        "expected": true
+      },
+      {
+        "lost": false,
+        "amber": 0,
+        "green": 1116,
+        "blue": 1112,
+        "background": 652784,
+        "expected": true
+      },
+      {
+        "lost": true,
+        "amber": 1116,
+        "green": 0,
+        "blue": 1124,
+        "background": 652788,
+        "expected": true
+      },
+      {
+        "lost": false,
+        "amber": 0,
+        "green": 1116,
+        "blue": 1112,
+        "background": 652784,
+        "expected": true
+      },
+      {
+        "lost": true,
+        "amber": 1116,
+        "green": 0,
+        "blue": 1124,
+        "background": 652788,
+        "expected": true
+      },
+      {
+        "lost": false,
+        "amber": 0,
+        "green": 1116,
+        "blue": 1112,
+        "background": 652784,
+        "expected": true
+      }
+    ],
+    "loss": "destroyed"
+  },
+  {
+    "width": 1280,
+    "height": 512,
+    "forceWebGL": false,
+    "kind": "uniform",
+    "device": {
+      "renderer": "ANGLE (NVIDIA, Vulkan 1.4.354 (NVIDIA NVIDIA GeForce GTX 1660 SUPER (NVK TU116) (0x000021C4)), NVK)",
+      "backend": "WebGPU",
+      "adapter": [
+        "nvidia",
+        "turing",
+        false
+      ]
+    },
+    "errors": [],
+    "samples": [
+      {
+        "lost": true,
+        "amber": 1116,
+        "green": 0,
+        "blue": 1124,
+        "background": 652788,
+        "expected": true
+      },
+      {
+        "lost": false,
+        "amber": 0,
+        "green": 1116,
+        "blue": 1112,
+        "background": 652784,
+        "expected": true
+      },
+      {
+        "lost": true,
+        "amber": 1116,
+        "green": 0,
+        "blue": 1124,
+        "background": 652788,
+        "expected": true
+      },
+      {
+        "lost": false,
+        "amber": 0,
+        "green": 1116,
+        "blue": 1112,
+        "background": 652784,
+        "expected": true
+      },
+      {
+        "lost": true,
+        "amber": 1116,
+        "green": 0,
+        "blue": 1124,
+        "background": 652788,
+        "expected": true
+      },
+      {
+        "lost": false,
+        "amber": 0,
+        "green": 1116,
+        "blue": 1112,
+        "background": 652784,
+        "expected": true
+      }
+    ],
+    "loss": "destroyed"
+  }
+]
