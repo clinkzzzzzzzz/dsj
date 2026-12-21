@@ -2,7 +2,10 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { channel, work, visual, readings, period } from './trace.mjs'
 import { flatten, dashes } from './curves.mjs'
-import { returnPath } from './plant.mjs'
+import { pen } from './drawing.mjs'
+import { instruments } from './instruments.mjs'
+import { currentField } from './flow.mjs'
+import { plant, returnPath } from './plant.mjs'
 
 test('measured zero, lost, recovered zero and reversal keep independent motion', () => {
   const w = work()
@@ -119,7 +122,76 @@ test('small property recipes match replay across a wrap and two recoveries', () 
       const values = Object.fromEntries(operations.map((op) => op(sample, 0.25)))
       for (const key of ['state', 'missing', 'rotor', 'alarm', 'open']) assert.equal(values[key], p[key])
       assert.ok(Math.abs(values.angle - p.angle) < 1e-9 && Math.abs(values.travel - p.travel) < 1e-9)
-      assert.equal(values.power, 0.16 + 1.6 * p.pressure)
+      assert.equal(values.power, p.pressure === null ? null : 0.16 + 1.6 * p.pressure)
     }
   }
+})
+
+function record(draw) {
+  const labels = [],
+    paths = []
+  draw(
+    pen({
+      path: (t, d) => paths.push([t, d]),
+      text: (_, x, y, text) => {
+        labels.push(text)
+        return text.length * 10
+      },
+      clip: (_, d, body) => body(),
+    }),
+  )
+  return { labels, paths }
+}
+
+test('XV-04 follows feedback through zero, reversal and independent outages', () => {
+  const w = work()
+  for (const [time, flow, state] of [
+    [3, '+10', '开'],
+    [4, '0', '开'],
+    [5, '0', '关'],
+    [7, '-10', '开'],
+    [8, '-16', '开'],
+    [9, '-10', '未知'],
+  ]) {
+    const v = visual(w, time)
+    const { labels, paths } = record((d) => plant(d, w, v))
+    assert.ok(labels.includes('XV-04  ' + state))
+    assert.ok(labels.includes(flow + ' m³/h'))
+    const arrow = paths.find(([t]) => t.x === 555 && t.y === 780)
+    assert.equal(arrow?.[0].a, flow === '0' ? undefined : Number(flow) > 0 ? Math.PI : 0)
+  }
+  const v = visual(w, 3)
+  v.bypass.value = null
+  const { labels } = record((d) => plant(d, w, v))
+  assert.ok(labels.includes('XV-04  开') && labels.includes('— m³/h'))
+})
+
+test('pressure loss withdraws only pressure cues, then valid zero and modulation recover', () => {
+  const w = work(),
+    field = currentField()
+  for (const t of [8, 9, 10, 11]) {
+    const v = visual(w, t),
+      p = v.pumps[0]
+    const { labels, paths } = record((d) => plant(d, w, v))
+    const panel = record((d) => instruments(d, v)).labels
+    const value = ['0.42', null, '0.00', '0.42'][t - 8]
+    assert.ok(labels.includes((value ?? '—') + ' MPa'))
+    assert.ok(panel.includes(value ?? '中断'))
+    assert.equal(
+      paths.some(([pos, d]) => pos.x === 908 && pos.y === 282 && d.startsWith('M0 -46L')),
+      value !== null,
+    )
+    const u = field.drive(p, w)
+    assert.equal(u.power.value, value === null ? 1 : 0.16 + 1.6 * Number(value))
+    assert.equal(u.beacon, value === null ? 0 : 5 * Number(value))
+    if (t === 9) {
+      assert.ok(panel.includes('-52') && panel.includes('-890'))
+      assert.equal(u.live.value, 1)
+      assert.ok(visual(w, t + 0.5).pumps[0].travel < p.travel)
+    }
+  }
+  const alarm = visual(w, 1)
+  alarm.pumps[1].pressure = null
+  const { labels } = record((d) => plant(d, w, alarm))
+  assert.ok(labels.includes('高压') && labels.includes('— MPa') && labels.includes('0.44 MPa'))
 })

@@ -32,19 +32,20 @@ function arrow(d, x, y, sign, color) {
     d.path('M-9 -9L9 0L-9 9L-5 0Z', color, paper, 1.6)
   })
 }
-function valve(d, x, y, tag, rate, ink) {
+function valve(d, x, y, tag, open) {
+  const ink = open === null ? lost : open ? mint : off
   d.at(x, y, 1, 0, () => {
-    const state = rate === null ? '未知' : rate === 0 ? '关' : '开'
+    const state = open === null ? '未知' : open === 0 ? '关' : '开'
     d.stroke(line(0, -12, 0, -27), mid, 5)
     d.path(rect(-17, -37, 34, 15, 4), ink, dark, 1.6)
     d.stroke(line(-12, -33, 12, -33), '#ffffff88', 2.4)
     for (const sign of [-1, 1]) {
-      d.path(`M0 0L${sign * 23} -16L${sign * 23} 16Z`, rate === 0 ? mid : paper, mid, 2.5)
+      d.path(`M0 0L${sign * 23} -16L${sign * 23} 16Z`, open === 0 ? mid : paper, mid, 2.5)
       d.path(`M0 0L${sign * 17} -8L${sign * 17} 8Z`, ink)
     }
     d.path(oval(0, 0, 6), white, mid, 2)
-    d.stroke(rate === 0 ? line(0, -3, 0, 3) : line(-3, 0, 3, 0), ink, 3)
-    d.text(0, 45, tag + '  ' + state, 16, rate === null ? lost : mid, 550, 'center')
+    if (open !== null) d.stroke(open === 0 ? line(0, -3, 0, 3) : line(-3, 0, 3, 0), ink, 3)
+    d.text(0, 45, tag + '  ' + state, 16, open === null ? lost : mid, 550, 'center')
   })
 }
 function gauge(d, x, y, p, t) {
@@ -61,12 +62,15 @@ function gauge(d, x, y, p, t) {
       const r = i % 3 === 0 ? 15 : 18
       d.stroke(line(c * r, -46 + s * r, c * 21, -46 + s * 21), i >= 10 ? warn : mid, i % 3 === 0 ? 2.5 : 1.4)
     }
-    const a = ((-210 + 300 * p.pressure) * Math.PI) / 180
-    d.stroke(line(0, -46, 17 * Math.cos(a), -46 + 17 * Math.sin(a)), ink, 3)
+    const available = Number.isFinite(p.pressure)
+    if (available) {
+      const a = ((-210 + 300 * p.pressure) * Math.PI) / 180
+      d.stroke(line(0, -46, 17 * Math.cos(a), -46 + 17 * Math.sin(a)), ink, 3)
+    }
     d.path(oval(0, -46, 4), ink)
     d.text(0, -31, 'PT', 10, mid, 700, 'center')
     d.path(rect(-57, 23, 114, 32, 8), p.alarm ? '#fce4d4' : '#e8eee7')
-    d.text(0, 46, p.pressure.toFixed(2) + ' MPa', 18, ink, 650, 'center')
+    d.text(0, 46, available ? p.pressure.toFixed(2) + ' MPa' : '— MPa', 18, available ? ink : lost, 650, 'center')
     if (p.alarm) {
       const r = 4 + 2 * Math.sin(6 * t)
       d.path(oval(39, -65, r + 5), '#bd46232d')
@@ -270,7 +274,7 @@ export function plant(d, w, v, selection) {
     arrow(d, 452, y, p.flow.value, p.ink)
     arrow(d, 819, y, p.flow.value, p.ink)
     pump(d, p, selection === p.id)
-    valve(d, 752, y, 'XV-0' + (i + 1), p.open, p.open === null ? lost : p.open ? mint : off)
+    valve(d, 752, y, 'XV-0' + (i + 1), p.open)
     gauge(d, 908, y, p, v.t)
   }
   for (const x of [404, 1010]) {
@@ -284,17 +288,21 @@ export function plant(d, w, v, selection) {
   meter(d, 1151, 470, total)
   tank(d, 195, 1, v.intake, v.t)
   tank(d, 1402, 2, v.storage, v.t)
-  valve(d, 1039, 780, 'XV-04', bypass.value, bypass.value === 0 ? off : bypass.value < 0 ? '#2474aa' : mint)
-  arrow(d, 555, 780, -bypass.value, bypass.value < 0 ? '#2474aa' : mint)
+  valve(d, 1039, 780, 'XV-04', v.bypassOpen)
+  if (bypass.value !== null) arrow(d, 555, 780, -bypass.value, bypass.value < 0 ? '#2474aa' : mint)
   d.path(rect(623, 759, 326, 42, 10), '#fffff9', pale, 2)
   d.text(641, 786, w.annotation.text, 17, mid, 600)
-  d.text(930, 787, (bypass.value > 0 ? '+' : '') + bypass.value + ' m³/h', 20, dark, 710, 'right')
+  const signed = bypass.value === null ? '—' : (bypass.value > 0 ? '+' : '') + bypass.value
+  d.text(930, 787, signed + ' m³/h', 20, dark, 710, 'right')
   d.stroke(line(50, 845, 1550, 845), pale, 2)
   const alerts = v.pumps.filter((p) => p.alarm).map((p) => p.id + '  出口压力高')
   for (const p of v.pumps) {
+    if (!Number.isFinite(p.pressure)) alerts.push(p.id + '  PT 中断')
     if (p.missing) alerts.push(p.id + '  流量中断')
     if (p.shaft.value === null) alerts.push(p.id + '  转速中断')
   }
+  if (v.bypassOpen === null) alerts.push('XV-04  未知')
+  if (bypass.value === null) alerts.push('FT-02  中断')
   if (v.storage.fill === null) alerts.push('TK-02  液位中断')
   d.path(oval(65, 872, 9), alerts.length ? warn : mint)
   d.text(65, 878, alerts.length ? '!' : 'i', 15, white, 700, 'center')

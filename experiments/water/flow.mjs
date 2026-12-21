@@ -1,5 +1,11 @@
 import * as T from 'three'
 
+// Keep flow legible at a fixed intensity when pressure modulation is unavailable.
+function pressureLighting(pressure, gain) {
+  if (!Number.isFinite(pressure)) return { power: gain, beacon: 0 }
+  return { power: gain * (0.16 + 1.6 * pressure), beacon: 5 * gain * pressure }
+}
+
 // A reusable specialist effect. The tube and filament sets share arc distance,
 // signed travel, pressure radiance and an explicit quality switch.
 export function currentField() {
@@ -101,11 +107,12 @@ export function currentField() {
   function drive(p, w) {
     uniforms.distanceMoved.value = p.travel * 0.012
     uniforms.live.value = p.missing || p.flow.value === 0 ? 0 : 1
-    uniforms.power.value = w.gain * (0.16 + 1.6 * p.pressure)
+    const lighting = pressureLighting(p.pressure, w.gain)
+    uniforms.power.value = lighting.power
     const dye = uniforms.dye.value.set(w.tint)
     if (p.flow.value < 0) dye.set('#688bfd')
     else dye.lerp(new T.Color('#32ffef'), 0.72)
-    return uniforms
+    return { ...uniforms, beacon: lighting.beacon }
   }
   return { pipe, build, drive }
 }

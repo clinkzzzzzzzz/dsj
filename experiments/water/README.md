@@ -72,3 +72,7 @@ node check.mjs
 [trace.mjs](trace.mjs) holds data, configuration and derived behavior. [study.test.mjs](study.test.mjs) checks it against small fixed property recipes. [plant.mjs](plant.mjs) combines reusable assemblies and hand-authored site geometry. [drawing.mjs](drawing.mjs), [skia.mjs](skia.mjs), [planar.mjs](planar.mjs) and [curves.mjs](curves.mjs) expose differences in drawing cost and responsibility. [spatial.mjs](spatial.mjs), [flow.mjs](flow.mjs) and [instruments.mjs](instruments.mjs) separate solid geometry, specialist effects and operational readings. [lab.mjs](lab.mjs) ties them to the controls and replay hooks.
 
 This is a trusted local sketch. Templates and artwork are functions. No generic document loader, imported artwork, multi-user editing, expression parser, live provider, command path, automatic session migration or production fault policy is supplied.
+
+### Review corrections
+
+The archived measurements and movies are from 53ba395. For the original replay use that revision. In the corrected trace, XV-04 stays open at 4 s and closes at 5 s with the same zero flow. At 9 s valve feedback is unknown despite a valid reverse flow. P-101 independently loses pressure at 9 s. The needle disappears, the pressure beacon turns off and the flow field uses fixed brightness while signed flow and RPM continue. At 10 s pressure is a measured zero.

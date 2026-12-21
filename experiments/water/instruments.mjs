@@ -84,7 +84,7 @@ export function instruments(d, v, anchors, selected) {
   const fields = [
     [56, '流量    /    FLOW', p.flow.value, 'm³/h', ink],
     [498, '轴速    /    SHAFT', p.shaft.value, 'rpm', gold],
-    [931, '压力    /    PRESSURE', p.pressure.toFixed(2), 'MPa', white],
+    [931, '压力    /    PRESSURE', Number.isFinite(p.pressure) ? p.pressure.toFixed(2) : null, 'MPa', white],
   ]
   for (const [x, name, value, unit, color] of fields) {
     d.text(x, 786, name, 17, fog, 560)

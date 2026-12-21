@@ -90,7 +90,7 @@ function render(time, load = 'normal', sample = 0) {
   if (selected || spatial) {
     const p = v.pumps.find((p) => p.id === current().id)
     $('info').textContent =
-      `${selected ?? p.id} · ${p.id} / flow ← ${p.bind} · ${p.flow.value ?? 'lost'} m³/h · ${p.shaft.key} · ${p.shaft.value ?? 'lost'} rpm · ${p.pressure} MPa · ${p.alarm ? 'alarm' : 'no alarm'}`
+      `${selected ?? p.id} · ${p.id} / flow ← ${p.bind} · ${p.flow.value ?? 'lost'} m³/h · ${p.shaft.key} · ${p.shaft.value ?? 'lost'} rpm · ${Number.isFinite(p.pressure) ? p.pressure : 'lost'} MPa · ${p.alarm ? 'alarm' : 'no alarm'}`
   } else $('info').textContent = ''
   return v
 }

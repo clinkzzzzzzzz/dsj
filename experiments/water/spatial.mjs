@@ -431,7 +431,7 @@ export function cutaway(canvas) {
       const u = field.drive(p, w)
       source.color.copy(u.dye.value)
       source.intensity = u.power.value * 3 * u.live.value
-      beacon.intensity = 5 * w.gain * p.pressure
+      beacon.intensity = u.beacon
       neon.color.copy(u.dye.value).multiplyScalar(2.3 * u.power.value * u.live.value)
       if (p.missing) neon.color.set('#cd8f4d')
       composer.render()
