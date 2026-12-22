@@ -1,0 +1,42 @@
+// Append to the Phase I water language fixture. Both right pumps read the same meter.
+component PumpStation {
+  input a: Train
+  input b: Train
+  input rightSpeed: rpm
+  event inspect
+
+  Branch left {
+    at: [73, 28]
+    line <- a
+    drive <- a.rpm
+    on inspect -> inspect
+  }
+  Branch right {
+    at: [73, 138]
+    line <- b
+    drive <- rightSpeed
+    on inspect -> inspect
+  }
+}
+
+work TreatmentPlant {
+  input north: Train
+  input middle: Train
+  input south: Train
+  event inspect
+
+  PumpStation east {
+    at: [ 20, 20]
+    a <- north
+    b <- middle
+    rightSpeed <- middle.rpm
+    on inspect -> inspect
+  }
+  PumpStation west {
+    at: [460, 20]
+    a <- south
+    b <- middle
+    rightSpeed <- middle.rpm
+    on inspect -> inspect
+  }
+}
