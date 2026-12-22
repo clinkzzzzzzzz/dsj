@@ -1,0 +1,107 @@
+[
+  {
+    "format": "jsonc",
+    "task": "create",
+    "promptHash": "98ea427d901786b8249403999aa8f6c4269c67d3c2045e28acd8fb1e2478cbff",
+    "end": true,
+    "answer": "```jsonc\n{\n  \"Meter\": {\n    \"inputs\": {\n      \"pressure\": \"MPa\"\n    },\n    \"objects\": [\n      {\n        \"type\": \"Text\",\n        \"id\": \"label\",\n        \"literal\": \"NO DATA\",\n        \"bind\": {\n          \"text\": \"show(pressure)\"\n        }\n      }\n    ]\n  }\n}\n```"
+  },
+  {
+    "format": "dsj",
+    "task": "create",
+    "promptHash": "428616fd599a01c4a1a0e2d68123cb1a3bc53d49fdef9fbb017185c12c1793ff",
+    "end": true,
+    "answer": "Type id {\n  property: \"pressure\"\n  property <- pressure\n}"
+  },
+  {
+    "format": "yaml",
+    "task": "create",
+    "promptHash": "a4f74f178d23c46e75d918c2a17f4f0f40dbc66a1bc47532fc1ac67b92d792b9",
+    "end": true,
+    "answer": "```yaml\nMeter:\n  kind: component\n  inputs:\n    pressure: MPa\n  objects:\n    - type: Text\n      id: label\n      literal: \"NO DATA\"\n      expression: show(pressure)\n      position: [12, 40]\n  wires:\n    - property: label\n      expression: show(pressure)\n```"
+  },
+  {
+    "format": "jsonc",
+    "task": "example",
+    "promptHash": "f891607aea11c6ad92ab30e9dffd301c5a319315a5122a2d0be933e545e67c2c",
+    "end": true,
+    "answer": "```jsonc\n{\n  \"Meter\": {\n    \"kind\": \"component\",\n    \"inputs\": {\"pressure\": \"MPa\"},\n    \"objects\": [\n      {\"type\": \"Text\", \"id\": \"label\", \"at\": [12, 40], \"missing\": \"NO DATA\",\n        \"bind\": {\"text\": \"show(pressure)\"}}\n    ]\n  }\n}\n```"
+  },
+  {
+    "format": "dsj",
+    "task": "example",
+    "promptHash": "9ee098ee4827f89bb373bad14b5fac378bb503cff8f2a2920b2c138e5cc3e400",
+    "end": true,
+    "answer": "component Meter {\n  input pressure: MPa\n  Text label {\n    at: [12, 40]\n    text <- show(pressure)\n    missing: \"NO DATA\"\n  }\n}"
+  },
+  {
+    "format": "yaml",
+    "task": "example",
+    "promptHash": "f15848cbd5dcd0250760dde1baa3e6dfec3b61b6e2081bc7125b8bc6a57d2c86",
+    "end": true,
+    "answer": "```yaml\nMeter:\n  kind: component\n  inputs: {\"pressure\": \"MPa\"}\n  objects:\n    - {type: \"Text\", id: \"label\", at: [12, 40], text: show(pressure), missing: \"NO DATA\"}\n  wires:\n    label.text: show(pressure)\n```"
+  },
+  {
+    "format": "jsonc",
+    "task": "edit",
+    "promptHash": "7b7006abbbd46826ae5f0f1bc459bb79ff32c24795e4d761f85560ba5fcd2fd9",
+    "end": true,
+    "answer": "```jsonc\n{\n  \"Station\": {\n    \"kind\": \"component\",\n    \"inputs\": {\"a\": \"Train\", \"b\": \"Train\", \"c\": \"Train\"},\n    \"events\": [\"inspect\"],\n    \"objects\": [\n      {\"type\": \"Path\", \"id\": \"header\", \"d\": \"M390 80 H398 V304 H390 Z\", \"fill\": \"#76958a\"},\n      {\"type\": \"Branch\", \"id\": \"p1\", \"at\": [73, 28],\n        \"bind\": {\"line\": \"a\", \"drive\": \"a.rpm\"}, \"on\": {\"inspect\": \"inspect\"}},\n      // Commission the middle shaft separately.\n      {\"type\": \"Branch\", \"id\": \"p2\", \"at\": [73, 138], \"ink\": \"#16658a\",\n        \"bind\": {\"line\": \"b\", \"drive\": \"b.rpm\"}, \"on\": {\"inspect\": \"inspect\"}},\n      {\"type\": \"Branch\", \"id\": \"p3\", \"at\": [73, 248],\n        \"bind\": {\"line\": \"c\", \"drive\": \"c.rpm\"}, \"on\": {\"inspect\": \"inspect\"}}\n    ]\n  }\n}\n```"
+  },
+  {
+    "format": "dsj",
+    "task": "edit",
+    "promptHash": "c06cbb6e45ef91b6017b1384eecfff30449e79ae2ab3e0db6be621945e3681ec",
+    "end": true,
+    "answer": "component Station {\n  input a: Train\n  input b: Train\n  input c: Train\n  event inspect\n\n  Path header {\n    d: \"M390 80 H398 V304 H390 Z\"\n    fill: \"#76958a\"\n  }\n  Branch p1 {\n    at: [73, 28]\n    line <- a\n    drive <- a.rpm\n    on inspect -> inspect\n  }\n  // Commission the middle shaft separately.\n  Branch p2 {\n    at: [73, 138]\n    line <- b\n    drive <- b.rpm\n    ink: \"#16658a\"\n    on inspect -> inspect\n  }\n  Branch p3 {\n    at: [73, 248]\n    line <- c\n    drive <- c.rpm\n    on inspect -> inspect\n  }\n}"
+  },
+  {
+    "format": "yaml",
+    "task": "edit",
+    "promptHash": "76a010e711c4495b42e7c0c79fa9b2528f8379ccc3e8dbf5c4db794f22431078",
+    "end": true,
+    "answer": "```yaml\nStation:\n  kind: component\n  inputs: {\"a\": \"Train\", \"b\": \"Train\", \"c\": \"Train\"}\n  events: [\"inspect\"]\n  objects:\n    - {type: \"Path\", id: \"header\", d: \"M390 80 H398 V304 H390 Z\", fill: \"#76958a\"}\n    - {type: \"Branch\", id: \"p1\", at: [73, 28]}\n    # Commission the middle shaft separately.\n    - {type: \"Branch\", id: \"p2\", at: [73, 138], ink: \"#16658a\"}\n    - {type: \"Branch\", id: \"p3\", at: [73, 248]}\n  wires:\n    p1.line: a\n    p1.drive: a.rpm\n    p2.line: b\n    p2.drive: b.rpm\n    p3.line: c\n    p3.drive: c.rpm\n  routes:\n    p1.inspect: inspect\n    p2.inspect: inspect\n    p3.inspect: inspect\n```"
+  },
+  {
+    "format": "jsonc",
+    "task": "repair",
+    "promptHash": "3f0c7e788c8a5ef07ebe430d0aca61dea40888e865ae9660420a1d4d3a20ac99",
+    "end": true,
+    "answer": "c.rpm"
+  },
+  {
+    "format": "dsj",
+    "task": "repair",
+    "promptHash": "ed77189391f9ff38d81ef2662e58af16d1b6ed008aead0a0922b06e7451a83bc",
+    "end": true,
+    "answer": "c.rpm"
+  },
+  {
+    "format": "yaml",
+    "task": "repair",
+    "promptHash": "57e5580f9ee2d2a685f595700faa4149157e4f74136d2d75c70ccb8dc6bb35b1",
+    "end": true,
+    "answer": "c.rpm"
+  },
+  {
+    "format": "jsonc",
+    "task": "diagnose",
+    "promptHash": "9da3ab47fe667370a587500d710935fa1377024fddf9532793d3bbf7e8bbe6b0",
+    "end": true,
+    "answer": "m3h"
+  },
+  {
+    "format": "dsj",
+    "task": "diagnose",
+    "promptHash": "2a170883251a3f8612cb1366bb112c74a6520e48da2a3fa7dc9e84c6dc4d701e",
+    "end": true,
+    "answer": "m3h"
+  },
+  {
+    "format": "yaml",
+    "task": "diagnose",
+    "promptHash": "5a22ab510b17b95afc8c2de05928858a238a59f4dbbf14ab8ad8d83638551ff2",
+    "end": true,
+    "answer": "100"
+  }
+]
