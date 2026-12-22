@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:d="urn:dsj:research"
+     viewBox="0 0 800 488" fill="#244c41" font-family="sans-serif" font-size="13">
+  <title>Water transfer · static authoring sheet</title>
+  <defs>
+    <g id="Tank" d:inputs="level:m³ high:m³" d:capacity="120" d:unit="m³" d:minExclusive="0"
+       d:fraction="clamp(level / capacity, 0, 1)" text-anchor="middle">
+      <path id="vessel" d="M8 24 Q8 8 24 8 H96 Q112 8 112 24 V123 L86 158 H34 L8 123 Z" fill="#e1ebe5"/>
+      <clipPath id="inside"><use href="#vessel"/></clipPath>
+      <rect id="liquid" x="8" y="8" width="104" height="150" fill="#3eaa87" clip-path="url(#inside)"
+            display="none" d:bottomFraction="fraction" d:missing="hide"/>
+      <text id="volume" x="60" y="185" d:text="format(level, '0.0 m³')">— m³</text>
+      <text id="limit" x="60" y="208" d:text="if(level >= high, 'HIGH', 'NORMAL')">LIMIT ?</text>
+    </g>
+
+    <g id="Pump" d:inputs="speed:rpm flow:m³/h running:bool fault:bool" d:events="inspect"
+       d:out="64 32" d:rotorInk="color">
+      <d:preview>
+        <d:sample speed="900" flow="0" running="true" fault="false"/>
+        <d:sample speed="-600" flow="-30" running="true" fault="true"/>
+        <d:sample speed="null" flow="12" running="false" fault="true"/>
+        <d:sample speed="0" flow="null" running="false" fault="null"/>
+      </d:preview>
+      <path id="housing" d="M32 4 A28 28 0 1 0 60 38 H64 V26 H60 Q57 4 32 4 Z"
+            fill="#e1ebe5" stroke="#28554a" stroke-width="2" d:activate="inspect"/>
+      <!-- Slow the displayed speed. Never infer shaft motion from the meter. -->
+      <g id="rotor" fill="currentColor" d:pivot="32 32" d:integrate="speed * 0.1" d:unit="deg/s" d:missing="hold">
+        <path d="M29 29 Q10 25 20 15 L35 29 Q39 10 49 20 L35 35 Q54 39 44 49 L29 35 Q25 54 15 44 Z"/>
+        <circle cx="32" cy="32" r="5"/>
+      </g>
+      <text id="speedReadout" x="76" y="14" d:text="format(speed, '0 rpm')">— rpm</text>
+      <text id="meter" x="76" y="78" d:text="format(flow, '+0 m³/h')">— m³/h</text>
+      <text id="motor" x="-10" y="82" d:text="if(running, 'RUN', 'STOP')">RUN ?</text>
+      <text id="trip" x="-10" y="98" d:text="if(fault, 'FAULT', 'OK')">FAULT ?</text>
+    </g>
+
+    <g id="Valve" d:inputs="open:bool">
+      <path id="body" d="M-18 -10 L18 10 V-10 L-18 10 Z" fill="#28554a"/>
+      <text id="position" text-anchor="middle" y="31" d:text="if(open, 'OPEN', 'SHUT')">?</text>
+    </g>
+
+    <linearGradient id="stream" d:effect="lab.current@1" d:requires="pathLight" d:fallback="signedArrows"
+                    d:gain="1" d:rate="flow * 1.2" d:pressureLoss="fixed">
+      <stop id="tint" stop-color="#318569"/>
+    </linearGradient>
+    <g id="Station" d:inputs="a:Train b:Train c:Train" d:events="inspect" color="#137856">
+      <metadata><d:note>Check speed with the commissioning team.</d:note></metadata>
+      <g fill="none" stroke-width="8" stroke-linecap="round">
+        <path id="header" d="M390 80 V300" stroke="#76958a"/>
+        <path id="line1" d="M137 60 C184 60 189 80 237 80 H390" d:from="p1.out"
+              stroke="url(#stream)" d:flow="a.flow" d:pressure="a.pressure"/>
+        <path id="line2" d="M137 170 C184 170 189 190 237 190 H390" d:from="p2.out"
+              stroke="url(#stream)" d:flow="b.flow" d:pressure="b.pressure"/>
+        <path id="line3" d="M137 280 C184 280 189 300 237 300 H390" d:from="p3.out"
+              stroke="url(#stream)" d:flow="c.flow" d:pressure="c.pressure"/>
+      </g>
+      <use id="p1" href="#Pump" x="73" y="28" d:inspect="inspect"
+           d:speed="a.rpm" d:flow="a.flow" d:running="a.run" d:fault="a.trip"/>
+      <use id="p2" href="#Pump" x="73" y="138" d:inspect="inspect"
+           d:speed="b.rpm" d:flow="b.flow" d:running="b.run" d:fault="b.trip"/>
+      <use id="p3" href="#Pump" x="73" y="248" d:inspect="inspect"
+           d:speed="c.rpm" d:flow="c.flow" d:running="c.run" d:fault="c.trip"/>
+      <use id="v1" href="#Valve" x="302" y="80" d:open="a.valveOpen"/>
+      <use id="v2" href="#Valve" x="302" y="190" d:open="b.valveOpen"/>
+      <use id="v3" href="#Valve" x="302" y="300" d:open="c.valveOpen"/>
+    </g>
+
+    <g id="Section" d:inputs="rpm:rpm flow:m³/h pressure:MPa" d:gain="1" d:gainRange="0 2"
+       d:outletY="1.13" d:outletRange="0.8 1.4">
+      <g id="cutaway" d:view="lab.centrifugal@2" d:model="lab.volute@7" d:camera="oblique"
+         d:requires="depth litTube" d:shaft="rpm" d:current="flow" d:light="pressure"
+         d:brightness="gain" d:outlet="outletY" d:keep="shaft rate pt">
+        <rect width="300" height="118" rx="8" fill="#e1ebe5"/>
+        <text x="150" y="64" text-anchor="middle">SECTION UNAVAILABLE</text>
+      </g>
+      <text id="shaft" x="0" y="144" d:text="format(rpm, '0 rpm')">— rpm</text>
+      <text id="rate" x="92" y="144" d:text="format(flow, '+0 m³/h')">— m³/h</text>
+      <text id="pt" x="202" y="144" d:text="format(pressure, '0.00 MPa')">— MPa</text>
+    </g>
+  </defs>
+
+  <d:type name="Train" fields="rpm:rpm flow:m³/h run:bool trip:bool valveOpen:bool pressure:MPa"/>
+  <rect width="100%" height="100%" fill="#fbfaf4"/>
+  <text x="40" y="34" font-weight="bold" font-size="18">Water transfer</text>
+  <text x="760" y="34" text-anchor="end">AUTHORING SHEET    /    NO LIVE INPUTS</text>
+  <g id="Review" d:inputs="north:Train middle:Train south:Train volume:m³ limit:m³" d:events="inspect">
+    <use id="transfer" href="#Station" x="20" y="60" d:inspect="inspect"
+         d:a="north" d:b="middle" d:c="south"/>
+    <use id="reserve" href="#Tank" x="552" y="50" d:level="volume" d:high="limit"/>
+    <use id="detail" href="#Section" x="462" y="292" d:gain="0.8"
+         d:rpm="north.rpm" d:flow="north.flow" d:pressure="north.pressure"/>
+  </g>
+</svg>

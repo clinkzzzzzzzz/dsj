@@ -2,6 +2,8 @@
 
 20 December 2026 · Independent research for owner review
 
+**Authoring research** · [What an author saves when a pump moves](authoring.md) · [Candidate documents and editing trials](../../experiments/authoring/README.md)
+
 **Latest graphics review** · [Two water works and the revised recommendation](water.md) · [Visual comparisons and measurements](water-evidence.md) · [Run the experiments](../../experiments/water/README.md)
 
 ## 1. Decision brief
