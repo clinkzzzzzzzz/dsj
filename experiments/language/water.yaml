@@ -1,0 +1,144 @@
+# Transfer station. The examples use local drawing units and measured volume.
+records:
+  Train: {"rpm": "rpm", "flow": "m3h", "run": "bool", "trip": "bool", "valveOpen": "bool", "pressure": "MPa"}
+definitions:
+  Tank:
+    kind: component
+    inputs: {"level": "m3", "high": "m3"}
+    options: {"capacity": {"type": "m3", "default": 120}}
+    values: {"fraction": {"type": "number", "expr": "clamp(level / capacity, 0, 1)"}}
+    objects:
+      - {type: "Path", id: "vessel", d: "M8 24 Q8 8 24 8 H96 Q112 8 112 24 V123 L86 158 H34 L8 123 Z", fill: "#e1ebe5"}
+      - {type: "Liquid", id: "liquid", bounds: [8, 8, 104, 150], clip: "vessel", fill: "#3eaa87"}
+      - {type: "Text", id: "volume", at: [26, 185], missing: "— m³"}
+      - {type: "Text", id: "limit", at: [26, 208], missing: "LIMIT ?"}
+    wires:
+      liquid.fraction: fraction
+      volume.text: show(level)
+      limit.text: choose(level >= high, 'HIGH', 'NORMAL')
+
+  Pump:
+    kind: component
+    inputs: {"speed": "rpm", "flow": "m3h", "running": "bool", "fault": "bool"}
+    options: {"ink": {"type": "color", "default": "#137856"}}
+    anchors: {"out": [64, 32]}
+    events: ["inspect"]
+    objects:
+      - {type: "Path", id: "housing", d: "M32 4 A28 28 0 1 0 60 38 H64 V26 H60 Q57 4 32 4 Z", fill: "#d4e6dc"}
+      # Slow the displayed speed. Never infer shaft motion from the meter.
+      - {type: "Wheel", id: "rotor", d: "M29 29 Q10 25 20 15 L35 29 Q39 10 49 20 L35 35 Q54 39 44 49 L29 35 Q25 54 15 44 Z", pivot: [32, 32]}
+      - {type: "Text", id: "speedReadout", at: [76, 14], missing: "— rpm"}
+      - {type: "Text", id: "meter", at: [102, 82], missing: "— m³/h"}
+      - {type: "Text", id: "motor", at: [-4, 82], missing: "RUN ?"}
+      - {type: "Text", id: "trip", at: [41, 82], missing: "FAULT ?"}
+    wires:
+      rotor.fill: ink
+      rotor.rate: spin(speed, 0.1)
+      speedReadout.text: show(speed)
+      meter.text: show(flow)
+      motor.text: choose(running, 'RUN', 'STOP')
+      trip.text: choose(fault, 'FAULT', 'OK')
+    routes:
+      housing.activate: inspect
+
+  Valve:
+    kind: component
+    inputs: {"open": "bool"}
+    objects:
+      - {type: "Path", id: "body", d: "M-18 -10 L18 10 V-10 L-18 10 Z", fill: "#28554a"}
+      - {type: "Text", id: "position", at: [-18, 31], missing: "?"}
+    wires:
+      position.text: choose(open, 'OPEN', 'SHUT')
+
+  Current:
+    kind: material
+    inputs: {"flow": "m3h", "pressure": "MPa"}
+    options: {"gain": {"type": "number", "default": 1}}
+    objects:
+      - {type: "FlowLight", id: "trail", tint: "#318569", spacing: 28, fallback: "signedArrows"}
+    wires:
+      trail.rate: travel(flow, 1.2)
+      trail.power: light(pressure, gain)
+
+  Branch:
+    kind: component
+    inputs: {"line": "Train", "drive": "rpm"}
+    options: {"ink": {"type": "color", "default": "#137856"}}
+    events: ["inspect"]
+    objects:
+      - {type: "Current", id: "stream"}
+      - {type: "Pipe", id: "discharge", from: "pump.out", route: "C111 32 116 52 164 52 H317", paint: "stream"}
+      - {type: "Pump", id: "pump", at: [0, 0]}
+      - {type: "Valve", id: "gate", at: [229, 52]}
+    wires:
+      stream.flow: line.flow
+      stream.pressure: line.pressure
+      discharge.bow: bend(line.pressure, 8)
+      pump.speed: drive
+      pump.flow: line.flow
+      pump.running: line.run
+      pump.fault: line.trip
+      pump.ink: ink
+      gate.open: line.valveOpen
+    routes:
+      pump.inspect: inspect
+
+  Station:
+    kind: component
+    inputs: {"a": "Train", "b": "Train", "c": "Train"}
+    events: ["inspect"]
+    objects:
+      - {type: "Path", id: "header", d: "M390 80 H398 V304 H390 Z", fill: "#76958a"}
+      - {type: "Branch", id: "p1", at: [73, 28]}
+      # Commission the middle shaft separately.
+      - {type: "Branch", id: "p2", at: [73, 138], ink: "#16658a"}
+      - {type: "Branch", id: "p3", at: [73, 248]}
+    wires:
+      p1.line: a
+      p1.drive: a.rpm
+      p2.line: b
+      p2.drive: b.rpm
+      p3.line: c
+      p3.drive: c.rpm
+    routes:
+      p1.inspect: inspect
+      p2.inspect: inspect
+      p3.inspect: inspect
+
+  Section:
+    kind: component
+    inputs: {"speed": "rpm", "flow": "m3h", "pressure": "MPa"}
+    options: {"gain": {"type": "number", "default": 1}}
+    objects:
+      - {type: "Cutaway", id: "casing", bounds: [0, 0, 300, 112], model: "lab.volute@7", camera: "oblique", fallback: "readings"}
+      - {type: "Text", id: "shaft", at: [0, 136], missing: "— rpm"}
+      - {type: "Text", id: "rate", at: [102, 136], missing: "— m³/h"}
+      - {type: "Text", id: "pt", at: [214, 136], missing: "— MPa"}
+    wires:
+      casing.shaft: speed
+      casing.current: flow
+      casing.light: pressure
+      casing.brightness: gain
+      shaft.text: show(speed)
+      rate.text: show(flow)
+      pt.text: show(pressure)
+
+  Transfer:
+    kind: work
+    inputs: {"north": "Train", "middle": "Train", "south": "Train", "volume": "m3", "limit": "m3"}
+    events: ["inspect"]
+    objects:
+      - {type: "Station", id: "transfer", at: [20, 60]}
+      - {type: "Tank", id: "reserve", at: [552, 50]}
+      - {type: "Section", id: "detail", at: [462, 292], gain: 0.8}
+    wires:
+      transfer.a: north
+      transfer.b: middle
+      transfer.c: south
+      reserve.level: volume
+      reserve.high: limit
+      detail.speed: north.rpm
+      detail.flow: north.flow
+      detail.pressure: north.pressure
+    routes:
+      transfer.inspect: inspect

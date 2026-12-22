@@ -1,0 +1,16 @@
+{
+  "Path": { "fields": { "d": "path", "fill": "color" }, "events": ["activate"] },
+  "Wheel": { "fields": { "d": "path", "pivot": "point", "fill": "color", "rate": "degPerSec" } },
+  "Liquid": { "fields": { "bounds": "box", "clip": "shape", "fill": "color", "fraction": "number" } },
+  "Text": { "fields": { "at": "point", "text": "string", "missing": "string" } },
+  "Pipe": { "fields": { "from": "anchor", "route": "path", "paint": "material", "bow": "number" } },
+  "FlowLight": {
+    "extension": "lab.current@1", "requires": ["pathLight"], "fallback": "signedArrows",
+    "fields": { "tint": "color", "spacing": "number", "rate": "pxPerSec", "power": "number", "fallback": "string" }
+  },
+  "Cutaway": {
+    "extension": "lab.centrifugal@2", "requires": ["depth", "litTube"], "fallback": "readings",
+    "fields": { "bounds": "box", "model": "string", "camera": "string", "shaft": "rpm", "current": "m3h",
+                "light": "MPa", "brightness": "number", "fallback": "string" }
+  }
+}
