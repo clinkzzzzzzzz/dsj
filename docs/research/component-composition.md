@@ -1,27 +1,197 @@
-# From Circle to TreatmentPlant
+# What a component owns
 
 **Phase II · Component and composition model · Research for owner review · 22 December 2026**
 
 [Product Vision](../product-vision.md) · [Accepted directions](../research-directions.md) · [Reproduce the probes](../../experiments/composition/README.md) · [Owner decisions](#owner-decisions)
 
-[Failed substitutions](#the-boundary-that-broke) · [Vocabulary](#vocabulary-and-composition) · [Model comparison](#two-ways-to-author-the-same-station) · [Editing](#editing-and-encapsulation) · [Identity](#interfaces-and-identity) · [Extensions](#where-the-common-contract-ends) · [Execution](#preparation-and-execution)
+[Component or other definition?](#which-definitions-are-components) · [Circle](#where-a-circle-ends) · [Twin rewinder](#a-twin-web-rewinder) · [Authoring alternatives](#two-ways-to-author-the-same-station) · [Editing](#editing-and-encapsulation) · [Identity](#which-identities-matter) · [Execution](#preparation-and-execution)
 
 ## Recommendation
 
-**Give every placeable graphic the same component contract.** An author can draw a Circle directly, place a Pump from a library or place an entire PumpStation. Each has a position in the drawing, a local frame, a target definition and a set of public choices. A Circle's definition can come with the drawing system. Drawing one adds one placement. The author writes no wrapper, interface declaration or lifecycle code.
+**Share the rules for defining reusable content. Reserve Component for a definition that can be placed in a composition.** A placement contributes a local frame and a position among siblings for drawing, layout or interaction. It can produce no pixels. Circle, Pump, an invisible hit region and a station all qualify. A reusable animation can have inputs, private state and independent uses without having a position on the canvas.
 
-The consequential decision is **what another component may rely on**. A pipe connected to `pump.out` should still work if a supplier replaces a hand-drawn Pump with a specialist graphic offering the same outlet and other required capabilities. Conversely, replacing a tank outline with a sealed component that offers no contour should flag the liquid's broken clip before the edit is committed.
+The first version already allowed components that draw nothing. “Visual role” left the reason for placement vague. The reviewer proposed making placement optional and defining components by reuse and encapsulation. I would give those benefits to all definitions. **How something is used determines what is composed and who owns any state.** The [twin rewinder](#a-twin-web-rewinder) shows why. Two strips can use the same animated material, yet resetting one must leave the other alone.
 
-I recommend **A, unified placement semantics with specialized contents and execution**. Keep geometry, material and behavior as distinct things a component can use. Keep groups local. Treat a scene as a role and choose an entry explicitly. The strongest alternative, **B**, gives local drawings and reusable calls separate meanings behind the same tools. Both passed the narrow geometry and preparation trials. I favor A because the same replacement rule can apply in text, Designer, library checking and third-party graphics. B has a real advantage if most work consists of editing local paths together and very little crosses a reuse boundary.
+I retain **A, unified placement with specialized execution**. [B, local drawings plus reusable calls](#two-ways-to-author-the-same-station), remains competitive. Both passed the narrow substitution and preparation probes. A earns its additional contract work when a supplier graphic must replace a hand-drawn one without rewriting valid attachments or interactions.
 
-### What changed since Phase I
+The owner approved the [Product Vision](../product-vision.md) and [Research Directions](../research-directions.md), including Document as authored meaning, equal standing for visual and textual authoring and a preference for dedicated declarative text. The component model, execution choices and all syntax here remain proposals. The [technical plan](technical-plan.md#3-how-a-work-operates), [authoring](authoring.md#composition-without-a-compulsory-hierarchy) and [language](domain-language.md#what-the-experiments-established) studies supply prior evidence. The [earlier four-pump scenario](https://github.com/yushun1990/dsj/blob/62ec8d9cfc4c7e5e11685c0a77f990d32f3dd9a2/docs/architecture/adr-component-authoring-model.md#o4-两座站里的四台完整泵) carries no compatibility obligation.
 
-The owner approved the [vision](../product-vision.md) and [directions](../research-directions.md). These include independent use and reuse, equal standing for visual and textual authors, a preference for dedicated declarative text and Document as authored meaning. Expressing structure and behavior in one language remains an investigation. **The owner's preference for unifying components and this report's recommendation are both pending review.**
+## Which definitions are components?
 
-- The [technical plan](technical-plan.md#3-how-a-work-operates) distinguished shapes from reusable interfaces. [Authoring](authoring.md#composition-without-a-compulsory-hierarchy) showed why a pump move should preserve an attachment and how to extract a rotor. [Language](domain-language.md#what-the-experiments-established) put primitives and authored definitions in similar declarations. I initially expected that shared notation and distinct rules underneath would suffice. The two broken references below changed my view about where to share rules.
-- [Station graphics](graphics.md#what-the-measurements-change) traced picks through batching. The [water works](water.md#where-2d-and-3d-should-meet) localized depth interactions inside a section. These support preserving a route back to the author and testing bounded views. Neither selects a renderer. The [older four-pump exercise](https://github.com/yushun1990/dsj/blob/62ec8d9cfc4c7e5e11685c0a77f990d32f3dd9a2/docs/architecture/adr-component-authoring-model.md#o4-两座站里的四台完整泵) supplies a scenario, with no compatibility requirement.
+The strongest case for **optional placement on any component** is an author who builds a controller in isolation, tests it with samples, gives it a private clock and publishes it alongside a display. The pair needs the same library discovery, binding diagnostics and ability to replace an implementation. [QML's nonvisual QtObject](https://doc.qt.io/qt-6/qml-qtqml-qtobject.html) is a useful counterexample to requiring display output for every composable declaration.
 
-## The boundary that broke
+A visual-only rule makes a region that solely receives input a borderline case. The general model handles it and the controller equally well. A general Component with typed uses and optional placement could express every example here. It would still need a way to distinguish a call from a placement. I prefer to call the shared concept a definition and let “component” tell the author what can be inserted on a canvas.
+
+**Does the use itself participate in a parent's coordinates and ordering?** Taking coordinates as inputs, owning state or affecting the picture is insufficient.
+
+| Author's example | Proposed treatment | Operation that distinguishes it |
+|---|---|---|
+| Circle and Pump | Components, supplied or composed | Move either as a unit. Whether a provider exposes an editable body is a separate capability. |
+| Layout container | Component when placed | Moving it moves its children. A reusable alignment calculation alone returns positions. |
+| Invisible interaction region | Component if it has its own frame and hit order | Resize the touch target independently. An activation rule on an existing housing can stay attached to that housing. |
+| Coordinator of visual children | Component if it owns the arranged children, even without ink | Moving the assembly moves the children. Coordinating existing siblings' selection alone is behavior owned by their common scope. |
+| Reusable animation controller | Behavior with an explicit owner | Start two independent timelines or deliberately feed several readers from one. Neither operation requires a transform. |
+| Equipment status to appearance | Pure mapping if it only reads current inputs | Recalculate for two labels without starting anything. Add hysteresis and it needs history and an owner. |
+| Flow material | Material applied to a stroke | Two strokes can share spacing and differ in travel. A swatch preview provides sample geometry. |
+| Path generator | Geometry calculation | Use its contour as a clip without adding a visible or selectable child. Place a Path to draw it. |
+
+A component needs a discoverable placement contract. It need not declare extra public members, mutable state, an independent startup hook or an editable body. “Composite” describes how it is made. A local group changes editing and transforms without creating a reusable definition. A scene is a role. Any sufficiently supplied component can be the entry, including an interaction region in a host with an input surface. A material or behavior needs a suitable preview context. A commissioned view embedded elsewhere retains its explicit site requirements.
+
+**What could change this answer?** If a nonspatial controller must be mounted independently by hosts, own child lifetimes, receive routed events and be exchanged with a spatial implementation through the same contract, test general components with optional placement. The examples here need named, owned behavior but provide no evidence for that stronger substitution.
+
+## How much uniformity earns its cost?
+
+I previously separated geometry, material and behavior because their results differ. That leaves open whether authors should have to learn three ways to expose a parameter or upgrade a library dependency. The [forwarded color experiment](#two-identical-pictures-two-different-upgrades) is a reason to share those rules. A copied default can change the meaning of omission for any of these kinds.
+
+| Mechanism | Common promise visible to authors | Where the meaning differs |
+|---|---|---|
+| Naming, encapsulation and reuse | One definition can have many uses. Public names and declared results are addressable. Internal structure can change. | A geometry call returns spatial data. A placement contributes to a drawing. Applying paint needs a target. An interaction routes input. |
+| Typed inputs, options and parameterization | Check arguments, units, required inputs, defaults, omissions and relationships consistently. | A missing measurement, an omitted option and an unavailable implementation have different consequences. A contour also needs a frame. |
+| Composition and dependencies | Resolve explicit references and report their source and unmet requirements. | Join curves, layer materials, place children, connect values or route events. Paint order cannot determine evaluation order. Feedback through time differs from recursive containment. |
+| Time and state | A stateful use must say who owns its history and when that history ends. | Pure geometry can change with every reading without retaining history. An animated paint may need phase. A controller can coordinate several applications. An operation draft belongs to a control. |
+| Publication and versioning | Select compatible revisions and their dependencies. Show affected callers before an upgrade. | A changed anchor frame, reversed path direction, new sampling input or changed reset policy may break callers with identical type signatures. |
+
+**Prefer shared declaration rules and distinct kinds of use.** The reviewer's layered hypothesis is useful as a checklist. It does not require a universal `Definition` object or a base Component with optional methods. Separate declarations with consistent argument and reference rules are sufficient. The checker may share symbol resolution, dependency indexing and source mapping. Even those implementation choices can vary. A generic lifecycle, one child list for every relationship or automatic sharing by equal arguments would impose observable semantics without justification.
+
+For example, changing a [Godot shader material parameter](https://docs.godotengine.org/en/stable/classes/class_shadermaterial.html) affects all users of that resource unless the implementation takes steps to vary it per instance. A DSJ author should be able to specify the scope of a color change without knowing how the renderer shares resources.
+
+## Where a Circle ends
+
+The first account called the end of expansion a primitive. That conflates finishing the authored composition with finishing a drawing. Follow `Circle rim { at: [200,0], radius: 60, fill: "#e6eff0" }`.
+
+| Step | Meaning to preserve | Freedom behind it |
+|---|---|---|
+| Declaration and contract | `rim` identifies one placement. The example takes a positive local length, paint and a transform. Offer a closed contour and a center anchor. | A palette gesture can supply these fields. No user file defining Circle is needed. |
+| Definition and geometry | Resolve the selected Circle contract. In its local frame the contour satisfies `x² + y² = r²`. A nonuniform parent scale changes its displayed shape. | The provider may compose a Path or generate geometry. Keep the radius and its writer editable. |
+| Preparation | Resolve the writer, local frame, bounds, paint inputs, hit policy and correspondence back to `rim`. | Specialize a static radius, cache curves, tessellate for a view or issue a native circle command. Invalidate affected results when inputs or scale change. |
+| Rendering | Apply the promised coverage, stroke, clip, transform and order. A reported hit must resolve to the right occurrence and feature. | The renderer owns sampling, antialiasing, buffers, batches and eventual pixels. A draw call has no authority over the saved radius. |
+
+**Four routes.** A backend can draw the disk directly. A reusable Path can use exact circular arcs, as in [SVG's equivalent circle path](https://www.w3.org/TR/SVG2/shapes.html#CircleElement). A generator can produce a contour for both clipping and painting. An external provider can use any of these routes. Provider origin is independent of the drawing method. A named Circle implemented with Path must end in a supported path operation. A Circle → Path → Circle implementation loop is a provider failure even for an acyclic work.
+
+**Termination has three owners.** The checker should reject recursive containment and check calculated cycles separately. Authored expansion stops at a supplied capability with no further authored children. Preparation must resolve that capability to supported operations or report the missing route. A provider owns termination of its algorithm, down to the renderer's drawing operations. Acyclic work can still expand enormously. Limit expansion and allow hosts to refuse or constrain executable providers. “Primitive” is relative to the layer under discussion.
+
+For example, a provider may know how to fill a disk but have no contour query. That suffices for a decorative dot. A Reel exporting its rim still needs an analytic or generated contour, even if the renderer never consumes it. Preparation can use different providers for these two jobs if they agree on geometry.
+
+Designer needs the radius handle, source, current writer and reliable snap and hit geometry. The checker needs types, ranges, output guarantees and requirements without running arbitrary drawing code. Runtime needs the resolved values, dependencies, supported drawing route and diagnostic identity. Authors should observe implementation differences only where promises differ, such as availability, precision or editing support. An explicit conversion to editable path segments changes the authored contract.
+
+**Why precision belongs in this discussion.** In the [circle probe](../../experiments/composition/rewinder.mjs), four ordinary cubic segments approximated a radius-60 circle. At parameter 0.2 on the first quarter the radius was 0.016275 units too large, equivalent to 1.042 pixels at 64×. A point between the curves missed the mathematical disk and hit the flattened approximation even with 640 edges. Finer sampling cannot correct the original curve fit. This is a computed counterexample, without raster or timing measurements. Preserve the promised contour for attachments and specify tolerances for display and picking before calling two providers equivalent.
+
+## A twin web rewinder
+
+A slitting line sends two strips of film to separate rolls. Both read one line speed. A splice on either strip resets **only its own display marks**. A diameter reading moves the contact point along the rim, while the author can drag that point to change the drawing's guide spacing. An inspection target stays usable even when the speed is unknown. This schematic illustrates signal relationships. It makes no inference about actual roll angle, tension or splice position.
+
+![East rewinder at four seconds, with two tangent strips and a trace of the different mark offsets](../../experiments/composition/rewinder.svg)
+
+[Run the drawing and checks](../../experiments/composition/README.md#twin-rewinder) · [Probe source](../../experiments/composition/rewinder.mjs)
+
+### Build the graphic
+
+This **provisional sketch** assumes typed geometry, events, private state, custom handles and material arguments. A colon supplies fixed content, `<-` preserves a relationship and `->` routes a response. The probe computes the example directly. It does not parse this syntax.
+
+```text
+geometry Contact(L: length, r: length, side: ±1) -> point {
+  require 0 < r < L
+  return [L - r*r/L, side*r*sqrt(1 - (r/L)^2)]
+}
+
+mapping WebInk(status: measured Status, normal: color) -> color {
+  return choose(status == fault, "#bf4c22", normal) missing "#54707c"
+}
+
+behavior Travel(speed: measured m/s, reset: event) {
+  distance initially 0
+  rate distance <- displayRate(speed, 8) holdOnLoss
+  on reset -> set distance to 0
+  expose distance
+}
+
+material Register(speed: measured m/s, reset: event, ink: color, pitch: length = 28) {
+  private motion = Travel(speed, reset)
+  stroke { base <- ink, marks: "white", spacing <- pitch, offset <- motion.distance mod pitch }
+  missing speed -> hideMarks
+}
+
+component Reel(diameter: measured mm, side: ±1, span: length, web: strokeMaterial) emits inspect {
+  value r <- drawingLength(diameter, 1 unit per 10 mm)
+  anchor touch <- Contact(span, r, side)
+  Circle roll { at <- [span,0], radius <- r, fill: "#e6eff0" }
+  contour rim <- roll.contour
+  Path strip { d <- line([0,0], touch), stroke <- apply(web) }
+  HitRegion inspectRoll { shape <- rim, on activate -> inspect }
+  handle at touch edits span using localX -> (localX + sqrt(localX^2 + 4*r*r))/2
+}
+
+component Rewinder(line: Line, tint: color = "#007a77", upperSpan: length = 200) emits inspect {
+  value ink <- WebInk(line.status, tint)
+  Reel upper { diameter <- line.upperDiameter, side: -1, span <- upperSpan,
+               web <- Register(line.speed, line.upperSplice, ink), on inspect -> inspect }
+  Reel lower { at: [0,115], diameter <- line.lowerDiameter, side: +1, span: 200,
+               web <- Register(line.speed, line.lowerSplice, ink), on inspect -> inspect }
+  anchor upperContact <- upper.touch
+  Text speedLabel { at: [0,60], text <- show(line.speed), missing: "SPEED ?" }
+}
+
+component FinishingHall(e: Line, w: Line) emits inspect {
+  Rewinder east { at: [50,100], line <- e, upperSpan: 200, on inspect -> inspect }
+  Rewinder west { at: [410,100], line <- w, tint: "#356599", on inspect -> inspect }
+}
+entry FinishingHall
+```
+
+`Line` groups a status reading, signed speed, two diameter readings and two splice events. The scene author binds each hall input to its own source or simulator. Publish Reel with its geometry dependency and Rewinder with the selected Reel, mapping, material and behavior revisions. The illustration adds guides, core detail, dimensions and trace annotations. The sketch concentrates on the moving and editable parts.
+
+**Document meaning.** `east` owns the literal 200. The upper Reel reads that value through `upperSpan`. Its local origin is the guide, its center is `(L,0)` and its contact point lies on the circle with the radius perpendicular to the strip. Positive y points down. Side chooses one of two tangents. A leader in the hall can snap to `east.upperContact` without learning the private arrangement. A missing diameter or impossible tangent must withdraw the invalid connection and show a diagnostic. Keep valid speed and status separate. A missing speed hides motion cues without deleting geometry.
+
+**Why a handle is more than a point.** The forward equation alone cannot decide whether a drag changes the span, the radius or the guide. This handle projects onto local x, chooses the positive solution for span and follows the explicit argument back to its writable source. A derived writer requires an explicit choice. Never write a displayed radius into the measurement. A diameter change mid-gesture can invalidate the inverse even when the source revision is unchanged. The probe rejects that drag and a bound target. Eight cases across two radii, spans and sides recovered the span under a rotated, scaled frame. This tests the equations and two guards, without a live editor.
+
+Publishing every descendant's handles up the tree would be costly. Expose the upper contact for snapping and the span for editing, then enter Reel for the private handle. If direct manipulation from the hall is required, also publish the handle and its target mapping. A generic “edit anything below here” option would couple callers to private structure. The usability cost of explicit forwarding remains open.
+
+### Which use owns the phase?
+
+The earlier recommendation assigned phase to each material application, but the cited experiment left “application” ambiguous. Adding a second pipe that names the same `stream` in the [old replay](../../experiments/language/replay.mjs) gave both pipes **one** trail at 91.2 units after one second. That is sensible for intentionally synchronized motion. Reusing a name alone should not silently choose synchronization.
+
+In the sketch `Register(...)` configures a material. Passing it through Reel allocates no history. `apply(web)` at the strip's stroke identifies the application. Share the library body, immutable paint resources and pitch default. Speed and ink can also have shared sources. Re-evaluating these arguments leaves the application in place. Otherwise each speed update could restart the animation.
+
+Within a session, `east/upper/strip.stroke` and `east/lower/strip.stroke` own independent reset histories. At each second settle the preceding interval at eight drawing units per measured metre, process any reset, then use the new reading. Missing speed holds distance and hides marks. Zero keeps stationary marks. Reverse subtracts travel. A tint, span or diameter change leaves travel intact. The guide remains the origin when the strip length changes. Removing a strip ends its application and releases its event subscription.
+
+| Realization tested | East upper / lower at 4 s | Consequence |
+|---|---|---|
+| One mutable phase for the stand, either event resets it | 8 / 8 | Upper incorrectly loses 12 units. Correct for a different contract with one common reset. |
+| Independent accumulation per application | 20 / 8 | The lower splice at 1 s leaves the upper strip alone. |
+| One accumulated distance and a local origin subtracted per application | 20 / 8 | Same offsets at all five samples. Requires compatible speed history, scale and clock. |
+
+West at a steady 1 m/s produced 4 / 4 modulo 28. A fresh east preview with no splice produced 20 / 20. Thus neither the library definition, the current reading nor the placement path across sessions suffices as a state key. If two layers of one stroke use the same material, distinguish their application sites too. For intentionally synchronized marks, let Rewinder own one Travel and pass its distance to both readers. **Logical independence constrains the results. The number of clocks or objects remains open.** A five-sample trial cannot prove general equivalence. Rebinding, seeking and event ordering still need a behavior study.
+
+### Can a new graphic have parity?
+
+The [Hopper test](#the-boundary-that-broke) showed a supplied function could return usable geometry. The stronger objection is that a perfect contour still says nothing about **how to edit its inputs**. The [Phase I checker](../../experiments/language/check.mjs) accepted a literal strip path and rejected `tangent(diameter)` as an unknown helper. Supplying a `TangentStrip` field description let it check a diameter binding. That added no geometry, handles or drawing. The rewinder needs more than the old language subset.
+
+| Task | Least additional power needed | What would block parity |
+|---|---|---|
+| Make a new fitting or this Reel from supported operations | Ordinary declarations if arithmetic, square root, point and path constructors, transforms, public outputs, bindings and inverse handles are available. Supply an existing material. | Hard-coded shape lists in snapping, clipping or palette tools, or no way to describe a handle's writable target. |
+| Generate an unfamiliar profile such as an involute gear | If bounded repetition and curve math suffice, stay declarative. Otherwise use a permitted separate script returning checked path data, anchors and diagnostics, or generate fixed artwork offline if parameters need never change. | An opaque pixel result loses contours. A script that only runs in Runtime leaves Designer unable to preview or hit test. Check signatures without execution and declare evaluation limits and dependencies. |
+| Offer a constraint solver, specialized picking or a multi-step editing gesture beyond the handle vocabulary | A host-approved SDK extension when the task needs editor integration or native services outside permitted script capabilities. Provide bounds, feature identity, inverse edits, undo and cancellation. | Editor functions reserved for built-ins, or an unavailable extension. A declarative description confers no execution permission. |
+| Introduce a new sampling or depth operation | Extend rendering only when existing paths, materials or passes cannot express the required result. A custom curve returning standard paths needs no new renderer. | A missing capability such as shared depth outside a bounded [section](water.md#b--a-view-inside-p-101). An authored reduced view must still meet the inspection task. |
+
+Offer the same placement, discovery, diagnostics, binding, selection, hit and library workflows for every available provider. Require explicit capability descriptions and compatible implementations for the requested tasks. Preserve unsupported source and identify the missing operation. A tool may offer numeric editing while reporting unavailable custom handles. That is partial support. [Godot's editor handles](https://docs.godotengine.org/en/stable/classes/class_editornode3dgizmoplugin.html) illustrate the extra work of edit, commit and cancel. DSJ also has to preserve a writer and its source span.
+
+## Two ways to author the same station
+
+**A · Place a definition.** A supplied Circle and a library Pump can both serve as entries, direct children and providers of public results. A replacement must accept the caller's arguments, receive every required input and continue to provide the results and events in use. A Circle need not accept children and a Pump need not have a radius.
+
+**B · Draw locally or use a definition.** A drawing owns its marks, contours and rules directly. Only calls to reusable symbols open a definition scope. Tools can edit many local vertices together with no library lookup. A single-mark work can use an implicit containing drawing.
+
+A local drawing rule in B may read the actual path segments. Replacing that drawing with a sealed call requires rewriting or refusing those reads. If B guarantees substitution for every public relation, the remaining difference largely concerns representation.
+
+| Layer | Recommended scope of uniformity |
+|---|---|
+| Authoring | Same selection, alignment, transforms, inspection and wiring in both. Offer handles by capability. |
+| Domain | Favor A for references and compatible replacement. B distinguishes direct drawing edits from binding a call. |
+| Language | Try one placement form. B can mark `draw` and `use` explicitly or infer the difference. |
+| Internal representation | Either can specialize geometry records and references. B needs adapters for querying both kinds consistently. |
+| Runtime | A placement can produce any number of draws, including zero. A local mark in B may still require state, hits and diagnostics. |
+
+### The boundary that broke
 
 Take the [Phase I tank and discharge](../../experiments/language/water.dsj). Make two independent text edits and reopen each with the unchanged [checker](../../experiments/language/check.mjs).
 
@@ -32,62 +202,13 @@ Take the [Phase I tank and discharge](../../experiments/language/water.dsj). Mak
 
 The first rejection is **desirable until the contour is published**. The old vocabulary cannot express that publication. The second edit already supplies the point. These are limits of a disposable checker. They do not establish a defect in every differentiated model.
 
-In the [new geometry probe](../../experiments/composition/boundaries.mjs), A looks up public members of a placement. B adapts a local drawing feature or a reusable call's output to the same query. After explicit forwarding, a Path, a Shell with a shifted private path and a supplied parametric Hopper agreed at all 31 sampled vertices including closure under scale and rotation. Both pump forms followed a 20-unit local move from (380, 217) to (380, 237) in the outer frame. Both models refused a missing contour, a point in its place and a private path lookup.
+In the [geometry probe](../../experiments/composition/boundaries.mjs), A looks up public members of a placement. B adapts a local drawing feature or a reusable call's output to the same query. After explicit forwarding, a Path, a Shell with a shifted private path and a supplied parametric Hopper agreed at all 31 sampled vertices including closure under scale and rotation. Both pump forms followed a 20-unit local move from (380, 217) to (380, 237) in the outer frame. Both models refused a missing contour, a point in its place and a private path lookup.
 
-**Inference.** Shared capability checks matter more than the storage distinction. We supplied the same output semantics to both trials, so their agreement demonstrates feasibility. The trials do not measure implementation effort or justify making every drawable expose its outline.
-
-## Vocabulary and composition
-
-| Term | Proposed meaning and limit |
-|---|---|
-| Graphic | The visual work or part an author sees and edits. Useful everyday language. No extra object between a component and its drawing. |
-| Geometry | Shape or spatial data in a specified frame. A cubic, a contour and an outlet point can be used without painting or placing them. A Path uses geometry and gives it a place and appearance. |
-| Primitive | Where expansion ends for an available drawing capability. An implementation description. A Circle may lower to curves, a native operation or a mesh. No fixed list of privileged author types follows. |
-| Component | A placeable visual definition with a public contract, possibly as small as its placement defaults. Use “a pump on the canvas” for a placement of Pump. |
-| Composite component | A component whose body composes other placements. A descriptive adjective. A caller need not know whether the body is supplied code or an authored drawing. |
-| Definition | The reusable description selected by name and revision, including requirements and any private body. A supplied definition can be described without exposing executable internals. |
-| Placement | One authored use in an owning definition. It records target, order, local transform, supplied settings, bindings and routes. A simple literal can stay anonymous until something needs to address it. |
-| Occurrence and instance | An occurrence is one path to a placement from a chosen entry. A live instance is that occurrence in one running session. “Instance” alone is ambiguous during editing. Neither requires a separate allocated object. |
-| Scene | The composition being assembled or viewed. A work chooses a root and supplies its context. The same definition can be placed elsewhere. |
-| Material | How a surface, stroke or region looks, possibly over time. It has an application site and coordinate requirements. It need not occupy a position in paint order by itself. |
-| Behavior | A relationship, animation or response owned by a definition and applied in context. It can affect several marks. Its current phase or draft belongs to a live use. |
-| Resource | Something referenced or required, such as a font, model, library definition or described signal. Its own kind determines resolution, sharing and lifetime. A reference to a meter grants no authority to operate equipment. |
-
-A component needs a **visual role**, even if it produces no pixels at a particular time or just arranges children. A pure conversion or data subscription has no reason to be placed. Tools must be able to discover how to place and validate the component and what it needs to run. Additional public members, author-written content, events, state, a clock and independent startup are all optional.
-
-```text
-Definition          Placement keys        Target definition      Occurrences in plant
-TreatmentPlant      east, west       ──►  PumpStation             2 stations
-PumpStation         left, right      ──►  Pump                    4 pumps
-Pump                housing          ──►  Circle                  4 housings
-                    rotor            ──►  Rotor                   4 rotors
-Rotor               vanes            ──►  Path                    4 blade paths
-                    hub              ──►  Circle                  4 hubs
-```
-
-Expand ordered placements through their definitions until a supplied capability can produce the result. A supplied type may itself use simpler drawing operations. Reject direct and indirect containment cycles with the chain of uses. Visiting Pump from two branches is harmless. Check calculated dependencies separately, including cycles through anchors or bounds. A finite tree can still be enormous. Count potential expansion before eager allocation. Dynamic repetition would need finite limits and stable item keys. Leave arbitrary recursive programs outside this proposal.
-
-**Entry test.** A Circle with radius and paint needs a frame and surface. A Pump can run with simulated measurements, a clock and a recorder for intents. A commissioned plant additionally needs its resource mappings, permitted operations and any required visual capabilities. Provide a root placement even when implicit. Embedding the plant retains declared site dependencies unless an author exposes them as parameters. Never search the enclosing scene for similarly named devices. A new viewport, camera or isolated host session is an explicit need, independent of choosing the entry.
-
-## Two ways to author the same station
-
-**A · Place a definition.** Every placement supplies arguments to a definition. A supplied Circle and a library Pump can both be root entries, direct children and providers of public results. A replacement must accept the caller's arguments, receive every required input and continue to provide the results and events in use. This asks DSJ to describe even built-ins precisely. A Circle need not accept children and a Pump need not have a radius.
-
-**B · Draw locally or use a definition.** A drawing owns its marks, editable contours and rules directly. A mark can be named, bound, hit, moved and clipped. Only a call to a reusable symbol opens an independent definition scope and supplies an interface. Local drawing tools can operate on vertices or many marks together without consulting a library. A single-mark work can use an implicit containing drawing. Replacing local art with a reusable call changes ownership, may turn direct reads into published outputs and must account for rules still owned by the caller. A common query can hide much of this difference.
-
-**A deciding example.** Should a user-defined precision dial be eligible wherever a supplied dial provides an adjustable radius, an activation event and a needle anchor? A says yes if it meets those requirements. B can answer yes through an adapter, but a local drawing rule may also read the supplied dial's actual path segments. Those reads must be rewritten or the swap refused. I would make substitutability the default for public relations and keep segment editing available inside the owning drawing. If B makes the same guarantee for every public relation, the remaining difference largely concerns representation.
-
-| Layer | Choice and consequence |
-|---|---|
-| Authoring experience | Unify in both. Same selection, alignment, transforms, property inspection, wiring and composition. Offer handles by capability. “Edit radius” and “open definition” apply in different situations. |
-| Domain semantics | Favor A for placement, reference, replacement and public capability checks. Preserve different meanings for a contour, a child, a rule and an asset. B keeps a substantive distinction between editing local drawing data and binding a call. |
-| Language | Try one declaration form for placements. B can make the distinction visible with `draw` and `use` or infer it. A may still have concise path literals. Syntax alone settles little. |
-| Internal representation | Allow specialized geometry records, definition references, ordered groups and separate indexes under either choice. A's common queries need no universal node structure. B needs consistent adapters at every public editing surface. |
-| Runtime | Specialize both. A placement may produce zero, one or many drawing operations. B's inline graphics may still require state, hit testing and diagnostics. |
+The supplied Hopper builds straight sides and quadratic shoulders. Changing its inset from 26 to 8 brought point (18, 150) inside, where a bounds test alone would have accepted it both times. Both A and B used the same sampler and output checks. Their agreement shows feasibility, with no ranking of implementation cost.
 
 ### Matched language sketches
 
-These are provisional examples, independent of the [executable fixture](../../experiments/composition/twins.dsj). Both use the following shorthand. A colon supplies fixed content, `<-` preserves a relationship in the enclosing scope and `->` forwards an event. `at` defaults to the local origin. A named setting with a default may be omitted. The simulator supplies records of independent measurements.
+These examples simplify the [executable station](../../experiments/composition/twins.dsj). Positions default to the origin. Both models share the geometry and material below.
 
 ```text
 record Train { rpm: measured rpm, flow: measured m3h, pressure: measured MPa }
@@ -119,7 +240,7 @@ component Pump(speed: measured rpm, ink: color = "#137856") emits inspect {
 }
 
 component Pipe(start: point, route: pathTail, line: Train) {
-  Path wall { d <- join(start, route), stroke <- Current(line.flow, line.pressure) }
+  Path wall { d <- join(start, route), stroke <- apply(Current(line.flow, line.pressure)) }
 }
 
 component PumpStation(a: Train, b: Train, rightSpeed: measured rpm) emits inspect {
@@ -154,7 +275,7 @@ symbol Pump(speed: measured rpm, ink: color = "#137856") emits inspect {
 }
 
 symbol Pipe(start: point, route: pathTail, line: Train) {
-  draw Path wall { d <- join(start, route), stroke <- Current(line.flow, line.pressure) }
+  draw Path wall { d <- join(start, route), stroke <- apply(Current(line.flow, line.pressure)) }
 }
 
 symbol PumpStation(a: Train, b: Train, rightSpeed: measured rpm) emits inspect {
@@ -186,20 +307,23 @@ Both   PumpStation.right.speed ← PumpStation.rightSpeed
        TreatmentPlant.east.rightSpeed ← TreatmentPlant.middle.rpm
 ```
 
-| Source fact | A | B |
-|---|---|---|
-| Pump body in paint order | Placements `housing → Circle`, `rotor → Rotor`, `reading → Text` | Drawing instruction with editable circle fields, call to Rotor, text instruction |
-| Rotor motion | `vanes` references Path. Its angle argument is bound to a stateful expression in Rotor. | Rotor owns path data and a rule targeting that local mark. Extracting it moves or rewrites the rule. |
-| Station discharge | A Pipe placement reads the public point on the right placement. | A Pipe call reads the public point on the right call. A local pump drawing would instead supply a local geometric feature. |
-| Entry and uses | Two placements reference PumpStation. `east.rightSpeed` reads `middle.rpm`. | Two symbol calls with the same source bindings. The entry's small key is local drawing data. |
+Preserve typed references, omissions, paint order, dependencies and links to source. The pipe paints **before** the pump yet depends on its anchor. Resolve the outlet in station space, derive the path and distance samples, apply Current at this stroke and then paint in authored order. A second writable start coordinate would duplicate the relationship.
 
-In both, Document preserves typed references, omissions, public declarations, ordered content, rules and requirements. Keep links to the actual source spans. Resolve names across the whole owner before computing dependencies. The pipe paints **before** the pump yet depends on its anchor. Preparing in paint order alone would fail. Prepare the outlet in station space, derive the path and its distance samples, bind Current at this stroke, then draw in authored order. The source never needs a second writable start coordinate.
+A keeps each ordinary edit close to its target. B highlights reusable calls and collects drawing rules. Both benefit from showing that `speed <- speed` binds the child's field to the owner's input.
 
-A keeps the ordinary edit next to its target. B makes the transition to a library call obvious and can keep several related drawing rules together. Either could offer both rule locations with one writer per property. Neither eliminates the need to follow a reading across definitions. `speed <- speed` binds the child's field to the owner's input. Showing both resolved names helps a human or an external agent avoid changing the wrong side.
+```text
+Definition          Placement keys        Target definition      Occurrences in plant
+TreatmentPlant      east, west       ──►  PumpStation             2 stations
+PumpStation         left, right      ──►  Pump                    4 pumps
+Pump                housing          ──►  Circle                  4 housings
+                    rotor            ──►  Rotor                   4 rotors
+Rotor               vanes            ──►  Path                    4 blade paths
+                    hub              ──►  Circle                  4 hubs
+```
 
 ## Editing and encapsulation
 
-**A hit locates a feature. The active scope determines the edit target.** Keep the displayed revision, occurrence and feature from the hit. Choose the direct child in the current editing scope. Reveal nested contents through an explicit action, with a breadcrumb, a highlight of other affected uses and an exit back to the placement. A hierarchy view can reach obscured content. Operator activation follows authored interaction routes independently of Designer selection.
+**A hit locates a feature. The active scope determines the edit target.** Keep revision and occurrence with the hit. Select the direct child in scope. Enter a definition explicitly, show other affected uses and offer a return to the placement. The hierarchy can reach obscured content. Operator activation follows its own event routes.
 
 The [two-station probe](../../experiments/composition/occurrences.mjs) uses Phase I's richer Branch between the station and Pump. After extracting Rotor, the hub at (125, 190) gives the following choices. The west hub at (565, 190) reaches the same authored blade placement through a different path.
 
@@ -217,18 +341,16 @@ Across 48 replay frames, moving the wheel inside Rotor preserved the compared ma
 
 | Task | Proposed ownership and checks |
 |---|---|
-| Draw and transform | Drag in the active frame to create `Circle key`. A later drag changes its base transform. A radius handle edits radius. For a computed radius, show the binding and offer parameter, expression or explicit replacement. Never save a sampled radius over its writer. |
-| Change one use | Setting `right.ink` inside PumpStation affects both stations. To vary only east's right pump, expose `rightInk` upstream or fork east's station. The choice affects future updates. |
-| Change the library | Open Pump deliberately, preview a housing change at the four occurrences and save one definition edit. Show the exact referenced revision and affected callers. Adoption of a new external revision is a separate change. |
-| Group and ungroup | Group adjacent siblings in place for a shared transform, order, clip or selection. Enter the group to select members. Keep the enclosing definition's name scope and ownership. Ungroup only if transforms and visual effects can be preserved. Group opacity on overlapping shapes differs from setting each child's opacity. |
-| Extract | Give selected content its own origin and definition. Replace the selection with a placement. Move internal rules with their targets. Turn captured reads into inputs, outward references into explicit results or anchors and outgoing events into routes. List unmappable edges before touching source. |
-| Duplicate | Assign fresh placement keys, reuse targets, redirect internal links within the copied set and review external links. A copied pump and pipe should connect to each other. A copied pipe alone still points outside. Surface copied operation destinations. Never copy pending requests. |
-| Detach or replace | Fork the selected definition under a new identity with its settings and dependencies intact. Keep nested library uses linked unless explicitly forked. For replacement, retain compatible placement arguments and inbound references. Check required inputs, units, geometry spaces, event payloads and operation routes. Report losses before committing. |
-| Reorder or reparent | Preserve keys within the owner. For a new parent frame use `inverse(newParentWorld) × oldWorld` as the new local transform. Recheck stacking, clipping, inherited paint, name resolution and routing. Reject a singular inverse or unsupported shear. A fixed transform cannot generally preserve an animated parent across time. |
+| Draw and transform | Drag to create `Circle key`. Move its base transform or edit its radius. For a computed radius, show the writer and offer an explicit parameter, expression or replacement edit. |
+| Change one use | `right.ink` in PumpStation affects both stations. Expose `rightInk` or fork east's station to vary only east's right pump. |
+| Change the library | Open Pump, preview all four housing changes and save one definition edit. Adopting a new external revision is a separate choice. |
+| Group and ungroup | Group adjacent siblings to move, clip or select together. Keep their name scope. Check order and effects before ungrouping. Group opacity on overlapping shapes differs from applying it per child. |
+| Extract | Choose an origin, move internal rules with their targets and replace the selection with a placement. Publish captured reads as inputs, referenced features as results or anchors and outgoing events as routes. Flag unmapped links. |
+| Duplicate | Create fresh keys and redirect links within the copy. A copied pipe alone still points outside. Review copied operation destinations and omit pending requests. |
+| Detach or replace | Fork a definition under a new identity, keeping nested uses linked. For replacement, check arguments, inbound references, units, frames, events and operations. Report losses before committing. |
+| Reorder or reparent | Preserve keys within the owner. Try `inverse(newParentWorld) × oldWorld`. Reject a singular inverse or unsupported shear. Recheck order, clipping, inherited paint, names and routing. A fixed transform may fail for an animated parent. |
 
-**Grouping changes how a drawing moves. Composition relates parts. Reuse shares a definition. Encapsulation controls which relationships can cross it.** For example, extracting the vessel alone requires publishing its contour, passing shared geometry into both users or including the liquid in the extraction. In the last case the level relationship crosses the boundary instead. A new parent can also separate two formerly interleaved layers. Offer a different selection or an explicit visual change when order cannot be preserved.
-
-A geometric reference carries a frame. Map `right.out` through the pump's local transform and into the pipe's frame with the inverse pipe transform. Preserve the relationship through a move, including at later times. A designer changing the route edits its free controls. Dragging the attached endpoint should expose the attachment or explicitly disconnect it. Never infer flow, valve feedback or an operation target from contact.
+Extracting the vessel alone requires publishing its contour, supplying shared geometry to both consumers or including the liquid in the extraction. In the last case the level relationship crosses the boundary instead. Moving a connected pump requires mapping `right.out` through the pump transform and inverse pipe transform. Dragging an attached endpoint should expose or explicitly disconnect the attachment. Contact implies no flow, feedback or operation target.
 
 ### Two identical pictures, two different upgrades
 
@@ -253,40 +375,29 @@ Both right pumps deliberately read `middle.rpm`. Change only the east shaft to `
 | Apply the old east patch after reordering | Parsing, token precondition and checking succeeded. Only **west**'s right rotor and speed label changed. |
 | Resolve east again before patching | Only **east**'s right rotor and speed label changed. Undo restored the reordered source exactly. |
 
-A revision check and a semantic target serve different purposes. A visual gesture or external AI edit should identify the owner, stable local key, property, old relationship and expected affected uses. On revision change, locate them again and recheck the enclosing scope, dependencies and writers. A reused name or ambiguous identity calls for a conflict. Verify the actual change, including unchanged meter and valve sources, before publishing. Type compatibility cannot detect the mistake above.
+A gesture or external AI patch should identify the revision, owner, stable key, property, old relationship and expected affected uses. On revision change resolve them again, checking writers and dependencies. Ambiguity requires review. Check the actual change including unchanged valve and meter sources.
 
-Use source-aware patches against one snapshot for the change, inverse and selection mapping. Check undo and redo against their expected revisions. Preserve unrelated formulas, comments, unknown valid content and omissions. Keep incomplete text, last checked Document and displayed revision distinct. Label stale previews and suspend conflicting writes. [Phase I](domain-language.md#editing-one-authoritative-work) supplies the earlier round-trip evidence. Atomic cross-file edits and general merge recovery remain untested.
+Patch against one snapshot with inverse edits and selection mapping. Check revisions again on undo and redo. Preserve unrelated formulas, comments, unknown valid content and omissions. Keep incomplete text, checked Document and displayed revision distinct. Flag stale previews and suspend conflicting writes. [Phase I](domain-language.md#editing-one-authoritative-work) tested targeted editing. Atomic cross-file changes and general merge recovery remain open.
 
-## Interfaces and identity
+## Which identities matter?
 
-| Optional public capability | Meaning at the boundary |
-|---|---|
-| Configuration and customization | Named radius, rotor ink, route or material choice with domain and defaults. Prefer explicit variation points to arbitrary private descendant overrides. A published slot for replaceable content would also need ownership, frame and event rules. |
-| Measurements and derived results | Bind typed readings with quality and provenance. Expose a read-only result when another component needs it. A lost connected reading differs from omission and from zero. A failed pressure input can withdraw brightness modulation while valid flow continues. |
-| Anchors and geometry | Offer a point, directed connection or contour only when promised. Describe units, frame, orientation and change dependencies. A location alone cannot satisfy a clip. A public contour need not expose editable private vertices. |
-| Interaction, events and operations | A local hit can open a panel, update a private draft or emit `inspect`. A parent can handle or forward an event while retaining origin. Route a typed setpoint request explicitly to a host capability. Authorization, execution and plant truth remain external. |
+The earlier vocabulary gave Definition, Component, Placement, Occurrence and Instance similar prominence. That suggests five objects where authors need just a declaration and a use, plus enough context to answer two different questions about repetition.
 
-**Follow identity across representations.** A definition has a logical identity and a selected revision. A placement key belongs to its owner, independent of label, sibling order or text offset. A group can have its own edit key without renaming its members. An occurrence follows the chain of definition uses and local keys from the entry. An extraction changes that chain and needs a correspondence for editors. Keep this address for inspection. Public bindings cannot traverse it to reach private content.
+| Operation | Distinction to keep | What can disappear |
+|---|---|---|
+| Publish Pump and Register together | Both are definitions with identity, a contract, requirements and a selected revision. Pump **is** the component definition. | A second Definition wrapping Pump contributes no meaning. A local literal needs no publication identity. |
+| Change the right pump's ink or every Pump's housing | The placement belongs to PumpStation. Its transform, arguments and routes live there. Pump owns the housing. | An expanded copy of Pump under each caller would obscure the shared edit. |
+| Find which right pump is being inspected offline | One authored `right` is reached through `east/right` and `west/right`. “Occurrence” is convenient shorthand for the entry and that chain of scoped uses. | No stored occurrence object. Reconstruct paths as needed. Public bindings still cannot reach through private children. |
+| Run the same work in preview and in a host | Qualify the occurrence and the local control, rule or application site by session. East's lower strip had offsets 8 and 20 with different reset histories. | “Live instance” describes this context. A separate formal Instance type or allocation per mark adds no guarantee. |
+| Reorder, extract, reprepare or rebind | Use stable owner-local keys for referenced content. Map changed paths during extraction. Qualify hits by revision and plan, callbacks by the active binding lifetime. | Array offsets, display labels, draw slots and source spans cannot identify a use across edits. A group can move without renaming its members. |
 
-A prepared draw slot or expression index is valid only with its plan and revision. Retain or reconstruct the occurrence, defining property, source span, public forwarding chain and geometric feature. In a session, qualify state by occurrence and owning rule or control. Invalidate stale hits on revision changes and stale callbacks on disposal. Reusing a name, binding target or numeric slot cannot establish continuity.
+Keep these **optional** public capabilities separate from the minimum placement contract. Expose constrained configuration and read-only derived results, anchors or contours, measurement inputs with quality and provenance, events and typed operation routes as needed. A public contour need not expose private vertices. A pressure loss can withdraw brightness modulation while flow continues. An activation can open a private panel or forward an intent with its origin. The host retains authority over operations.
 
 In a [separate simulated ledger](../../experiments/composition/occurrences.mjs), rejecting east's 32.5 Hz request left west's 24 Hz draft alone. After a route changed away and back, the occurrence, route, requested value and request number repeated. A binding generation distinguished the old reply. No receipt writes a measurement. Use a session boundary plus an unambiguous request identity across binding lifetimes. Retire affected callbacks, subscriptions, timers and visual resources on rebind or close, keeping shared assets until their last user leaves. The ledger tested reply matching in one session, without host operations, resource accounting or evidence for seamless migration.
 
-## Where the common contract ends
-
-**Geometry** benefits from parameters, reuse and operations such as joining or transforming curves. Preserve editable segments, constraints and pivots. A contour can feed a geometric clip. A soft mask needs coverage from another drawing, its compositing order and a hit policy. Neither follows from the visible bounding box. Keep text as content, alignment and font requirements. Shaped glyphs and path samples are rebuildable. A replacement font can change bounds and attachments.
-
-**Materials** can compose layers and share presets. **Behavior** can share named expressions, event responses and animation recipes. Both can use typed parameters and explicit dependencies. Neither naturally inherits the placement's picking, parent transform or selection scope. Current can share one immutable description across pipes while each application retains its own rate, tint and accumulated travel. A bend invalidates distances and hits. A tint edit need not reset phase. Backdrop sampling needs ordered passes and expanded bounds. A trail needs history and reset rules. A material parameter cannot supply either facility by itself.
-
-**A third-party curve.** A supplier might offer `Hopper vessel { inset: 26 }` as easily as Circle. In the probe a small function produces straight sides and quadratic shoulders. Changing inset to 8 brings local point (18, 150) inside. Bounds alone would have selected it before the edit too. The sampler, clip query and hit test required no new shape branch. This is an example of a specialist graphic reducible to existing geometry.
-
-For a new curve algorithm, publish a versioned description of parameters, units, ranges, contour or anchor promises, bounds, hit features and supported edits. Supply the implementation for evaluation, invalidation and any specialist drawing. The same description should drive palette discovery, textual checks, completion, selection, transforms and bindings. A handle maps back to a parameter or shows its writer. Precise handles require that extra mapping. Preserve parameters when preview is unavailable. Converting to ordinary paths is an explicit loss of parametric editing.
-
-**Equal authoring status is feasible within known semantics.** Host permission to run code, allocate resources or issue an operation is separate. A descriptor alone cannot install a drawing algorithm. Check requirements before activation, preserve unresolved source, and offer only an authored reduction that meets the task. A bounded [pump section](water.md#b--a-view-inside-p-101) can look like one placement with its own camera, projection and solid picks. Numbers can replace an optional illustration. They cannot satisfy required depth inspection. If ordinary pipes must weave through that view, revisit the compositing boundary.
-
 ## Preparation and execution
 
-A can resolve Circle once against a supplied definition and specialize each set of arguments. Repeating that lookup or creating a generic instance on every draw would waste work. B can emit local shapes directly, but must link the owner's separate rules to the correct features and retain that mapping after batching. Both must trace a symptom such as a stopped rotor back through the chosen entry. For the east edit in the sketches, the trail should read
+A can resolve Circle once against a supplied definition and specialize each set of arguments. Repeating that lookup or creating a generic instance on every draw would waste work. B can emit local shapes directly, but must link the owner's separate rules to the correct features and retain that mapping after batching. Both must trace a symptom such as a stopped rotor back through the chosen entry. After changing east's right shaft source to north in the station sketch, an inspector should recover this trail.
 
 ```text
 east/right/rotor/vanes.angle → Rotor.speed → Pump.speed → PumpStation.rightSpeed
@@ -315,6 +426,10 @@ The [preparation probe](../../experiments/composition/prepare.mjs) produced iden
 
 The last two columns are alternatives. Full keys were cheaper for shallow drawings. Prefix sharing won in the binary tree, at the cost of walking links. The indicator probe updated seven indexed inputs and verified all colors. These are allocated array lengths for synthetic uniform depths and one consumer per input. They exclude author data, source ranges, allocator overhead, geometry search, temporary work and rendering. **No timing or total memory ranking follows.** The [earlier batching trial](graphics-evidence.md#timings) measured submission benefits for repeated shapes on one setup. Unique paths and clipping can remove that opportunity.
 
+**Geometry** benefits from parameters, reuse and operations such as joining or transforming curves. Preserve editable segments, constraints and pivots. A contour can feed a geometric clip. A soft mask needs coverage from another drawing, its compositing order and a hit policy. Neither follows from the visible bounding box. Keep text as content, alignment and font requirements. Shaped glyphs and path samples are rebuildable. A replacement font can change bounds and attachments.
+
+Backdrop effects need ordered inputs and expanded bounds. Trails need history and reset rules. A bounded [pump section](water.md#b--a-view-inside-p-101) can present one placement with its own camera and solid picks. Independent readings can replace an optional illustration. They cannot satisfy required depth inspection. Revisit that boundary if ordinary pipes must weave through the section.
+
 ## Evidence from other systems
 
 These are documented mechanisms. The cost and transfer judgments are specific to DSJ.
@@ -329,12 +444,12 @@ These are documented mechanisms. The cost and transfer judgments are specific to
 
 ## Owner decisions
 
-| Decision requested | Working recommendation | What would change it |
-|---|---|---|
-| Where should unification stop? | Adopt A for placement and public capabilities. Allow specialized records and execution. | Prefer B if representative vector editing or import loses constraints under A, or if B preserves cross-kind substitutions with materially simpler authoring and checking. |
-| What may cross a reuse boundary? | Expose settings, anchors, contours, events and operations explicitly. Preserve omission when forwarding. Keep groups local. Fork when the author wants independent ownership. | Frequent one-off changes forcing long forwarding chains or large forks would justify testing constrained nested overrides or published replacement slots against library upgrades. |
-| What can run as a scene? | Allow any supplied visual root. Require explicit dependencies and visible capability failure. | Introduce a separate view boundary where independent lifecycle, input isolation, camera or trust requires it. Revisit bounded rendering if shared depth is routine. |
+| Reasonable to decide now | Why, and what still needs testing |
+|---|---|
+| Share declaration and reference semantics across kinds. Reserve Component for placeable definitions, including layout and hit-only uses. | This preserves a predictable palette and permits reusable nonspatial behavior. Reopen the broader component model if independent nonspatial mounting and substitution become real host requirements. |
+| Prefer A for public placement, attachment and replacement. Treat a scene as an entry role. | Both A and B passed the limited probes. Try B on real vector imports if direct drawing records keep more constraints or materially simplify editing. A separate viewport may be necessary for spatial or input isolation. |
+| Keep public variation explicit and preserve omission. Require an identifiable owner for stateful applications, with intentional sharing. | The upgrade and phase trials expose silent coupling. Test whether authors can change a deeply nested outlet or handle without excessive forwarding, then upgrade the library. |
 
-**Next Phase II investigations.** Values should settle quality, defaults, units and read-only results. Relationships should specify ownership, frame conversion, identity through refactors and dependency cycles. Behavior should replay independent drafts, event forwarding, phases and late feedback across real binding changes. Language work should try both sketches with authors and external tools, including recovery after the reordered edit. Runtime work should compare selective allocation with retained occurrences on actual artwork, checking traces, teardown and host replacement.
+**Defer the mechanisms.** Values and relationships need to settle quality, default forwarding, geometry spaces, tolerance and invalidation. Behavior needs to test event ordering, reset, rebind and teardown under real data. Language and Designer need to try the handle and material sketches with human and external tool edits. Runtime and extension work should compare provider capabilities, trust, lifetime, presentation and picking on actual hosts. The probes select no grammar, storage layout, renderer, execution engine or permanent module boundary.
 
-The largest open risk is the cost of making a local exception deep inside a shared drawing. Give authors a real station and ask them to change just one outlet, keep its clip and operation routing correct, then adopt a library update. Record accidental shared changes, edits to callers, lost geometry and inspection failures. That result could reverse the preference for A or change the override policy. No grammar, file format, implementation stack or module boundary is selected here.
+**Smallest vocabulary.** A *definition* says what can be reused. A *use* selects it and supplies arguments in context. A *component* is a placeable definition and its spatial use is a *placement*. Geometry, material, behavior and interaction say what a use means. A scene is a role, an occurrence is an address and a live instance is a use in a session. “Graphic” describes the result, “resource” a dependency and “primitive” a stopping point for a particular provider. No extra authored entities follow from those words.
