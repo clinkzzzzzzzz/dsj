@@ -1,0 +1,17 @@
+{
+  "id": "Tank",
+  "inputs": { "level": "m³", "high": "m³" },
+  "settings": { "capacity": { "default": 120, "unit": "m³", "minExclusive": 0 } },
+  "draw": [
+    { "id": "vessel", "path": "M8 24 Q8 8 24 8 H96 Q112 8 112 24 V123 L86 158 H34 L8 123 Z", "fill": "#e1ebe5" },
+    { "id": "liquid", "rect": [8, 8, 104, 150], "clip": "vessel", "fill": "#3eaa87" },
+    { "id": "volume", "text": "— m³", "at": [60, 185], "align": "middle" },
+    { "id": "limit", "text": "LIMIT ?", "at": [60, 208], "align": "middle" }
+  ],
+  "let": { "fraction": "clamp(level / capacity, 0, 1)" },
+  "rules": {
+    "liquid.bottomFraction": { "value": "fraction", "missing": "hide" },
+    "volume.text": { "value": "format(level, '0.0 m³')", "missing": "— m³" },
+    "limit.text": { "value": "if(level >= high, 'HIGH', 'NORMAL')", "missing": "LIMIT ?" }
+  }
+}

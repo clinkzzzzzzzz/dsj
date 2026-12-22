@@ -1,0 +1,35 @@
+{
+  "id": "Pump",
+  "inputs": { "speed": "rpm", "flow": "m³/h", "running": "bool", "fault": "bool" },
+  "settings": { "rotorInk": { "type": "color", "default": "#137856" } },
+  "events": ["inspect"],
+  "anchors": { "out": [64, 32] },
+  "draw": [
+    { "id": "housing", "path": "M32 4 A28 28 0 1 0 60 38 H64 V26 H60 Q57 4 32 4 Z",
+      "fill": "#e1ebe5", "stroke": "#28554a", "width": 2 },
+    { "id": "rotor", "pivot": [32, 32], "group": [
+      { "path": "M29 29 Q10 25 20 15 L35 29 Q39 10 49 20 L35 35 Q54 39 44 49 L29 35 Q25 54 15 44 Z" },
+      { "circle": [32, 32, 5] }
+    ] },
+    { "id": "speedReadout", "text": "— rpm", "at": [76, 14] },
+    { "id": "meter", "text": "— m³/h", "at": [76, 78] },
+    { "id": "motor", "text": "RUN ?", "at": [-10, 82] },
+    { "id": "trip", "text": "FAULT ?", "at": [-10, 98] }
+  ],
+  // Slow the displayed speed. Never infer shaft motion from the meter.
+  "rules": {
+    "rotor.fill": { "value": "rotorInk" },
+    "rotor.angle": { "integrate": "speed * 0.1", "unit": "deg/s", "missing": "hold" },
+    "speedReadout.text": { "value": "format(speed, '0 rpm')", "missing": "— rpm" },
+    "meter.text": { "value": "format(flow, '+0 m³/h')", "missing": "— m³/h" },
+    "motor.text": { "value": "if(running, 'RUN', 'STOP')", "missing": "RUN ?" },
+    "trip.text": { "value": "if(fault, 'FAULT', 'OK')", "missing": "FAULT ?" }
+  },
+  "on": { "housing.activate": "inspect" },
+  "preview": [
+    { "speed": 900, "flow": 0, "running": true, "fault": false },
+    { "speed": -600, "flow": -30, "running": true, "fault": true },
+    { "speed": null, "flow": 12, "running": false, "fault": true },
+    { "speed": 0, "flow": null, "running": false, "fault": null }
+  ]
+}

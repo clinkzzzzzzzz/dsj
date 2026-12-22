@@ -1,0 +1,9 @@
+{
+  "id": "Valve",
+  "inputs": { "open": "bool" },
+  "draw": [
+    { "id": "body", "path": "M-18 -10 L18 10 V-10 L-18 10 Z", "fill": "#28554a" },
+    { "id": "position", "text": "?", "at": [0, 31], "align": "middle" }
+  ],
+  "rules": { "position.text": { "value": "if(open, 'OPEN', 'SHUT')", "missing": "?" } }
+}

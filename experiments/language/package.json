@@ -1,0 +1,11 @@
+{
+  "name": "dsj-language-study",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node study.mjs" },
+  "devDependencies": {
+    "acorn": "8.19.2",
+    "jsonc-parser": "3.3.1",
+    "yaml": "2.9.1"
+  }
+}

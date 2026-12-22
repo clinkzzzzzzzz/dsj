@@ -1,0 +1,260 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 466" font-family="sans-serif">
+<rect width="1600" height="466" fill="#fbfaf4"/><path d="M800 20 V446" stroke="#c7d9ca"/>
+<g transform="translate(0 0)"><text x="32" y="39" fill="#244c41" font-size="19">04 s    /    Zero flow, valve open</text><g transform="translate(20 60)">
+<path d="M390 80 H398 V304 H390 Z" fill="#76958a" />
+</g>
+<g transform="translate(93 88)">
+</g>
+<g transform="translate(93 88)">
+<path d="M64 32 C111 34.24 116 52 164 52 H317" fill="none" stroke="#cfdfd7" stroke-width="10"/>
+<text x="268" y="41" fill="#8ca19b" font-size="20">0</text>
+<text x="-45" y="37" fill="#647870" font-size="14">P1</text>
+</g>
+<g transform="translate(93 88)">
+<path d="M32 4 A28 28 0 1 0 60 38 H64 V26 H60 Q57 4 32 4 Z" fill="#d4e6dc" />
+</g>
+<g transform="translate(93 88)">
+<path d="M29 29 Q10 25 20 15 L35 29 Q39 10 49 20 L35 35 Q54 39 44 49 L29 35 Q25 54 15 44 Z" fill="#137856" transform="rotate(495 32 32)"/>
+<circle cx="32" cy="32" r="4" fill="#244c41"/>
+</g>
+<g transform="translate(93 88)">
+<text x="76" y="14" fill="#244c41" font-size="14">0 rpm</text>
+</g>
+<g transform="translate(93 88)">
+<text x="102" y="82" fill="#244c41" font-size="14">0 m³/h</text>
+</g>
+<g transform="translate(93 88)">
+<text x="-4" y="82" fill="#244c41" font-size="14">RUN</text>
+</g>
+<g transform="translate(93 88)">
+<text x="41" y="82" fill="#244c41" font-size="14">OK</text>
+</g>
+<g transform="translate(322 140)">
+<path d="M-18 -10 L18 10 V-10 L-18 10 Z" fill="#28554a" />
+</g>
+<g transform="translate(322 140)">
+<text x="-18" y="31" fill="#244c41" font-size="14">OPEN</text>
+</g>
+<g transform="translate(93 198)">
+</g>
+<g transform="translate(93 198)">
+<path d="M64 32 C111 35.84 116 52 164 52 H317" fill="none" stroke="#cfdfd7" stroke-width="10"/>
+<path d="M64 32 C111 35.84 116 52 164 52 H317" fill="none" stroke="#318569" stroke-width="5" stroke-dasharray="12 16" stroke-dashoffset="-244.79999999999998"/>
+<text x="268" y="41" fill="#318569" font-size="20">→</text>
+<text x="-45" y="37" fill="#647870" font-size="14">P2</text>
+</g>
+<g transform="translate(93 198)">
+<path d="M32 4 A28 28 0 1 0 60 38 H64 V26 H60 Q57 4 32 4 Z" fill="#d4e6dc" />
+</g>
+<g transform="translate(93 198)">
+<path d="M29 29 Q10 25 20 15 L35 29 Q39 10 49 20 L35 35 Q54 39 44 49 L29 35 Q25 54 15 44 Z" fill="#16658a" transform="rotate(388 32 32)"/>
+<circle cx="32" cy="32" r="4" fill="#244c41"/>
+</g>
+<g transform="translate(93 198)">
+<text x="76" y="14" fill="#244c41" font-size="14">1010 rpm</text>
+</g>
+<g transform="translate(93 198)">
+<text x="102" y="82" fill="#244c41" font-size="14">55 m³/h</text>
+</g>
+<g transform="translate(93 198)">
+<text x="-4" y="82" fill="#244c41" font-size="14">RUN</text>
+</g>
+<g transform="translate(93 198)">
+<text x="41" y="82" fill="#244c41" font-size="14">OK</text>
+</g>
+<g transform="translate(322 250)">
+<path d="M-18 -10 L18 10 V-10 L-18 10 Z" fill="#28554a" />
+</g>
+<g transform="translate(322 250)">
+<text x="-18" y="31" fill="#244c41" font-size="14">OPEN</text>
+</g>
+<g transform="translate(93 308)">
+</g>
+<g transform="translate(93 308)">
+<path d="M64 32 C111 34.48 116 52 164 52 H317" fill="none" stroke="#cfdfd7" stroke-width="10"/>
+<path d="M64 32 C111 34.48 116 52 164 52 H317" fill="none" stroke="#318569" stroke-width="5" stroke-dasharray="12 16" stroke-dashoffset="0"/>
+<text x="268" y="41" fill="#318569" font-size="20">→</text>
+<text x="-45" y="37" fill="#647870" font-size="14">P3</text>
+</g>
+<g transform="translate(93 308)">
+<path d="M32 4 A28 28 0 1 0 60 38 H64 V26 H60 Q57 4 32 4 Z" fill="#d4e6dc" />
+</g>
+<g transform="translate(93 308)">
+<path d="M29 29 Q10 25 20 15 L35 29 Q39 10 49 20 L35 35 Q54 39 44 49 L29 35 Q25 54 15 44 Z" fill="#137856" transform="rotate(0 32 32)"/>
+<circle cx="32" cy="32" r="4" fill="#244c41"/>
+</g>
+<g transform="translate(93 308)">
+<text x="76" y="14" fill="#244c41" font-size="14">600 rpm</text>
+</g>
+<g transform="translate(93 308)">
+<text x="102" y="82" fill="#244c41" font-size="14">32 m³/h</text>
+</g>
+<g transform="translate(93 308)">
+<text x="-4" y="82" fill="#244c41" font-size="14">RUN</text>
+</g>
+<g transform="translate(93 308)">
+<text x="41" y="82" fill="#244c41" font-size="14">OK</text>
+</g>
+<g transform="translate(322 360)">
+<path d="M-18 -10 L18 10 V-10 L-18 10 Z" fill="#28554a" />
+</g>
+<g transform="translate(322 360)">
+<text x="-18" y="31" fill="#244c41" font-size="14">OPEN</text>
+</g>
+<g transform="translate(552 50)">
+<path d="M8 24 Q8 8 24 8 H96 Q112 8 112 24 V123 L86 158 H34 L8 123 Z" fill="#e1ebe5" />
+</g>
+<g transform="translate(552 50)">
+<clipPath id="t4-liquid"><path d="M8 24 Q8 8 24 8 H96 Q112 8 112 24 V123 L86 158 H34 L8 123 Z" fill="#244c41" /></clipPath>
+<rect x="8" y="73.99999999999999" width="104" height="84.00000000000001" fill="#3eaa87" clip-path="url(#t4-liquid)"/>
+</g>
+<g transform="translate(552 50)">
+<text x="26" y="185" fill="#244c41" font-size="14">67.2 m³</text>
+</g>
+<g transform="translate(552 50)">
+<text x="26" y="208" fill="#244c41" font-size="14">NORMAL</text>
+</g>
+<g transform="translate(462 292)">
+<rect x="0" y="0" width="300" height="112" rx="9" fill="#e5ede7"/>
+<text x="22" y="38" fill="#244c41" font-size="15">P1   /   SECTION UNAVAILABLE</text>
+<text x="22" y="75" fill="#587568" font-size="14">Reduced view  ·  readings only</text>
+</g>
+<g transform="translate(462 292)">
+<text x="0" y="136" fill="#244c41" font-size="14">0 rpm</text>
+</g>
+<g transform="translate(462 292)">
+<text x="102" y="136" fill="#244c41" font-size="14">0 m³/h</text>
+</g>
+<g transform="translate(462 292)">
+<text x="214" y="136" fill="#244c41" font-size="14">0.28 MPa</text>
+</g></g>
+<g transform="translate(800 0)"><text x="32" y="39" fill="#244c41" font-size="19">09 s    /    Reverse flow, pressure lost</text><g transform="translate(20 60)">
+<path d="M390 80 H398 V304 H390 Z" fill="#76958a" />
+</g>
+<g transform="translate(93 88)">
+</g>
+<g transform="translate(93 88)">
+<path d="M64 32 C111 32 116 52 164 52 H317" fill="none" stroke="#cfdfd7" stroke-width="10"/>
+<path d="M64 32 C111 32 116 52 164 52 H317" fill="none" stroke="#3668ac" stroke-width="5" stroke-dasharray="12 16" stroke-dashoffset="-202.8"/>
+<text x="268" y="41" fill="#3668ac" font-size="20">←</text>
+<text x="-45" y="37" fill="#647870" font-size="14">P1</text>
+</g>
+<g transform="translate(93 88)">
+<path d="M32 4 A28 28 0 1 0 60 38 H64 V26 H60 Q57 4 32 4 Z" fill="#d4e6dc" />
+</g>
+<g transform="translate(93 88)">
+<path d="M29 29 Q10 25 20 15 L35 29 Q39 10 49 20 L35 35 Q54 39 44 49 L29 35 Q25 54 15 44 Z" fill="#137856" transform="rotate(296 32 32)"/>
+<circle cx="32" cy="32" r="4" fill="#244c41"/>
+</g>
+<g transform="translate(93 88)">
+<text x="76" y="14" fill="#244c41" font-size="14">-890 rpm</text>
+</g>
+<g transform="translate(93 88)">
+<text x="102" y="82" fill="#244c41" font-size="14">-52 m³/h</text>
+</g>
+<g transform="translate(93 88)">
+<text x="-4" y="82" fill="#244c41" font-size="14">RUN</text>
+</g>
+<g transform="translate(93 88)">
+<text x="41" y="82" fill="#244c41" font-size="14">OK</text>
+</g>
+<g transform="translate(322 140)">
+<path d="M-18 -10 L18 10 V-10 L-18 10 Z" fill="#28554a" />
+</g>
+<g transform="translate(322 140)">
+<text x="-18" y="31" fill="#244c41" font-size="14">OPEN</text>
+</g>
+<g transform="translate(93 198)">
+</g>
+<g transform="translate(93 198)">
+<path d="M64 32 C111 35.28 116 52 164 52 H317" fill="none" stroke="#cfdfd7" stroke-width="10"/>
+<path d="M64 32 C111 35.28 116 52 164 52 H317" fill="none" stroke="#318569" stroke-width="5" stroke-dasharray="12 16" stroke-dashoffset="-524.3999999999999"/>
+<text x="268" y="41" fill="#318569" font-size="20">→</text>
+<text x="-45" y="37" fill="#647870" font-size="14">P2</text>
+</g>
+<g transform="translate(93 198)">
+<path d="M32 4 A28 28 0 1 0 60 38 H64 V26 H60 Q57 4 32 4 Z" fill="#d4e6dc" />
+</g>
+<g transform="translate(93 198)">
+<path d="M29 29 Q10 25 20 15 L35 29 Q39 10 49 20 L35 35 Q54 39 44 49 L29 35 Q25 54 15 44 Z" fill="#16658a" transform="rotate(826 32 32)"/>
+<circle cx="32" cy="32" r="4" fill="#244c41"/>
+</g>
+<g transform="translate(93 198)">
+<text x="76" y="14" fill="#244c41" font-size="14">1090 rpm</text>
+</g>
+<g transform="translate(93 198)">
+<text x="102" y="82" fill="#244c41" font-size="14">60 m³/h</text>
+</g>
+<g transform="translate(93 198)">
+<text x="-4" y="82" fill="#244c41" font-size="14">RUN</text>
+</g>
+<g transform="translate(93 198)">
+<text x="41" y="82" fill="#244c41" font-size="14">OK</text>
+</g>
+<g transform="translate(322 250)">
+<path d="M-18 -10 L18 10 V-10 L-18 10 Z" fill="#28554a" />
+</g>
+<g transform="translate(322 250)">
+<text x="-18" y="31" fill="#244c41" font-size="14">OPEN</text>
+</g>
+<g transform="translate(93 308)">
+</g>
+<g transform="translate(93 308)">
+<path d="M64 32 C111 35.04 116 52 164 52 H317" fill="none" stroke="#cfdfd7" stroke-width="10"/>
+<path d="M64 32 C111 35.04 116 52 164 52 H317" fill="none" stroke="#318569" stroke-width="5" stroke-dasharray="12 16" stroke-dashoffset="-428.4"/>
+<text x="268" y="41" fill="#318569" font-size="20">→</text>
+<text x="-45" y="37" fill="#647870" font-size="14">P3</text>
+</g>
+<g transform="translate(93 308)">
+<path d="M32 4 A28 28 0 1 0 60 38 H64 V26 H60 Q57 4 32 4 Z" fill="#d4e6dc" />
+</g>
+<g transform="translate(93 308)">
+<path d="M29 29 Q10 25 20 15 L35 29 Q39 10 49 20 L35 35 Q54 39 44 49 L29 35 Q25 54 15 44 Z" fill="#137856" transform="rotate(603 32 32)"/>
+<circle cx="32" cy="32" r="4" fill="#244c41"/>
+</g>
+<g transform="translate(93 308)">
+<text x="76" y="14" fill="#244c41" font-size="14">1280 rpm</text>
+</g>
+<g transform="translate(93 308)">
+<text x="102" y="82" fill="#244c41" font-size="14">78 m³/h</text>
+</g>
+<g transform="translate(93 308)">
+<text x="-4" y="82" fill="#244c41" font-size="14">RUN</text>
+</g>
+<g transform="translate(93 308)">
+<text x="41" y="82" fill="#244c41" font-size="14">OK</text>
+</g>
+<g transform="translate(322 360)">
+<path d="M-18 -10 L18 10 V-10 L-18 10 Z" fill="#28554a" />
+</g>
+<g transform="translate(322 360)">
+<text x="-18" y="31" fill="#244c41" font-size="14">OPEN</text>
+</g>
+<g transform="translate(552 50)">
+<path d="M8 24 Q8 8 24 8 H96 Q112 8 112 24 V123 L86 158 H34 L8 123 Z" fill="#e1ebe5" />
+</g>
+<g transform="translate(552 50)">
+<clipPath id="t9-liquid"><path d="M8 24 Q8 8 24 8 H96 Q112 8 112 24 V123 L86 158 H34 L8 123 Z" fill="#244c41" /></clipPath>
+<rect x="8" y="77.00000000000001" width="104" height="80.99999999999999" fill="#3eaa87" clip-path="url(#t9-liquid)"/>
+</g>
+<g transform="translate(552 50)">
+<text x="26" y="185" fill="#244c41" font-size="14">64.8 m³</text>
+</g>
+<g transform="translate(552 50)">
+<text x="26" y="208" fill="#935319" font-size="14">LIMIT ?</text>
+</g>
+<g transform="translate(462 292)">
+<rect x="0" y="0" width="300" height="112" rx="9" fill="#e5ede7"/>
+<text x="22" y="38" fill="#244c41" font-size="15">P1   /   SECTION UNAVAILABLE</text>
+<text x="22" y="75" fill="#587568" font-size="14">Reduced view  ·  readings only</text>
+</g>
+<g transform="translate(462 292)">
+<text x="0" y="136" fill="#244c41" font-size="14">-890 rpm</text>
+</g>
+<g transform="translate(462 292)">
+<text x="102" y="136" fill="#244c41" font-size="14">-52 m³/h</text>
+</g>
+<g transform="translate(462 292)">
+<text x="214" y="136" fill="#935319" font-size="14">— MPa</text>
+</g></g>
+</svg>
