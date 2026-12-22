@@ -1,0 +1,168 @@
+{
+  "browser": "153.0.8010.12",
+  "node": "v22.23.1",
+  "profile": "default",
+  "runs": [
+    {
+      "pass": 0,
+      "mode": "canvas",
+      "load": "dense",
+      "device": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "samples": 4,
+        "timer": false,
+        "adapter": null
+      },
+      "resources": {
+        "paths": 160
+      },
+      "disjoint": false,
+      "memory": [
+        2.643,
+        17.026
+      ],
+      "callback": [
+        36,
+        16.7,
+        16.8,
+        16.8
+      ],
+      "long": 0,
+      "sync": [
+        36,
+        1.7,
+        2.5,
+        2.9
+      ],
+      "gpu": null
+    },
+    {
+      "pass": 0,
+      "mode": "kit",
+      "load": "dense",
+      "device": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "samples": 4,
+        "timer": false,
+        "adapter": null
+      },
+      "resources": {
+        "paths": 160,
+        "paragraphs": 48,
+        "wasmBytes": 161087488
+      },
+      "disjoint": false,
+      "memory": [
+        6.161,
+        17.151
+      ],
+      "callback": [
+        36,
+        66.6,
+        83.3,
+        83.4
+      ],
+      "long": 36,
+      "sync": [
+        36,
+        10.6,
+        30.1,
+        31.6
+      ],
+      "gpu": null
+    },
+    {
+      "pass": 0,
+      "mode": "three",
+      "load": "dense",
+      "device": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "samples": 4,
+        "timer": false,
+        "adapter": null
+      },
+      "resources": {
+        "calls": 459,
+        "geometries": 221,
+        "textures": 0,
+        "slots": 18
+      },
+      "disjoint": false,
+      "memory": [
+        10.595,
+        24.973
+      ],
+      "callback": [
+        36,
+        49.9,
+        50.1,
+        50.1
+      ],
+      "long": 21,
+      "sync": [
+        36,
+        4.1,
+        5.8,
+        6.3
+      ],
+      "gpu": null
+    },
+    {
+      "pass": 0,
+      "mode": "space",
+      "load": "effects",
+      "device": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "samples": 4,
+        "timer": false,
+        "adapter": null
+      },
+      "resources": {
+        "paths": 140,
+        "calls": 431,
+        "triangles": 185760,
+        "geometries": 201,
+        "textures": 18
+      },
+      "disjoint": false,
+      "memory": [
+        10.656,
+        23.127
+      ],
+      "callback": [
+        36,
+        766.6,
+        783.4,
+        800
+      ],
+      "long": 36,
+      "sync": [
+        36,
+        2.7,
+        4.5,
+        4.5
+      ],
+      "gpu": null
+    }
+  ],
+  "lifetime": {},
+  "latency": {},
+  "features": {
+    "2d_canvas": "unavailable_software",
+    "direct_rendering_display_compositor": "disabled_off_ok",
+    "gpu_compositing": "disabled_software",
+    "multiple_raster_threads": "enabled_on",
+    "opengl": "disabled_off",
+    "rasterization": "disabled_software",
+    "raw_draw": "disabled_off_ok",
+    "skia_graphite": "disabled_off",
+    "trees_in_viz": "disabled_off",
+    "video_decode": "disabled_software",
+    "video_encode": "disabled_software",
+    "vulkan": "disabled_off",
+    "webgl": "unavailable_software",
+    "webgpu": "unavailable_software",
+    "webgpu_on_vk_via_gl_interop": "disabled_off",
+    "webnn": "unavailable_software"
+  }
+}

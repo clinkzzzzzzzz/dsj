@@ -1,0 +1,32 @@
+{
+  "id": "Station",
+  "inputs": { "a": "Train", "b": "Train", "c": "Train" },
+  "events": ["inspect"],
+  "materials": {
+    "stream": {
+      "effect": "lab.current@1", "requires": "pathLight", "fallback": "signedArrows",
+      "tint": "#318569", "gain": 1, "rate": "flow * 1.2", "pressureLoss": "fixed"
+    }
+  },
+  "draw": [
+    { "id": "header", "path": "M390 80 V300", "stroke": "#76958a", "width": 8 },
+    { "id": "line1", "from": "p1.out", "route": "C184 60 189 80 237 80 H390",
+      "material": "stream", "bind": { "flow": "a.flow", "pressure": "a.pressure" } },
+    { "id": "line2", "from": "p2.out", "route": "C184 170 189 190 237 190 H390",
+      "material": "stream", "bind": { "flow": "b.flow", "pressure": "b.pressure" } },
+    { "id": "line3", "from": "p3.out", "route": "C184 280 189 300 237 300 H390",
+      "material": "stream", "bind": { "flow": "c.flow", "pressure": "c.pressure" } },
+
+    { "id": "p1", "use": "Pump", "x": 73, "y": 28, "on": { "inspect": "inspect" },
+      "bind": { "speed": "a.rpm", "flow": "a.flow", "running": "a.run", "fault": "a.trip" } },
+    { "id": "p2", "use": "Pump", "x": 73, "y": 138, "on": { "inspect": "inspect" },
+      "bind": { "speed": "b.rpm", "flow": "b.flow", "running": "b.run", "fault": "b.trip" } },
+    { "id": "p3", "use": "Pump", "x": 73, "y": 248, "on": { "inspect": "inspect" },
+      "bind": { "speed": "c.rpm", "flow": "c.flow", "running": "c.run", "fault": "c.trip" } },
+
+    { "id": "v1", "use": "Valve", "x": 302, "y": 80, "bind": { "open": "a.valveOpen" } },
+    { "id": "v2", "use": "Valve", "x": 302, "y": 190, "bind": { "open": "b.valveOpen" } },
+    { "id": "v3", "use": "Valve", "x": 302, "y": 300, "bind": { "open": "c.valveOpen" } }
+  ],
+  "review": { "lab.note": "Check speed with the commissioning team." }
+}

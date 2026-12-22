@@ -1,0 +1,390 @@
+{
+  "whole": [
+    {
+      "frames": 60,
+      "usedSize": 3766544,
+      "backingStorageSize": 17932189,
+      "paths": 164,
+      "paragraphs": 49,
+      "wasmBytes": 134217728
+    },
+    {
+      "frames": 120,
+      "usedSize": 3826692,
+      "backingStorageSize": 17932189,
+      "paths": 162,
+      "paragraphs": 48,
+      "wasmBytes": 134217728
+    },
+    {
+      "frames": 180,
+      "usedSize": 3806980,
+      "backingStorageSize": 17932189,
+      "paths": 160,
+      "paragraphs": 48,
+      "wasmBytes": 193331200
+    },
+    {
+      "frames": 240,
+      "usedSize": 3810476,
+      "backingStorageSize": 17932189,
+      "paths": 157,
+      "paragraphs": 47,
+      "wasmBytes": 231997440
+    },
+    {
+      "frames": 300,
+      "usedSize": 3824768,
+      "backingStorageSize": 17932189,
+      "paths": 158,
+      "paragraphs": 48,
+      "wasmBytes": 278396928
+    },
+    {
+      "frames": 360,
+      "usedSize": 3853740,
+      "backingStorageSize": 17932189,
+      "paths": 160,
+      "paragraphs": 48,
+      "wasmBytes": 334102528
+    },
+    {
+      "frames": 420,
+      "usedSize": 3858464,
+      "backingStorageSize": 17932189,
+      "paths": 162,
+      "paragraphs": 49,
+      "wasmBytes": 400949248
+    },
+    {
+      "frames": 480,
+      "usedSize": 3862248,
+      "backingStorageSize": 17932189,
+      "paths": 162,
+      "paragraphs": 48,
+      "wasmBytes": 481165312
+    },
+    {
+      "frames": 540,
+      "usedSize": 3897784,
+      "backingStorageSize": 17932189,
+      "paths": 160,
+      "paragraphs": 48,
+      "wasmBytes": 481165312
+    },
+    {
+      "frames": 600,
+      "usedSize": 3894940,
+      "backingStorageSize": 17932189,
+      "paths": 157,
+      "paragraphs": 47,
+      "wasmBytes": 577437696
+    }
+  ],
+  "plain": [
+    {
+      "frames": 60,
+      "usedSize": 3746796,
+      "backingStorageSize": 17932189,
+      "paths": 164,
+      "paragraphs": 49,
+      "wasmBytes": 134217728
+    },
+    {
+      "frames": 120,
+      "usedSize": 3809268,
+      "backingStorageSize": 17932189,
+      "paths": 162,
+      "paragraphs": 48,
+      "wasmBytes": 134217728
+    },
+    {
+      "frames": 180,
+      "usedSize": 3798244,
+      "backingStorageSize": 17932189,
+      "paths": 160,
+      "paragraphs": 48,
+      "wasmBytes": 134217728
+    },
+    {
+      "frames": 240,
+      "usedSize": 3805884,
+      "backingStorageSize": 17932189,
+      "paths": 157,
+      "paragraphs": 47,
+      "wasmBytes": 134217728
+    },
+    {
+      "frames": 300,
+      "usedSize": 3817632,
+      "backingStorageSize": 17932189,
+      "paths": 158,
+      "paragraphs": 48,
+      "wasmBytes": 134217728
+    },
+    {
+      "frames": 360,
+      "usedSize": 3844272,
+      "backingStorageSize": 17932189,
+      "paths": 160,
+      "paragraphs": 48,
+      "wasmBytes": 134217728
+    },
+    {
+      "frames": 420,
+      "usedSize": 3849428,
+      "backingStorageSize": 17932189,
+      "paths": 162,
+      "paragraphs": 49,
+      "wasmBytes": 134217728
+    },
+    {
+      "frames": 480,
+      "usedSize": 3852916,
+      "backingStorageSize": 17932189,
+      "paths": 162,
+      "paragraphs": 48,
+      "wasmBytes": 134217728
+    },
+    {
+      "frames": 540,
+      "usedSize": 3888400,
+      "backingStorageSize": 17932189,
+      "paths": 160,
+      "paragraphs": 48,
+      "wasmBytes": 134217728
+    },
+    {
+      "frames": 600,
+      "usedSize": 3885236,
+      "backingStorageSize": 17932189,
+      "paths": 157,
+      "paragraphs": 47,
+      "wasmBytes": 134217728
+    },
+    {
+      "frames": 660,
+      "usedSize": 3889908,
+      "backingStorageSize": 17932189,
+      "paths": 156,
+      "paragraphs": 48,
+      "wasmBytes": 134217728
+    },
+    {
+      "frames": 720,
+      "usedSize": 3899056,
+      "backingStorageSize": 17932189,
+      "paths": 158,
+      "paragraphs": 48,
+      "wasmBytes": 134217728
+    }
+  ],
+  "runs": [
+    {
+      "frames": 60,
+      "usedSize": 3766076,
+      "backingStorageSize": 17932137,
+      "paths": 164,
+      "paragraphs": 139,
+      "wasmBytes": 134217728
+    },
+    {
+      "frames": 120,
+      "usedSize": 3834900,
+      "backingStorageSize": 17932137,
+      "paths": 162,
+      "paragraphs": 152,
+      "wasmBytes": 134217728
+    },
+    {
+      "frames": 180,
+      "usedSize": 3835840,
+      "backingStorageSize": 17932137,
+      "paths": 160,
+      "paragraphs": 171,
+      "wasmBytes": 134217728
+    },
+    {
+      "frames": 240,
+      "usedSize": 3842812,
+      "backingStorageSize": 17932137,
+      "paths": 157,
+      "paragraphs": 177,
+      "wasmBytes": 134217728
+    },
+    {
+      "frames": 300,
+      "usedSize": 3858280,
+      "backingStorageSize": 17932137,
+      "paths": 158,
+      "paragraphs": 188,
+      "wasmBytes": 134217728
+    },
+    {
+      "frames": 360,
+      "usedSize": 3882480,
+      "backingStorageSize": 17932137,
+      "paths": 160,
+      "paragraphs": 191,
+      "wasmBytes": 134217728
+    },
+    {
+      "frames": 420,
+      "usedSize": 3889184,
+      "backingStorageSize": 17932137,
+      "paths": 162,
+      "paragraphs": 191,
+      "wasmBytes": 134217728
+    },
+    {
+      "frames": 480,
+      "usedSize": 3890556,
+      "backingStorageSize": 17932137,
+      "paths": 162,
+      "paragraphs": 191,
+      "wasmBytes": 134217728
+    },
+    {
+      "frames": 540,
+      "usedSize": 3926116,
+      "backingStorageSize": 17932137,
+      "paths": 160,
+      "paragraphs": 191,
+      "wasmBytes": 134217728
+    },
+    {
+      "frames": 600,
+      "usedSize": 3925248,
+      "backingStorageSize": 17932137,
+      "paths": 157,
+      "paragraphs": 191,
+      "wasmBytes": 134217728
+    },
+    {
+      "frames": 660,
+      "usedSize": 3931184,
+      "backingStorageSize": 17932137,
+      "paths": 156,
+      "paragraphs": 191,
+      "wasmBytes": 134217728
+    },
+    {
+      "frames": 720,
+      "usedSize": 3932180,
+      "backingStorageSize": 17932137,
+      "paths": 158,
+      "paragraphs": 191,
+      "wasmBytes": 134217728
+    }
+  ],
+  "browser": [
+    {
+      "frames": 60,
+      "usedSize": 5613936,
+      "backingStorageSize": 20820546,
+      "calls": 468,
+      "geometries": 225,
+      "textures": 0,
+      "slots": 18
+    },
+    {
+      "frames": 120,
+      "usedSize": 5696260,
+      "backingStorageSize": 20811258,
+      "calls": 464,
+      "geometries": 223,
+      "textures": 0,
+      "slots": 18
+    },
+    {
+      "frames": 180,
+      "usedSize": 5776836,
+      "backingStorageSize": 20849373,
+      "calls": 457,
+      "geometries": 221,
+      "textures": 0,
+      "slots": 18
+    },
+    {
+      "frames": 240,
+      "usedSize": 5790916,
+      "backingStorageSize": 20827852,
+      "calls": 468,
+      "geometries": 219,
+      "textures": 0,
+      "slots": 18
+    },
+    {
+      "frames": 300,
+      "usedSize": 5839752,
+      "backingStorageSize": 20836294,
+      "calls": 466,
+      "geometries": 220,
+      "textures": 0,
+      "slots": 18
+    },
+    {
+      "frames": 360,
+      "usedSize": 5846968,
+      "backingStorageSize": 20814910,
+      "calls": 459,
+      "geometries": 221,
+      "textures": 0,
+      "slots": 18
+    },
+    {
+      "frames": 420,
+      "usedSize": 5870604,
+      "backingStorageSize": 20817142,
+      "calls": 463,
+      "geometries": 223,
+      "textures": 0,
+      "slots": 18
+    },
+    {
+      "frames": 480,
+      "usedSize": 5868700,
+      "backingStorageSize": 20811454,
+      "calls": 466,
+      "geometries": 223,
+      "textures": 0,
+      "slots": 18
+    },
+    {
+      "frames": 540,
+      "usedSize": 5951772,
+      "backingStorageSize": 20845150,
+      "calls": 457,
+      "geometries": 221,
+      "textures": 0,
+      "slots": 18
+    },
+    {
+      "frames": 600,
+      "usedSize": 5948744,
+      "backingStorageSize": 20829526,
+      "calls": 466,
+      "geometries": 219,
+      "textures": 0,
+      "slots": 18
+    },
+    {
+      "frames": 660,
+      "usedSize": 5950604,
+      "backingStorageSize": 20830102,
+      "calls": 464,
+      "geometries": 218,
+      "textures": 0,
+      "slots": 18
+    },
+    {
+      "frames": 720,
+      "usedSize": 5957576,
+      "backingStorageSize": 20814046,
+      "calls": 457,
+      "geometries": 219,
+      "textures": 0,
+      "slots": 18
+    }
+  ]
+}

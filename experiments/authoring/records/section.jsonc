@@ -1,0 +1,23 @@
+{
+  "id": "Section",
+  "inputs": { "rpm": "rpm", "flow": "m³/h", "pressure": "MPa" },
+  "settings": {
+    "gain": { "default": 1, "range": [0, 2] },
+    "outletY": { "default": 1.13, "range": [0.8, 1.4] }
+  },
+  "draw": [
+    { "id": "cutaway", "view": "lab.centrifugal@2", "model": "lab.volute@7",
+      "bounds": [0, 0, 300, 118], "camera": "oblique", "requires": ["depth", "litTube"],
+      "bind": { "shaft": "rpm", "current": "flow", "light": "pressure" },
+      "set": { "brightness": "gain", "outlet": "outletY" },
+      "fallback": { "label": "SECTION UNAVAILABLE", "keep": ["shaft", "rate", "pt"] } },
+    { "id": "shaft", "text": "— rpm", "at": [0, 144] },
+    { "id": "rate", "text": "— m³/h", "at": [92, 144] },
+    { "id": "pt", "text": "— MPa", "at": [202, 144] }
+  ],
+  "rules": {
+    "shaft.text": { "value": "format(rpm, '0 rpm')", "missing": "— rpm" },
+    "rate.text": { "value": "format(flow, '+0 m³/h')", "missing": "— m³/h" },
+    "pt.text": { "value": "format(pressure, '0.00 MPa')", "missing": "— MPa" }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "dsj-authoring-study",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node probe.mjs" },
+  "devDependencies": {
+    "jsonc-parser": "3.3.1",
+    "saxes": "6.0.0"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "Review",
+  "types": {
+    "Train": { "rpm": "rpm", "flow": "m³/h", "run": "bool", "trip": "bool", "valveOpen": "bool", "pressure": "MPa" }
+  },
+  "inputs": { "north": "Train", "middle": "Train", "south": "Train", "volume": "m³", "limit": "m³" },
+  "events": ["inspect"],
+  "draw": [
+    { "id": "transfer", "use": "Station", "x": 20, "y": 60, "on": { "inspect": "inspect" },
+      "bind": { "a": "north", "b": "middle", "c": "south" } },
+    { "id": "reserve", "use": "Tank", "x": 552, "y": 50, "bind": { "level": "volume", "high": "limit" } },
+    { "id": "detail", "use": "Section", "x": 462, "y": 292, "set": { "gain": 0.8 },
+      "bind": { "rpm": "north.rpm", "flow": "north.flow", "pressure": "north.pressure" } }
+  ]
+}

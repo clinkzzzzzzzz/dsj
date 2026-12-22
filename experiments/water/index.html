@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DSJ · Water studies</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #172520;
+      color: #eef6ed;
+      margin: 0;
+      font: 14px system-ui;
+    }
+    main {
+      max-width: 1920px;
+      margin: auto;
+    }
+    .interactive main {
+      max-width: min(1920px, max(840px, calc(177.77vh - 262px)));
+    }
+    section {
+      position: relative;
+      aspect-ratio: 16/9;
+      overflow: hidden;
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    #stage {
+      touch-action: none;
+      cursor: crosshair;
+    }
+    footer {
+      padding: 12px 20px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    button,
+    select,
+    input {
+      accent-color: #8adab9;
+      vertical-align: middle;
+    }
+    button,
+    select {
+      padding: 7px 12px;
+      background: #283f36;
+      border: 1px solid #728e82;
+      color: inherit;
+      border-radius: 6px;
+    }
+    button {
+      cursor: pointer;
+    }
+    #status {
+      position: relative;
+      display: block;
+      color: #ffcb86;
+      padding: 0 20px;
+    }
+    #stage[style*='hidden'] + #status {
+      position: fixed;
+      top: 20px;
+    }
+    #status:empty {
+      display: none;
+    }
+    #info {
+      color: #b3ded0;
+      margin: 0 20px 18px;
+      font: 14px monospace;
+    }
+    #info:empty {
+      display: none;
+    }
+    label {
+      white-space: nowrap;
+    }
+    small {
+      padding: 0 20px 18px;
+      display: block;
+      color: #c0d3c9;
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./node_modules/three/build/three.module.js",
+        "three/addons/": "./node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+  <main>
+    <section id="stage" aria-label="Interactive simulated pumping station"></section>
+    <output id="status">Loading font and renderer…</output>
+    <footer>
+      <b>DSJ / WATER</b>
+      <select id="mode" aria-label="Work and renderer">
+        <option value="kit">A · CanvasKit</option>
+        <option value="three">A · Three.js + browser text</option>
+        <option value="canvas">A · Canvas 2D</option>
+        <option value="space">B · Three.js cutaway</option>
+        <option value="layer">B · Three.js + CanvasKit labels</option>
+        <option value="reduced">B · Reduced instruments</option>
+      </select>
+      <button id="play">Pause</button>
+      <label>Time <input type="range" id="time" min="0" max="11.99" step=".01" /></label>
+      <label id="editLabel"><input type="checkbox" id="edit" /> Edit handles</label>
+      <label id="sizeLabel"
+        >Size <input type="range" id="size" min=".75" max="1.05" step=".01" value="1"
+      /></label>
+      <label
+        >Flow
+        <select id="bind">
+          <option>A</option>
+          <option>B</option>
+          <option>C</option>
+        </select></label
+      >
+      <label>Tint <input id="tint" type="color" /></label>
+      <label id="outletLabel"
+        >Outlet Y <input type="range" id="outlet" min="-.5" max="1.2" step=".01"
+      /></label>
+      <label id="gainLabel"
+        >Light <input type="range" id="gain" min=".25" max="1.6" step=".05" value="1"
+      /></label>
+      <button id="reset">Reset</button>
+    </footer>
+    <div id="info"></div>
+    <small id="hint"></small>
+  </main>
+  <script type="module" src="./lab.mjs"></script>
+</html>
