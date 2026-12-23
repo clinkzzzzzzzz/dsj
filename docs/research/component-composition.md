@@ -1,6 +1,6 @@
 # What a component owns
 
-**Phase II · Component and composition model · Research for owner review · 22 December 2026**
+**Phase II · Component and composition model · 22 December 2026 · [Domain directions accepted on 23 December](../research-directions.md#phase-ii-component-and-composition)**
 
 [Product Vision](../product-vision.md) · [Accepted directions](../research-directions.md) · [Reproduce the probes](../../experiments/composition/README.md) · [Owner decisions](#owner-decisions)
 
@@ -14,7 +14,7 @@ The first version already allowed components that draw nothing. “Visual role�
 
 I retain **A, unified placement with specialized execution**. [B, local drawings plus reusable calls](#two-ways-to-author-the-same-station), remains competitive. Both passed the narrow substitution and preparation probes. A earns its additional contract work when a supplier graphic must replace a hand-drawn one without rewriting valid attachments or interactions.
 
-The owner approved the [Product Vision](../product-vision.md) and [Research Directions](../research-directions.md), including Document as authored meaning, equal standing for visual and textual authoring and a preference for dedicated declarative text. The component model, execution choices and all syntax here remain proposals. The [technical plan](technical-plan.md#3-how-a-work-operates), [authoring](authoring.md#composition-without-a-compulsory-hierarchy) and [language](domain-language.md#what-the-experiments-established) studies supply prior evidence. The [earlier four-pump scenario](https://github.com/yushun1990/dsj/blob/62ec8d9cfc4c7e5e11685c0a77f990d32f3dd9a2/docs/architecture/adr-component-authoring-model.md#o4-两座站里的四台完整泵) carries no compatibility obligation.
+The [accepted directions](../research-directions.md) record the scope of the owner's decision. Detailed proposals, execution choices and all syntax here remain open. The [technical plan](technical-plan.md#3-how-a-work-operates), [authoring](authoring.md#composition-without-a-compulsory-hierarchy) and [language](domain-language.md#what-the-experiments-established) studies supply prior evidence. The [earlier four-pump scenario](https://github.com/yushun1990/dsj/blob/62ec8d9cfc4c7e5e11685c0a77f990d32f3dd9a2/docs/architecture/adr-component-authoring-model.md#o4-两座站里的四台完整泵) carries no compatibility obligation.
 
 ## Which definitions are components?
 
