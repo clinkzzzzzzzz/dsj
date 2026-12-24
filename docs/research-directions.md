@@ -27,6 +27,22 @@ On 23 December 2026, the owner accepted these domain directions from [the compon
 - Distinguish omitted configuration from an unavailable measurement.
 - Allow specialized internal representations, preparation and execution.
 
+### Phase II values, properties, bindings and dependencies
+
+On 24 December 2026, the owner accepted nine domain directions after reviewing [the initial study](research/values-properties-bindings-dependencies.md) and [the follow-up](research/property-composition-review.md) in [#5](https://github.com/clinkzzzzzzzz/dsj/pull/5).
+
+1. **Common property discovery and inspection.** Provide a consistent way to discover, inspect and diagnose named properties across definitions, components and their uses.
+2. **Explicit authority.** Distinguish permission to read a value, supply a value, edit a property, modify state and contribute an effect. No permission implicitly grants another.
+3. **Simple supply and independent composition.** Support a single supplier by default. Allow independent contributions through explicitly exposed public composition rules so authors can add, remove, replace and reuse behaviors without unnecessary coupling.
+4. **One-way bindings.** Keep reading and supplying values separate from changing local state, executing behaviors and submitting external operation requests. Binding to a measurement grants no authority to modify it or control equipment.
+5. **Dependencies.** Distinguish instantaneous dependencies, feedback through historical state and geometric or layout constraints. Support inspection of both potential and actual dependencies. Allow demonstrably safe conditional relationships while preventing unresolved instantaneous recursion.
+6. **Observation evidence and data quality.** Preserve the quality, origin, timing, failure information and other evidence each use requires. Distinguish omitted configuration, unavailable observations, invalid results and valid values. Respect encapsulation, host capabilities and permissions while keeping ordinary values simple.
+7. **Quantities, units and precision.** Support appropriate quantity checks, meaningful conversions and explicit precision semantics where required. Distinguish physical quantities, visual mappings and presentation formatting. Authoritative calibration, equipment semantics and operational decisions remain with the host and external systems.
+8. **Natural and deliberate editing.** Support direct, reversible visual edits when the intended operation and permitted target are clear, even for computed or behavior-driven results. Give visual and textual authoring equal standing. Preserve bindings, expressions and other relationships unless deliberately replaced.
+9. **Inspection and verification of changes.** Enable human authors, Designer, the SDK, the CLI and external AI agents to understand, inspect, modify and verify works. Support impact analysis and semantic checks across component boundaries, callers, occurrences, dependencies and source associations. Automated checks cannot establish unstated intent or external business knowledge.
+
+The [outstanding research questions](research/values-open-questions.md) describe what remains to be investigated.
+
 ## Open technical decisions
 
-Concrete syntax, storage, implementation mechanisms, rendering backend, execution engine, technology stack and production architecture all remain open. The [research reports](research/) and [experiments](../experiments/) provide evidence for these directions. No experimental implementation has been selected for production.
+The Property and declaration models, DSL syntax, document format, internal representation, storage and implementation mechanisms remain open. This includes validation algorithms, scheduling strategies, constraint solving, rendering backend, execution engine, technology stack and production architecture. The [research reports](research/) and [experiments](../experiments/) provide evidence for these directions. No experimental implementation has been selected for production.
