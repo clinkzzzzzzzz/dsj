@@ -1,14 +1,14 @@
 # Values, properties, bindings and dependencies
 
-**Phase II · Domain modeling and architecture design · 23 December 2026 · Revised 24 December · For owner review**
+**Phase II · Domain modeling and architecture design · 23 December 2026 · [Nine domain directions accepted on 24 December](../research-directions.md#phase-ii-values-properties-bindings-and-dependencies)**
 
-**[Follow-up investigation](property-composition-review.md).** The second round separates property identity from behavior composition. It revises the preference for R, the single-rule proposal and the blanket rejection of possible cycles. [Current decisions for review](#owner-decisions) appear below.
+The [follow-up investigation](property-composition-review.md) revised three initial proposals. The [decision summary](#owner-decisions) distinguishes those revisions from the [open research questions](values-open-questions.md).
 
 [Product Vision](../product-vision.md) · [Accepted directions](../research-directions.md) · [Component study](component-composition.md) · [Reproduce the experiments](../../experiments/values/README.md) · [Owner decisions](#owner-decisions)
 
 [Competing models](#what-should-be-uniform) · [Quality](#quality-and-failure) · [Heat recovery](#a-dryer-with-two-sources-of-heat-load) · [Conversions](#quantities-and-conversions) · [Authority](#what-the-relationship-authorizes) · [Dependencies](#dependencies-without-choosing-an-evaluator) · [Host](#connecting-a-project) · [Designer](#editing-the-relationship) · [Verification](#explaining-and-verifying-a-change)
 
-## Executive recommendation
+## Research conclusions
 
 At nine seconds in the [water station](../../experiments/language/water.dsj), the tank contains 64.8 m³. Its capacity is 120 m³. The author can draw it 54% full. **Has it reached the high limit?** The source for the limit is unavailable. Falling back to a plausible 68 m³ would turn an unanswered question into a definite *normal*.
 
@@ -18,7 +18,7 @@ Make a **binding** inspectable and replaceable as part of the authored Document.
 
 Keep ordinary values simple. Preserve what is known about observations along the reads that actually contributed. Resolve defaults from argument presence **before** evaluating those reads. An unavailable connection remains connected.
 
-These proposals refine the [accepted component directions](../research-directions.md#phase-ii-component-and-composition). They leave placement, encapsulation, independent histories and specialized execution intact. All notation below illustrates meaning. Only the examples identified as using the Phase I reader were parsed.
+The [accepted directions](../research-directions.md#phase-ii-values-properties-bindings-and-dependencies) define the scope of approval. The examples, detailed policies and notation below illustrate the research. Only the examples identified as using the Phase I reader were parsed. The earlier [component decisions](../research-directions.md#phase-ii-component-and-composition) remain in effect.
 
 ## One pump in three settings
 
@@ -68,9 +68,9 @@ Take a single target, `rotor.fill`. It can read a literal, an input, an option, 
 | Publish an outlet | Expose a read-only point property with attachment metadata. | Expose a geometric result. An attachment consumes it in a frame. | Publish geometry separately from the data interface. |
 | Inspect or change one use | A generic inspector lists the property's contributions in priority order and shows which wins. | Inspect the selected rule and trace its reads across public interfaces. | Inspect the source connection and then the mapping from data to the drawing. |
 
-**U is the strongest alternative.** Tool authors get a consistent catalog, and independent theme, interaction and animation authors can participate without rewriting a common expression. [WPF's documented precedence](https://learn.microsoft.com/en-us/dotnet/desktop/wpf/properties/dependency-property-value-precedence) gives animations priority over local values, including bindings. Such a model can protect read-only members and handle failure correctly. Its cost is explaining which contribution wins, which remains underneath and when a layer may withdraw. If U allows just one authored rule and specializes the different uses, much of the disagreement becomes a choice of representation.
+**The case for U.** Tool authors get a consistent catalog, and independent theme, interaction and animation authors can participate without rewriting a common expression. [WPF's documented precedence](https://learn.microsoft.com/en-us/dotnet/desktop/wpf/properties/dependency-property-value-precedence) gives animations priority over local values, including bindings. Such a model can protect read-only members and handle failure correctly. Its cost is explaining which contribution wins, which remains underneath and when a layer may withdraw. If U allows just one authored rule and specializes the different uses, much of the disagreement becomes a choice of representation.
 
-**S makes evidence requirements hard to overlook.** It fits a library of instruments that always needs source identity, quality and time. It complicates a reusable rotor driven sometimes by a constant, sometimes by a derived rate. A mapping boundary that passes only numbers loses the information needed for [the dryer](#a-dryer-with-two-sources-of-heat-load). Preserve demanding contracts selectively under R.
+**S makes evidence requirements hard to overlook.** It fits a library of instruments that always needs source identity, quality and time. It complicates a reusable rotor driven sometimes by a constant, sometimes by a derived rate. A mapping boundary that passes only numbers loses the information needed for [the dryer](#a-dryer-with-two-sources-of-heat-load). U and R could also require that evidence for the uses that need it.
 
 **Can we dispense with Property altogether?** Inline the calculation of `fraction` in the [tank](../../experiments/language/water.dsj#L11). The same level and capacity still determine the same liquid extent. Name the calculation again and a second indicator can share it. Neither operation needs a mutable property. Removing the identity of the target `liquid.fraction` would cost us the ability to inspect its writer or replace just that relationship. R keeps that address and the supplier's contract. A shared inspector can ask every kind of target about both.
 
@@ -176,7 +176,7 @@ Public visibility, authorship, ability to bind and permission to mutate answer d
 - **Alarm and expression.** Select a complete paint from alarm and base, or retain base fill and animate an independent outline. Define what loss of alarm status does. The owner of composition chooses the priority. Authoring order and last write are unreliable ways to express it.
 - **Telemetry and operator input.** Keep the latest measurement and a private draft. An incoming value can mark the draft's starting point as changed. Preserve the draft. Submitting it requests an operation from the host. Receipt, rejection and later equipment observation remain distinguishable.
 - **Script and binding.** An approved script can supply a declared result or participate through an explicitly owned state change. Reject a competing write to a bound fill. A script calculation needs declared reads or a conservative dependency description. Opaque internals limit the explanation to that boundary.
-- **Local editing.** Two controls can edit one explicitly shared draft through its owner. A geometric inverse can propose one constrained upstream change. Neither needs a pair of reciprocal bindings. Reserve a two-way shorthand for a later demonstrated case with shared authority, invertible meaning and conflict handling.
+- **Local editing.** Two controls can read one explicitly shared draft and submit edits to its owner. A geometric inverse can propose one constrained upstream change. The earlier suggestion of a two-way shorthand is superseded. Bindings remain one-way, and each edit needs its own authority.
 
 [Ignition Perspective tag bindings](https://docs.inductiveautomation.com/docs/8.1/ignition-modules/perspective/working-with-perspective-components/bindings-in-perspective/tag-bindings-in-perspective) offer optional write-back, quality overlays and fallback after a write. The convenience is real. A portable DSJ measurement may come from a read-only point list or an API with a separate operation and feedback. A measurement association alone must confer no write permission.
 
@@ -303,12 +303,12 @@ These first experiments do not test a general type system, live host, editor tra
 
 ## Owner decisions
 
-| Proposed direction for review | What would justify changing course |
-|---|---|
-| **1. Unify property inspection.** Preserve distinct permissions and specialized relationships. | Compare uniform declarations with explicit roles in human authoring and provider integration trials before favoring a single organization. |
-| **2. Identify who controls composition.** Default to a single supplier. Permit independent contributions through explicit public capabilities. | Test ranked layers, ordered effects and dedicated visual cues where several authors must extend a sealed drawing. |
-| **3. Preserve evidence required by each use.** Distinguish missing and failed results. Keep explanations tied to the relevant observations and permissions. | If hidden requirements cause integration errors, make observation contracts more prominent. Measure retention costs on large works. |
-| **4. Check quantity kinds and allow unambiguous scale changes.** Require explicit visual mappings, offset conversions and threshold precision. | Prefer explicit conversion everywhere if automatic scale choices confuse authors. Expand dimensional inference if repeated manual product signatures cause errors. |
-| **5. Keep possible and actual dependencies inspectable.** Admit proven acyclic alternatives under one stable selector. | Broaden validation only if needed for real dynamic layouts. Test inconsistent reads, opaque providers and changing selectors. |
+The [nine owner-approved directions](../research-directions.md#phase-ii-values-properties-bindings-and-dependencies) cover both rounds. Three changes explain why the initial proposals appear in the evidence but no longer describe the conclusion.
 
-**Next investigations.** Behavior must define drafts, state transitions, alarm animation composition, event ordering, history, cancellation and rebind behavior. Runtime must test coherent observations, freshness changes without new numbers, retirement of obsolete inputs, specialization and the cost of retaining explanations. Language and Designer should test these choices with human and external tool edits, including guarded changes across files, precision diagnostics and explicit inverses. Host integration needs real capability descriptions and authority boundaries. This study selects no grammar, file format, execution strategy, module boundaries or technology.
+| Initial proposal, now superseded | What changed after review |
+|---|---|
+| Prefer Model R as a whole. | Uniform properties and distinct roles can support the same inspection operations. The owner accepted common discovery and inspection with separate permissions. The declaration model remains open. |
+| Give each target one authoritative rule. | A single supplier is the default. Explicit public composition can also admit independent contributions. No particular selection, priority or combination policy was chosen. |
+| Reject every potential cycle. | Potential and actual dependencies serve different questions. Allow demonstrably safe conditions while preventing unresolved instantaneous recursion. A stable shared selector is one example of evidence for safety. |
+
+The [open questions](values-open-questions.md) connect the experimental limits to further research on behavior, extensions, Runtime, language, Designer and graphics.

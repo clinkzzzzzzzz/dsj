@@ -1,16 +1,16 @@
 # Can a second author extend the pump?
 
-**Values, properties, bindings and dependencies · Independent follow-up · 24 December 2026 · Proposals for owner review**
+**Values, properties, bindings and dependencies · Independent follow-up · 24 December 2026 · [Domain directions accepted](../research-directions.md#phase-ii-values-properties-bindings-and-dependencies)**
 
-[Original comparison](values-properties-bindings-dependencies.md) · [Product Vision](../product-vision.md) · [Accepted directions](../research-directions.md) · [Repeat the checks](../../experiments/values/review/README.md) · [Decisions](#decisions-for-the-owner)
+[Original comparison](values-properties-bindings-dependencies.md) · [Product Vision](../product-vision.md) · [Accepted directions](../research-directions.md) · [Repeat the checks](../../experiments/values/review/README.md) · [Decision scope](#decision-scope) · [Open questions](values-open-questions.md)
 
 ## What changed
 
 A library author supplies a pump. The station engineer customizes its appearance. A vendor adds a maintenance indication. The motor can stop, an alarm can pulse, a signal can fail and the operator can focus the pump at the same time. Which of those authors should have to edit the others' formulas?
 
-**I withdraw the preference for Model R as a whole.** The first comparison paired one design for describing properties with one way of combining behaviors. Those choices can vary independently. It also judged one alarm against one base. That said little about adding an independently maintained capability later.
+**The follow-up withdrew the initial preference for Model R as a whole.** The first comparison paired one design for describing properties with one way of combining behaviors. Those choices can vary independently. It also judged one alarm against one base. That said little about adding an independently maintained capability later.
 
-I now favor **one way to inspect a named property, explicit authority for each operation and a declared way to combine contributions where needed**. Keep a literal or a single binding simple. Give drawing authors a way to publish places where other authors can contribute without acquiring control of the drawing. Keep a one-way read distinct from a command or a request. This revises proposals in PR #5. All [owner decisions](../research-directions.md) stand.
+The owner accepted **common inspection of named properties, explicit authority for each operation and public composition rules for independent contributions**. Bindings remain one-way. The [full decision record](../research-directions.md#phase-ii-values-properties-bindings-and-dependencies) sets the scope of approval. The examples and detailed proposals below explore ways to meet those directions.
 
 ## 1. What deserves the name Property?
 
@@ -162,15 +162,8 @@ Three further compatibility risks deserve attention.
 
 These are design implications. No large third-party ecosystem, human usability study, production performance or general solver was tested.
 
-## Decisions for the owner
+## Decision scope
 
-**Supported as directions for review**
+The owner accepted [nine domain directions](../research-directions.md#phase-ii-values-properties-bindings-and-dependencies) across the two investigations. The [initial report](values-properties-bindings-dependencies.md#owner-decisions) records which proposals changed. A uniform Property model and declarations with distinct roles remain alternatives. The experiments establish neither a mandatory composition order nor a particular method of proving conditional safety.
 
-1. Give named properties common discovery and inspection. Separate read, supply, edit and effect authority. Keep provider representation open.
-2. Prefer one simple supplier by default. Allow independently authored contributors where a public contract defines their combination, failure and withdrawal. Never give a contributor automatic authority to displace another.
-3. Separate instantaneous dependencies from history. Permit demonstrably safe alternatives selected by a coherent independent mode. Preserve possible and actual reads for different inspection tasks.
-4. Require enough evidence and unit meaning for the promised display. Keep detailed tracing conditional on available evidence and permission. Support direct edits through unambiguous handles and verify consequential changes across callers.
-
-**Keep open.** Test a unified Property authoring vocabulary against explicitly named roles with unfamiliar providers. Compare missed edits, time to explain a hidden result and upgrade mistakes. Try genuinely independent extensions on the same constrained drawing and check visual legibility. Test a late rebind during a hidden animation, changing selections during evaluation, opaque providers and permitted diagnostics on a large host. These trials should decide how much composition, dynamic checking, precision, explanation storage and lifecycle policy DSJ needs.
-
-No recommendation in this review is an approval, a syntax decision or a production implementation.
+The [outstanding research questions](values-open-questions.md) preserve the unresolved issues, including lifecycle and script policy, compatibility across suppliers, evidence costs, precision, usability and visual legibility. The experiments are disposable and select no production architecture.
