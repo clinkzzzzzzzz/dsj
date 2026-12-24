@@ -2,6 +2,8 @@
 
 **Phase II · Independent research for owner review · 24 December 2026**
 
+**Updated after review.** [What travels with a behavior?](behavior-composition-review.md) tests independent publication, overlapping effects and nested selection. It corrects a limitation of the annotation experiment. The [eight proposals below](#decisions-for-the-owner) cover both investigations.
+
 [Product Vision](../product-vision.md) · [Accepted directions](../research-directions.md) · [Reproduce the experiments](../../experiments/behavior/README.md) · [Decisions for the owner](#decisions-for-the-owner) · [Open questions](behavior-open-questions.md)
 
 [Inspection belt](#the-mark-that-came-back) · [Alternatives](#how-much-model-do-we-need) · [Authoring](#from-a-drawing-to-a-reusable-response) · [Composition](#a-second-author-arrives) · [Time and events](#when-does-a-change-count) · [Lifetime](#which-history-survives) · [Operations](#from-a-press-to-external-feedback) · [Verification](#what-can-we-explain-and-verify)
@@ -10,7 +12,7 @@
 
 A pump slows its illustrative rotation during a trip. At three seconds the trip has cleared. Two versions now read the **same speed** and show the **same rate**, yet the blades are **94.5° apart**. A reviewer inspecting only the current expression inputs could miss the entire consequence of the edit.
 
-**Use behavior to describe what a graphic does as its inputs, time and interactions change.** An author who colors a tank from its level has given it behavior. The existing binding can express all of it. Naming, configuring and inspecting a reusable response should also be possible when it remembers a selection, animates several parts or emits an intent. I found no reason to require a separate Behavior object for every dynamic result. Nor can a catalog of current properties alone describe these cases.
+**Use behavior to describe what a graphic does as its inputs, time and interactions change.** An author who colors a tank from its level has given it behavior. The existing binding can express all of it. After [testing extraction and reuse](behavior-composition-review.md#from-one-pump-to-another-project), I also recommend supporting behavior as a distinct role for an independently identifiable definition. A response can have a public promise, revision and uses separate from any drawing. This leaves the language form open and imposes no universal Behavior object.
 
 **The useful test is what can be forgotten.** After two histories that look alike now, try the same next input. Could the picture, a hit, an explanation promised to an author or a request to a host differ? If so, preserve the distinction somewhere, obtain it from a capable supplier or narrow the promise explicitly. Sometimes a single accumulated number suffices. Sometimes even the current picture and that number together lose information. A finite replay can disprove equivalence. Agreement on one trace cannot prove it.
 
@@ -105,7 +107,7 @@ To reuse it, select that response and inspect what it captured. Publish the Find
 | East receives Find at 0 and 1 s | 1 | 1 | 0.5 | 0 |
 | West receives Find at 0 s only | 1 | 0.5 | 0 | 0 |
 
-This is a worked prediction for a linear fade sampled just after any event. A single shared start would brighten west again. An old completion clearing east at 2 s would end its new fade early. Several labels intended to pulse together can read one result. Make that sharing visible when duplicating or extracting the rule.
+This is a worked prediction for a linear fade sampled just after any event. The [follow-up exercise](../../experiments/behavior/review/README.md#try-the-authoring-exercise) tests this timing on a pump and a valve. A single shared start would brighten west again. An old completion clearing east at 2 s would end its new fade early. Several labels intended to pulse together can read one result. Make that sharing visible when duplicating or extracting the rule.
 
 The [vision's language levels](../product-vision.md#1-product-commitments) let ordinary mappings and conditions stay in L1 and the trigger, animation and small local memory in L2. A custom L3 response could consume the same event under its own permissions. The example needs no script, new file type or mandatory timeline editor.
 
@@ -139,6 +141,8 @@ A sealed pump exposes an outlet and an inspection event. A station supplier expo
 4. **Remove.** Withdraw its contribution and retire its work. Keep the selection and other readers if their owner survives. Restore the current underlying result, including changes made during suppression. Restoring a saved old value can erase another author's edit.
 
 In the [annotation test](../../experiments/behavior/events.test.mjs), a second inspection of **east** starts a second lookup. Its failure remains visible when the first lookup succeeds late. Removing the manual leaves the label and selection. Installing another manual under the same name leaves it inactive. An old removal and old completions cannot erase its later result. The test uses controlled callbacks and a declared failure result. It does not contain or stop arbitrary provider code.
+
+**Correction.** The [original fixture](../../experiments/behavior/review/before.mjs) passed those tests but could show west's manual with east's label when a provider synchronously selected west. The old selection could start a new invocation after it had been superseded. The [follow-up comparison](behavior-composition-review.md#how-east-overwrote-west) separates preventing late publication, preventing obsolete work from starting and protecting what other participants can read. The test now uses [one revised candidate](../../experiments/behavior/review/inspection.mjs).
 
 ### One event, several effects
 
@@ -317,15 +321,17 @@ The ability to rebuild a drawing does not imply the ability to reconstruct an in
 
 ## Decisions for the owner
 
-**New proposals for review.** Each row can be accepted, revised or deferred independently. The previously approved directions stand unchanged.
+**Proposals for review.** The [follow-up](behavior-composition-review.md) revises 1 and 4 and adds 7 and 8. Each row can be accepted, revised or deferred independently. The previously approved directions stand unchanged.
 
 | Proposed direction | Reason to adopt | Cost or limit |
 |---|---|---|
-| 1. Describe behavior by observable responses. Keep direct relationships simple and allow a response to be independently authored and reused. | One binding can color a tank. A manual lookup can outlive a particular selection. | Tools need to find a response even when it spans several targets. A distinct Behavior declaration remains open. |
+| 1. Support behavior as an independently identifiable, reusable definition when a response needs its own interface, revision and uses. Keep simple relationships direct. | One response can serve different drawings or participate in another behavior. Placement remains a component responsibility. | A local binding needs no extra declaration. A distinct language construct remains open. |
 | 2. Distinguish current conditions, transitions and occurrences. Preserve the order, grouping, multiplicity and time evidence the use requires. | Repeated inspections and a transient tank comparison give different results under seemingly harmless combinations. | Stronger requirements exclude weaker sources. They do not require total ordering of the plant. |
 | 3. Give meaningful histories a discoverable scope and continuity policy, including interruption, loss, sharing and retirement. | Reversal, local zero and reopening distinguish histories with identical current pictures. | Libraries must publish consequential choices. A use can rely on defaults or a capable supplier. |
-| 4. Extend public composition reasoning to interactions, state changes and competing effects. Make ownership of a decision and the consequences of withdrawal explicit. | Observation can fan out. A panel toggle, capture or request may require one decision. | Some combinations need a wrapper, revised interface or explicit conflict resolution. |
+| 4. Make the public rules for competing effects, state and interactions explicit, including relevant frames, input stages, authority, interruption and withdrawal. | The same five transforms produced 46 positions. A panel toggle, capture or request may need one decision. | Some combinations need a wrapper, revised interface or explicit conflict resolution. |
 | 5. Preserve intended use and destination through activation, dispatch and feedback. Distinguish withdrawing local interest from canceling external work. | Rebinding can redirect the original press before any receipt exists. | Some interrupted actions need fresh operator input. Reliable correlation depends on the host. |
 | 6. Make behavior review include relevant prior causes and future consequences, with explicit limits on reconstruction. | The rotor's current reads omit the effect of the edit. Identical final pictures can conceal different actions. | Retention, disclosure and replay have costs. Promising complete historical explanation would require more evidence. |
+| 7. Preserve or deliberately remap captured relationships, dependencies, timing, ownership and authority on extraction, adoption and upgrade. | A repeat rule changed eight of sixteen histories without changing the interface. | Some responses must stay local until a suitable capability is available. |
+| 8. Give consequential follow-ups a responsible owner, coherent observations, explicit rights and a policy for conflicts and runaway chains. | An obsolete cause can initiate valid-looking work. Queuing alone can leave mixed observations. | Delivery and interruption promises vary. No global execution strategy or rollback guarantee follows. |
 
 **Leave open** the surface vocabulary, declaration forms, Document layout, execution engine, clock and scheduling mechanisms, storage, migration, rendering and host protocols. The [follow-up questions](behavior-open-questions.md) identify tests likely to change these recommendations. The strongest remaining uncertainties concern what ordinary authors can predict, what hosts can guarantee and which explanations can be provided affordably.

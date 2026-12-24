@@ -2,17 +2,18 @@
 
 **Phase II · Research inputs · 24 December 2026**
 
-[Behavior report](behavior.md) · [Proposals for owner review](behavior.md#decisions-for-the-owner) · [Earlier questions](values-open-questions.md) · [Accepted directions](../research-directions.md)
+[Behavior report](behavior.md) · [Follow-up investigation](behavior-composition-review.md) · [Proposals for owner review](behavior.md#decisions-for-the-owner) · [Earlier questions](values-open-questions.md) · [Accepted directions](../research-directions.md)
 
 The examples below identify evidence that could change the proposals. They set no implementation sequence or acceptance criteria.
 
 ## Authoring and domain language
 
-The [rotor edit](behavior.md#an-edit-that-outlasts-its-condition) kept a conditional intact but changed both stations. No author used a real control.
+The [rotor edit](behavior.md#an-edit-that-outlasts-its-condition) kept a conditional intact but changed both stations. The [browser exercise](behavior-composition-review.md#from-one-pump-to-another-project) tested actual controls on one known response, without a usability study.
 
 - Can an ordinary author distinguish changing the rate, scrubbing time, changing the initial pose and overriding a measurement? Compare prediction and errors when editing one pump, all pumps and a hidden contribution.
 - When does naming a response improve understanding? Try an attached rule, a reusable call and an explicit controller for the same interruptible reveal. Ask a second author to configure it, expose a parameter, remove it and reopen the work in text.
 - Can Designer, SDK and external agents revise event routes and coordinated motion across files while preserving unknown valid content, unrelated intent, comments and undo? Can they detect an unintended expansion from one target to all callers?
+- Can an author extract a response that depends on a private anchor, its parent's clock and another behavior? Compare exposing inputs, carrying helpers, extracting the whole component and refusing the change. Test whether moving a guard across a transition detector changes the promised history.
 
 ## Components, sharing and upgrades
 
@@ -21,6 +22,16 @@ The [ruler trial](behavior.md#shared-by-whom) ran with two readers and exact inc
 - When should an owner outlive a view? Try a shared selection across a station and an independently opened detail view with different permissions. Disconnect, rejoin, reload and reset one while the other remains active. Which histories are still eligible to be shared?
 - What must a late participant receive to join without losing or duplicating an occurrence? What if a source supports current snapshots and future events without a common boundary?
 - Can a third party add an unforeseen response without opening private geometry? Compare wrappers and public variation points when two extensions need exclusive input, the same area or different timing. Which changes in the provider's public guarantees can be diagnosed before adoption?
+- What must travel with a separately published behavior when its nested dependencies evolve independently? Try incompatible transitive revisions, repeated events, changed defaults and an unavailable provider in a second host. Which behavior can be verified without running the provider?
+
+## Follow-up actions across owners
+
+The [nested selection](behavior-composition-review.md#how-east-overwrote-west) has one selection owner. The revised trial admits at most one next selection and limits synchronous chains.
+
+- Which participants need all occurrences, which need only the latest state and what can they read during a response? Try a selection change inside a child that simultaneously retires its parent and removes an observer in another view.
+- Can two owners each publish a coherent result and still show a mismatched label and machine when combined? Compare a shared decision, explicit dependency ordering and displaying the last coherent pair with its age.
+- How should multiple redirect proposals be explained if one fails, one is withdrawn and one already emitted an effect? Can a late script or host reply exercise a formerly valid permission? Test both returning a stale value and starting a new action.
+- How should tools distinguish a long legitimate chain from a loop across asynchronous turns, rendered frames or separate providers? What gets stopped, what remains visible and which effects have already escaped?
 
 ## Runtime, time and dependencies
 
@@ -45,6 +56,7 @@ The [reversible belt](behavior.md#the-mark-that-came-back) counts identities. Th
 - How do keyboard, touch, assistive activation, pointer capture and late spatial picks resolve to the same public interaction? Test moving targets, view replacement, overlapping controls, focus restoration and cancellation during drag.
 - Can an operator discover both coincident spots, see a brief loss after recovery and interpret motion under sparse painting or reduced motion? Check actual tasks through clipping, masks, custom effects and occlusion in 2D and 3D.
 - What survives reshaping or reversing a path, rebuilding a material or changing cameras? Compare decorative phase, position tied to the drawing and externally reported position. Which degraded versions preserve the inspection task?
+- Can a visual author diagnose a feedback loop between hover and transformed hit geometry? Compare stable hit regions, hits on displayed geometry and explicit capture. Extend the [point trial](behavior-composition-review.md#five-authors-move-one-point) to moving pivots, clipped input, multiple simultaneous pointers and a spatial camera.
 
 ## Scripts, verification and diagnostics
 

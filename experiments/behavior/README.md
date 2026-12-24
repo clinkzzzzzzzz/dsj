@@ -4,6 +4,8 @@
 
 These disposable probes compare histories, decisions and observable results. The examples use invented requirements, existing station fixtures and local callbacks. They neither connect to equipment nor implement a general behavior engine.
 
+**[Follow-up experiments](review/README.md)** add the extraction exercise, overlapping pump contributions and nested selection. The original event tests now use the revised inspection example. The [earlier function](review/before.mjs) is preserved for comparison.
+
 ## Repeat the checks
 
 From the repository root with Node 22 and npm, run
