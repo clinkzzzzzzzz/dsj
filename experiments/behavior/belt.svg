@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 408" font-family="DejaVu Sans, sans-serif">
+<title>Spot a returns to position four after reversal only if its history survives</title>
+<rect width="960" height="408" fill="#f8fafb"/>
+<path d="M520 22V384 M24 79H936 M24 172H936 M24 265H936" stroke="#d1dbdf"/>
+<text x="24" y="40" text-anchor="start" font-size="19" font-weight="700" fill="#193042">Belt</text>
+<text x="24" y="66" text-anchor="start" font-size="14" font-weight="400" fill="#496174">Time</text>
+<text x="24" y="121" text-anchor="start" font-size="20" font-weight="700" fill="#193042">2 s</text>
+<text x="24" y="146" text-anchor="start" font-size="14" font-weight="400" fill="#496174">Forward</text>
+<text x="24" y="214" text-anchor="start" font-size="20" font-weight="700" fill="#193042">3 s</text>
+<text x="24" y="239" text-anchor="start" font-size="14" font-weight="400" fill="#496174">Forward</text>
+<text x="24" y="307" text-anchor="start" font-size="20" font-weight="700" fill="#193042">4 s</text>
+<text x="24" y="332" text-anchor="start" font-size="14" font-weight="400" fill="#496174">Reverse</text>
+<text x="308" y="40" text-anchor="middle" font-size="19" font-weight="700" fill="#193042">Keep hidden positions</text>
+<text x="168" y="66" text-anchor="middle" font-size="14" font-weight="400" fill="#496174">0</text>
+<text x="308" y="66" text-anchor="middle" font-size="14" font-weight="400" fill="#496174">2</text>
+<text x="448" y="66" text-anchor="middle" font-size="14" font-weight="400" fill="#496174">4</text>
+<rect x="141" y="89" width="334" height="72" fill="#e5ecf0" rx="9"/>
+<path d="M168 94v62" stroke="#a9bcc8" stroke-dasharray="3 4"/>
+<path d="M308 94v62" stroke="#a9bcc8" stroke-dasharray="3 4"/>
+<path d="M448 94v62" stroke="#a9bcc8" stroke-dasharray="3 4"/>
+<circle cx="448" cy="125" r="15" fill="#00695d"/>
+<text x="448" y="130" text-anchor="middle" font-size="16" font-weight="700" fill="white">a</text>
+<circle cx="308" cy="125" r="15" fill="#193042"/>
+<text x="308" y="130" text-anchor="middle" font-size="16" font-weight="700" fill="white">b</text>
+<circle cx="168" cy="108" r="15" fill="#193042"/>
+<text x="168" y="113" text-anchor="middle" font-size="16" font-weight="700" fill="white">c</text>
+<circle cx="168" cy="142" r="15" fill="#193042"/>
+<text x="168" y="147" text-anchor="middle" font-size="16" font-weight="700" fill="white">d</text>
+<rect x="141" y="182" width="334" height="72" fill="#e5ecf0" rx="9"/>
+<path d="M168 187v62" stroke="#a9bcc8" stroke-dasharray="3 4"/>
+<path d="M308 187v62" stroke="#a9bcc8" stroke-dasharray="3 4"/>
+<path d="M448 187v62" stroke="#a9bcc8" stroke-dasharray="3 4"/>
+<circle cx="448" cy="218" r="15" fill="#193042"/>
+<text x="448" y="223" text-anchor="middle" font-size="16" font-weight="700" fill="white">b</text>
+<circle cx="308" cy="201" r="15" fill="#193042"/>
+<text x="308" y="206" text-anchor="middle" font-size="16" font-weight="700" fill="white">c</text>
+<circle cx="308" cy="235" r="15" fill="#193042"/>
+<text x="308" y="240" text-anchor="middle" font-size="16" font-weight="700" fill="white">d</text>
+<rect x="141" y="275" width="334" height="72" fill="#e5ecf0" rx="9"/>
+<path d="M168 280v62" stroke="#a9bcc8" stroke-dasharray="3 4"/>
+<path d="M308 280v62" stroke="#a9bcc8" stroke-dasharray="3 4"/>
+<path d="M448 280v62" stroke="#a9bcc8" stroke-dasharray="3 4"/>
+<circle cx="448" cy="311" r="15" fill="#00695d"/>
+<text x="448" y="316" text-anchor="middle" font-size="16" font-weight="700" fill="white">a</text>
+<circle cx="308" cy="311" r="15" fill="#193042"/>
+<text x="308" y="316" text-anchor="middle" font-size="16" font-weight="700" fill="white">b</text>
+<circle cx="168" cy="294" r="15" fill="#193042"/>
+<text x="168" y="299" text-anchor="middle" font-size="16" font-weight="700" fill="white">c</text>
+<circle cx="168" cy="328" r="15" fill="#193042"/>
+<text x="168" y="333" text-anchor="middle" font-size="16" font-weight="700" fill="white">d</text>
+<text x="308" y="381" text-anchor="middle" font-size="16" font-weight="700" fill="#00695d">a returns at position 4</text>
+<text x="728" y="40" text-anchor="middle" font-size="19" font-weight="700" fill="#193042">Discard on exit</text>
+<text x="588" y="66" text-anchor="middle" font-size="14" font-weight="400" fill="#496174">0</text>
+<text x="728" y="66" text-anchor="middle" font-size="14" font-weight="400" fill="#496174">2</text>
+<text x="868" y="66" text-anchor="middle" font-size="14" font-weight="400" fill="#496174">4</text>
+<rect x="561" y="89" width="334" height="72" fill="#e5ecf0" rx="9"/>
+<path d="M588 94v62" stroke="#a9bcc8" stroke-dasharray="3 4"/>
+<path d="M728 94v62" stroke="#a9bcc8" stroke-dasharray="3 4"/>
+<path d="M868 94v62" stroke="#a9bcc8" stroke-dasharray="3 4"/>
+<circle cx="868" cy="125" r="15" fill="#00695d"/>
+<text x="868" y="130" text-anchor="middle" font-size="16" font-weight="700" fill="white">a</text>
+<circle cx="728" cy="125" r="15" fill="#193042"/>
+<text x="728" y="130" text-anchor="middle" font-size="16" font-weight="700" fill="white">b</text>
+<circle cx="588" cy="108" r="15" fill="#193042"/>
+<text x="588" y="113" text-anchor="middle" font-size="16" font-weight="700" fill="white">c</text>
+<circle cx="588" cy="142" r="15" fill="#193042"/>
+<text x="588" y="147" text-anchor="middle" font-size="16" font-weight="700" fill="white">d</text>
+<rect x="561" y="182" width="334" height="72" fill="#e5ecf0" rx="9"/>
+<path d="M588 187v62" stroke="#a9bcc8" stroke-dasharray="3 4"/>
+<path d="M728 187v62" stroke="#a9bcc8" stroke-dasharray="3 4"/>
+<path d="M868 187v62" stroke="#a9bcc8" stroke-dasharray="3 4"/>
+<circle cx="868" cy="218" r="15" fill="#193042"/>
+<text x="868" y="223" text-anchor="middle" font-size="16" font-weight="700" fill="white">b</text>
+<circle cx="728" cy="201" r="15" fill="#193042"/>
+<text x="728" y="206" text-anchor="middle" font-size="16" font-weight="700" fill="white">c</text>
+<circle cx="728" cy="235" r="15" fill="#193042"/>
+<text x="728" y="240" text-anchor="middle" font-size="16" font-weight="700" fill="white">d</text>
+<rect x="561" y="275" width="334" height="72" fill="#e5ecf0" rx="9"/>
+<path d="M588 280v62" stroke="#a9bcc8" stroke-dasharray="3 4"/>
+<path d="M728 280v62" stroke="#a9bcc8" stroke-dasharray="3 4"/>
+<path d="M868 280v62" stroke="#a9bcc8" stroke-dasharray="3 4"/>
+<circle cx="728" cy="311" r="15" fill="#193042"/>
+<text x="728" y="316" text-anchor="middle" font-size="16" font-weight="700" fill="white">b</text>
+<circle cx="588" cy="294" r="15" fill="#193042"/>
+<text x="588" y="299" text-anchor="middle" font-size="16" font-weight="700" fill="white">c</text>
+<circle cx="588" cy="328" r="15" fill="#193042"/>
+<text x="588" y="333" text-anchor="middle" font-size="16" font-weight="700" fill="white">d</text>
+<text x="728" y="381" text-anchor="middle" font-size="16" font-weight="700" fill="#ad381d">a is missing after reversal</text>
+</svg>

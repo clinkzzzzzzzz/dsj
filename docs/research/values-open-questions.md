@@ -6,6 +6,8 @@ The [nine accepted directions](../research-directions.md#phase-ii-values-propert
 
 ## Behavior
 
+The [behavior investigation](behavior.md) revisits these questions. Its [follow-up questions](behavior-open-questions.md) record what remains unresolved.
+
 The [hidden rotor](property-composition-review.md#3-behavior-needs-more-than-a-current-value) could reappear at 54°, 123° or 0° under three different histories. Its current speed alone cannot settle which result is appropriate.
 
 - How can independently authored behaviors be added, replaced or removed when several affect the same target? How should a conflict, a failed contribution and a deliberately inactive one differ?
