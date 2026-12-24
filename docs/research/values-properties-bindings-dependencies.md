@@ -1,6 +1,8 @@
 # Values, properties, bindings and dependencies
 
-**Phase II · Domain modeling and architecture design · 23 December 2026 · For owner review**
+**Phase II · Domain modeling and architecture design · 23 December 2026 · Revised 24 December · For owner review**
+
+**[Follow-up investigation](property-composition-review.md).** The second round separates property identity from behavior composition. It revises the preference for R, the single-rule proposal and the blanket rejection of possible cycles. [Current decisions for review](#owner-decisions) appear below.
 
 [Product Vision](../product-vision.md) · [Accepted directions](../research-directions.md) · [Component study](component-composition.md) · [Reproduce the experiments](../../experiments/values/README.md) · [Owner decisions](#owner-decisions)
 
@@ -10,7 +12,7 @@
 
 At nine seconds in the [water station](../../experiments/language/water.dsj), the tank contains 64.8 m³. Its capacity is 120 m³. The author can draw it 54% full. **Has it reached the high limit?** The source for the limit is unavailable. Falling back to a plausible 68 m³ would turn an unanswered question into a definite *normal*.
 
-**Give each target one identifiable rule for obtaining its result.** That rule may combine many inputs. Let a component argument, a drawing property and a named calculation use the same typed reads, failure rules and inspection tools. Keep *property* as a useful name for a characteristic of an object. I find no need for a universal writable Property in the domain.
+**Give named properties a common inspection model.** A target can have one simple supplier or an explicit policy combining independently owned contributions. Let a component argument, a drawing property and a named calculation use the same typed reads, failure rules and inspection tools. Read access, supplying an argument and changing state convey different authority.
 
 Make a **binding** inspectable and replaceable as part of the authored Document. A binding supplies a result in one direction. A reference can also select a definition, a geometric feature or a resource. Each use still has to say what it does with the selection. Attaching a pipe, applying a material and sending a request have distinct consequences.
 
@@ -72,7 +74,7 @@ Take a single target, `rotor.fill`. It can read a literal, an input, an option, 
 
 **Can we dispense with Property altogether?** Inline the calculation of `fraction` in the [tank](../../experiments/language/water.dsj#L11). The same level and capacity still determine the same liquid extent. Name the calculation again and a second indicator can share it. Neither operation needs a mutable property. Removing the identity of the target `liquid.fraction` would cost us the ability to inspect its writer or replace just that relationship. R keeps that address and the supplier's contract. A shared inspector can ask every kind of target about both.
 
-In the [matched probe](../../experiments/values/water.test.mjs), U and R agreed on all 12 default and forwarding cases and on the results and reads of all 27 alarm combinations. Allowing a failed alarm contribution to withdraw exposed a usable base in eight cases. The experiment supports a distinction between **inactive and failed**. I favor R because a single local rule suffices for most station targets. The tests give no speed or usability ranking.
+In the [matched probe](../../experiments/values/water.test.mjs), U and R agreed on all 12 default and forwarding cases and on the results and reads of all 27 alarm combinations. Allowing a failed alarm contribution to withdraw exposed a usable base in eight cases. The experiment supports a distinction between **inactive and failed**. I initially favored R because a single local rule suffices for most station targets. The [second comparison](property-composition-review.md#2-where-independent-behaviors-meet) shows that uniform properties and distinct roles can both support simple rules and independently authored contributions. Neither has demonstrated a long-term advantage.
 
 ## What a read means
 
@@ -153,7 +155,7 @@ Across [1,401 decimal thresholds](../../experiments/values/README.md#a-dryer-hea
 
 ## What the relationship authorizes
 
-**One rule per target in its owning scope.** An authored assignment sets a literal or selects a rule for the revision. A reference identifies something. An expression calculates a result. A binding keeps that result associated with a target as its dependencies change. A simple binding can be just a read. It needs first-class inspection and deliberate edits. It need not be a separately named object, a value passed around at run time or a subscription.
+**Make authority explicit at each target.** An authored assignment sets a literal or selects a rule for the revision. A reference identifies something. An expression calculates a result. A binding keeps that result associated with a target as its dependencies change. A simple binding can be just a read. When a published target admits several contributions, identify the permitted operations and who controls their composition. A binding needs first-class inspection and deliberate edits. It need not be a separately named object, a value passed around at run time or a subscription.
 
 | Relationship | Supplier and authority | Specific obligation |
 |---|---|---|
@@ -214,7 +216,7 @@ pair B    end   ← follow ? label − 10 : 100
 
 A has a definite answer in both modes. B works when follow is false. When true, it offers no independent coordinate. Checking only the starting mode misses B. Rejecting every possible loop also rejects A. A can instead use `driver ← follow ? 100 : 110`, `end ← driver` and `label ← driver + 10`.
 
-**Proposed starting rule** — Reject possible direct or indirect cycles among immediate results at preparation, including dormant branches. Report the chain and guards, and offer a common driver where appropriate. This conservative rule sacrifices A's original spelling. Reconsider it if useful layouts regularly require proving mutually exclusive branches. Require enough information about dependencies through public outputs to check callers without private access, or conservatively assume all relevant inputs. Recursive placement, solver-owned constraints and feedback through a previous state are separate questions. No specific graph, scheduler or update strategy follows.
+**Revised after the [mode experiment](property-composition-review.md#4-which-loops-really-matter).** Reject unresolved recursion among immediate results. A common independent selector read consistently can justify A. B still permits a real cycle. When the distinction cannot be established, report the chain and guards and offer a common driver. Require enough information about dependencies through public outputs to check callers without private access, or conservatively assume all relevant inputs. Recursive placement, solver-owned constraints and feedback through a previous state are separate questions. No specific graph, scheduler or update strategy follows.
 
 ## Connecting a project
 
@@ -243,7 +245,7 @@ An author drags a circle from radius 20 to 24 at a reading of 10. The saved rule
 | Add a drawing offset of 4 | 24 | 14 | 4 | Unavailable | Change what zero looks like. |
 | Replace with a fixed radius | 24 | 24 | 24 | 24 | Disconnect the drawing from level. |
 
-These are computed lengths before the shape's own validity checks. A default drag should work on a writable literal. For a computed radius, show **Driven by level × 2** and keep direct size changes locked until a meaningful operation is selected. Offer *Edit gain* when exposed, *Edit formula*, *Add offset* or *Replace with fixed radius* as applicable. Preview scope, the effect at zero and the lost-data case. An author-defined inverse can target a particular writable parameter. Validate the inverse, range and resulting forward value against the current reading, frame and revision. A changed basis or zero divisor cancels that edit. Never infer permission to edit telemetry.
+These are computed lengths before the shape's own validity checks. [A direct drag](property-composition-review.md#7-when-a-drag-can-be-direct) can work whenever a handle uniquely designates an allowed edit. If the intended change is ambiguous, show **Driven by level × 2** and offer *Edit gain* when exposed, *Edit formula*, *Add offset* or *Replace with fixed radius* as applicable. Preview scope, the effect at zero and the lost-data case. An author-defined inverse can target a particular writable parameter. Validate the inverse, range and resulting forward value against the current reading, frame and revision. A changed basis or zero divisor cancels that edit. Never infer permission to edit telemetry.
 
 [QML's property binding documentation](https://doc.qt.io/qt-6/qtqml-syntax-propertybinding.html) describes how a static assignment from script can remove a binding. In DSJ that removal should always be a deliberate change to the authored rule. The same principle applies beyond handles.
 
@@ -297,16 +299,16 @@ The [12 checks](../../experiments/values/README.md) are executable counterexampl
 - The existing [delivery fixture](../../experiments/water/trace.mjs) anticipates missing A. A strict total agreed at all 12 recorded samples. Injecting loss on B at 4 s made the original arithmetic return 32 m³/h. The strict total identified B as missing. The recorded trace alone could not establish the rule for other meters.
 - Retaining the last numeric zero while changing its quality through loss and recovery produced **zero** payload changes and **two** quality changes. An implementation may avoid repainting identical pixels. It must still update affected explanations and quality-dependent consumers.
 
-The experiments do not test a general type system, live host, editor transactions, user comprehension, throughput or rendering. The two supply models were compared on limited cases. S is a conceptual alternative. Real host descriptions, conditional layouts, large libraries and authors' ability to recognize the controlling rule could change the recommendation.
+These first experiments do not test a general type system, live host, editor transactions, user comprehension, throughput or rendering. S is a conceptual alternative. The [additional tests and browser probe](../../experiments/values/review/README.md) address independent contributions, conditional modes, evidence costs, editing and concurrent changes.
 
 ## Owner decisions
 
 | Proposed direction for review | What would justify changing course |
 |---|---|
-| **1. Prefer R.** Share typed supply, dependency and inspection semantics. Preserve specialized attachments, material applications and host associations. | Prefer uniform typed properties if independent layers recur across real libraries and authors can reliably predict the winner, withdrawal and failure. Prefer separate measured ports if most consumers require observation-specific evidence. |
-| **2. Give each target one authoritative rule.** Compose contributors explicitly. Keep host requests separate. Make destructive replacement a deliberate edit. | Test narrower two-way editing if recurring local workflows demonstrate one shared owner, an unambiguous inverse and reliable conflict recovery. |
-| **3. Preserve evidence on reads.** Require missing and failed results to remain distinguishable. Use strict operands and selective conditions. Allow explicitly qualified alternatives. | If hidden evidence requirements cause repeated integration errors, make observation contracts more prominent at interfaces. Preserve the accepted distinction between omission and loss. |
+| **1. Unify property inspection.** Preserve distinct permissions and specialized relationships. | Compare uniform declarations with explicit roles in human authoring and provider integration trials before favoring a single organization. |
+| **2. Identify who controls composition.** Default to a single supplier. Permit independent contributions through explicit public capabilities. | Test ranked layers, ordered effects and dedicated visual cues where several authors must extend a sealed drawing. |
+| **3. Preserve evidence required by each use.** Distinguish missing and failed results. Keep explanations tied to the relevant observations and permissions. | If hidden requirements cause integration errors, make observation contracts more prominent. Measure retention costs on large works. |
 | **4. Check quantity kinds and allow unambiguous scale changes.** Require explicit visual mappings, offset conversions and threshold precision. | Prefer explicit conversion everywhere if automatic scale choices confuse authors. Expand dimensional inference if repeated manual product signatures cause errors. |
-| **5. Keep possible and actual dependencies inspectable.** Initially reject possible immediate cycles. | Test guard-aware validation if common, valid layouts cannot be expressed clearly with independent drivers. |
+| **5. Keep possible and actual dependencies inspectable.** Admit proven acyclic alternatives under one stable selector. | Broaden validation only if needed for real dynamic layouts. Test inconsistent reads, opaque providers and changing selectors. |
 
 **Next investigations.** Behavior must define drafts, state transitions, alarm animation composition, event ordering, history, cancellation and rebind behavior. Runtime must test coherent observations, freshness changes without new numbers, retirement of obsolete inputs, specialization and the cost of retaining explanations. Language and Designer should test these choices with human and external tool edits, including guarded changes across files, precision diagnostics and explicit inverses. Host integration needs real capability descriptions and authority boundaries. This study selects no grammar, file format, execution strategy, module boundaries or technology.

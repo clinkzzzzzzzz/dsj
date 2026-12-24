@@ -2,6 +2,8 @@
 
 [Research report](../../docs/research/values-properties-bindings-dependencies.md) · [Station source](../language/water.dsj) · [Water trace](../water/trace.mjs)
 
+The [follow-up checks](review/README.md) add 12 tests and a separate Chromium probe. The commands below reproduce the original round.
+
 From the repository root with Node 22 and npm, run
 
 ```sh
