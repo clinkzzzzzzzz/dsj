@@ -6,6 +6,8 @@
 
 [Domain boundary](#what-an-author-can-own) · [Extract and publish](#from-one-pump-to-another-project) · [Composition](#five-authors-move-one-point) · [Nested selection](#how-east-overwrote-west) · [Implications](#what-the-product-needs-to-preserve)
 
+**Subsequent investigation · 25 December.** [Who gets to decide what happens next?](behavior-authoring-and-cooperation.md) extends the authoring and composition trials. The competing proposal result below holds during synchronous notification. [Delayed proposals](behavior-authoring-and-cooperation.md#one-selection-two-authorized-replies) can instead select different targets without a diagnostic. See the [reassessed proposals](behavior-authoring-and-cooperation.md#eight-proposals-for-owner-review).
+
 ## What changed
 
 **I would give independently authored behavior a distinct place in the domain.** An author should be able to select a response, give it an interface, publish it, use it inside another response and replace it separately from the drawing. The first report [left naming optional](behavior.md#a-smaller-common-understanding) without establishing what identity and promises had to survive those operations. A simple binding still suffices to color a tank. No universal object, new base type or particular declaration form follows.
@@ -183,7 +185,7 @@ The [revised example](../../experiments/behavior/review/inspection.mjs) is delib
 - **Decide what follows.** A nested selection proposes a next action. Discard proposals from withdrawn or failed providers. Complete this group's immediate results. Admit one eligible proposal. Diagnose competing proposals, leaving the current selection intact. A deliberate owner policy could instead combine, order or refuse them. Callers need to know whether returning from a request means proposed or already effective.
 - **Bound failure.** A test alternates east and west indefinitely. After four steps the chosen test limit stops the chain, reports the pending target and permits an unrelated later selection. The limit can also truncate a legitimate chain. It neither proves termination nor catches cycles spanning asynchronous tasks, multiple owners or frames.
 
-In the competing case, manual proposes west while label proposes north. A queue by itself ends at north or west according to registration order. The revised example reports both contenders and keeps east in either order. This refusal is appropriate for an exclusive decision with no tie rule. It would be wrong for two independent notifications that were both promised delivery.
+In the synchronous competing case, manual proposes west while label proposes north. A queue by itself ends at north or west according to registration order. The revised example reports both contenders and keeps east in either order. This refusal is appropriate for an exclusive decision with no tie rule. It would be wrong for two independent notifications that were both promised delivery.
 
 The synchronous proposal is contingent on finishing the callback successfully. A provider can still call out before it fails. A [recorder](../../experiments/behavior/review/reactions.test.mjs) retained “open west” after the corresponding internal proposal was dropped. Keep computations and proposals separate from authorized outward effects. Check eligibility at dispatch. Never promise that abandoning a visual update rolls back an external call.
 

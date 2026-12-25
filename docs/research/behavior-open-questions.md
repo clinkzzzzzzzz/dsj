@@ -1,10 +1,30 @@
 # Open questions from behavior
 
-**Phase II · Research inputs · 24 December 2026**
+**Phase II · Research inputs · Updated 25 December 2026**
 
-[Behavior report](behavior.md) · [Follow-up investigation](behavior-composition-review.md) · [Proposals for owner review](behavior.md#decisions-for-the-owner) · [Earlier questions](values-open-questions.md) · [Accepted directions](../research-directions.md)
+[Behavior report](behavior.md) · [First follow-up](behavior-composition-review.md) · [Third investigation](behavior-authoring-and-cooperation.md) · [Current proposals](behavior-authoring-and-cooperation.md#eight-proposals-for-owner-review) · [Earlier questions](values-open-questions.md) · [Accepted directions](../research-directions.md)
 
 The examples below identify evidence that could change the proposals. They set no implementation sequence or acceptance criteria.
+
+## Questions after the third investigation
+
+### Evidence that could change the domain recommendations
+
+| New evidence | Next discriminating question |
+|---|---|
+| [Competing proposals](behavior-authoring-and-cooperation.md#one-selection-two-authorized-replies) were treated differently across a delay. | Can authors distinguish a sole decision maker, an explicit race and advice from every eligible provider? Try a required adviser leaving while its substitute joins. What can close the choice when each adviser waits for the other owner's decision? |
+| [A rule split](behavior-authoring-and-cooperation.md#a-valid-edit-that-starts-the-wrong-clock) changed six histories with identical individual cases. | Can an author reliably distinguish a new activation from continuing the same fault when changing cases, extracting a helper or replacing the source? What if only intervals of observation are known? |
+| [The empty drawing](behavior-authoring-and-cooperation.md#start-with-a-drawing) could be given a pump response through controls. | Can authors do this without the supplied rows? Have a colleague preserve motion while changing the flash, then port it to equipment with independent quality and time evidence. Compare unaided prediction and unintended edits across visual and text workflows. |
+| [Removing an offset](behavior-authoring-and-cooperation.md#removing-an-effect-can-leave-a-decision-behind) left a selection. [Three badge suppliers](behavior-authoring-and-cooperation.md#a-problem-no-pair-can-reveal) exceeded joint capacity after an upgrade. | Which constraints and interactions need a public promise? Try previously unknown providers in a nested work, then ask a maintainer to locate the first changed decision after one provider has gone. What must be explained if that evidence is no longer accessible? |
+
+### Tests for subsequent topics
+
+- **Designer and language.** Preserve an ongoing response across a visual split, refactor in text, then undo in a second tool. Compare a direct edit, a case table, a timeline and a library example. Can the tools retain valid specialist content and identify unreachable or overlapping cases without enumerating every combination?
+- **Runtime and scripts.** Test delayed failure, reentrant callbacks, authorization changes during a wait and cancellation of a script that never answers. Measure retained evidence, resource cleanup and the cost of explaining a long chain across owners. Which effects can escape before the decision closes?
+- **Host integration.** The [panel](behavior-authoring-and-cooperation.md#authoring-a-panel-that-can-close) had a surviving station and queryable receipts. Try feedback expiry, independent clocks, partial permissions and two views issuing one intent across a reconnect. Which guarantees can each host actually support?
+- **Rendering and interaction.** Compare picking the displayed surface, a stable interaction surface and a captured target under camera motion and delayed picks. Test whether uncertainty, clipping or reduced motion makes individually valid cues unreadable together.
+
+The earlier questions below remain useful. The new trials cover small examples of coordination, reopening and editing. They leave the broader product questions open.
 
 ## Authoring and domain language
 

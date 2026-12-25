@@ -6,6 +6,8 @@ These disposable probes compare histories, decisions and observable results. The
 
 **[Follow-up experiments](review/README.md)** add the extraction exercise, overlapping pump contributions and nested selection. The original event tests now use the revised inspection example. The [earlier function](review/before.mjs) is preserved for comparison.
 
+**[Third investigation](cooperation/README.md)** reproduces the delayed competition case on that revised example, builds a pump response from an empty rule list and changes a running composition. The [new guide](cooperation/README.md#repeat-the-checks) includes a combined check for all three rounds.
+
 ## Repeat the checks
 
 From the repository root with Node 22 and npm, run

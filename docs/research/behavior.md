@@ -2,7 +2,9 @@
 
 **Phase II · Independent research for owner review · 24 December 2026**
 
-**Updated after review.** [What travels with a behavior?](behavior-composition-review.md) tests independent publication, overlapping effects and nested selection. It corrects a limitation of the annotation experiment. The [eight proposals below](#decisions-for-the-owner) cover both investigations.
+**Latest review · 25 December.** [Who gets to decide what happens next?](behavior-authoring-and-cooperation.md) tests delayed competition, creation from an empty rule list and changes during execution. See the [current assessment of all eight proposals](behavior-authoring-and-cooperation.md#eight-proposals-for-owner-review).
+
+**First follow-up.** [What travels with a behavior?](behavior-composition-review.md) tests independent publication, overlapping effects and nested selection. It corrects a limitation of the annotation experiment. The [eight proposals below](#decisions-for-the-owner) preserve the conclusions after the first two investigations.
 
 [Product Vision](../product-vision.md) · [Accepted directions](../research-directions.md) · [Reproduce the experiments](../../experiments/behavior/README.md) · [Decisions for the owner](#decisions-for-the-owner) · [Open questions](behavior-open-questions.md)
 
@@ -321,7 +323,7 @@ The ability to rebuild a drawing does not imply the ability to reconstruct an in
 
 ## Decisions for the owner
 
-**Proposals for review.** The [follow-up](behavior-composition-review.md) revises 1 and 4 and adds 7 and 8. Each row can be accepted, revised or deferred independently. The previously approved directions stand unchanged.
+**Proposals after the first follow-up.** The [follow-up](behavior-composition-review.md) revises 1 and 4 and adds 7 and 8. The [third investigation](behavior-authoring-and-cooperation.md#eight-proposals-for-owner-review) reassesses every row, including a correction to 8. Each proposal remains open for owner review. The previously approved directions stand unchanged.
 
 | Proposed direction | Reason to adopt | Cost or limit |
 |---|---|---|

@@ -4,6 +4,8 @@
 
 Disposable experiments with simulated events and local drawings. The text format, adoption checks and callback rules serve only these comparisons. There are no equipment connections, work-supplied scripts or production dependencies.
 
+**[Further experiments](../cooperation/README.md)** preserve this fixture as a control. Its conflict diagnostic for competing selections covers immediate replies. The [delayed trials](../cooperation/competition.test.mjs) demonstrate a different outcome after notification returns.
+
 ## Try the authoring exercise
 
 Open [authoring.html](authoring.html) in a browser from a checkout, with [find.js](find.js) alongside it. No server, install or network is needed. GitHub's source viewer only shows the code.
