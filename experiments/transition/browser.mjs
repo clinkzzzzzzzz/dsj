@@ -146,6 +146,10 @@ async function checkHost(browser, name) {
   assert.deepEqual(errors, [])
   console.log(name, '· same URL 1010, new URL 600 · offline data 1010 → 600 · 48 frames ·', mounts, 'mounts /', stops, 'stops')
   await page.close()
+  if (process.argv.includes('--review')) {
+    const { review } = await import('./review/hosts.mjs')
+    await review(browser, name, 'http://127.0.0.1:' + server.address().port + '/' + name)
+  }
 }
 
 server.listen(0, '127.0.0.1')

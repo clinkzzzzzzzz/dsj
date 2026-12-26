@@ -1,10 +1,12 @@
 # DSJ engineering readiness
 
-**Phase III · 26 December 2026 · Architecture proposal for owner review**
+**Phase III · 26 December 2026 · Revised architecture proposal for owner review**
 
 [Product Vision](../product-vision.md) · [Accepted directions](../research-directions.md) · [First engineering milestone](first-milestone.md) · [Reproduce the handoff](../../experiments/transition/README.md)
 
 [Owner decisions](#decisions-requested-from-the-owner) · [Evidence](#what-happened-at-the-handoff) · [Architecture](#one-work-across-the-product) · [Technology choices](#technical-starting-point) · [Readiness by area](#what-can-start-and-what-must-wait)
+
+**After independent review.** The [six concerns and five reproductions](architecture-review.md) narrow what the [first proposal](https://github.com/clinkzzzzzzzz/dsj/blob/409ac7de3ee0bad4f19b2515dc811795aaa114b8/docs/research/engineering-readiness.md) established. The browser picker violated the separately tested replacement policy. The original editing and observation checks missed a wrong-target undo and assumed an already assembled sample. [New trials](../../experiments/transition/review/README.md) preserve these cases. The recommendations below incorporate the corrections.
 
 **Begin formal product engineering after owner approval.** Build a small browser kit with which one engineer can author a moving pump, another can rebind it in a repeated station, and a developer can load the changed work into an unchanged application. Include a real visual edit, independent text edit, device-free preview, headless build and an operator interaction with simulated feedback. Deliver that workflow before expanding the component inventory.
 
@@ -16,10 +18,10 @@ These are **proposals**. The existing product and domain decisions stand. Approv
 
 | Decision | Recommendation | Consequence if the need is different |
 |---|---|---|
-| First user outcome | Approve the [editable four-pump handoff](first-milestone.md#the-demonstration) for desktop browsers, with a second unfamiliar work as a check against hardcoding. | If commissioned artwork import is the first saleable task, substitute an actual imported branch and bring import fidelity into this milestone. |
-| Authoring and delivery | Give a work one editable text source of record, a shared semantic Document and a separate, rebuildable data delivery. Allow rebuilding work content alone. Keep the initial language and delivery versions experimental. | Requiring full native SVG round trips or long-lived binary compatibility immediately would change the engineering effort before the first handoff. |
-| Operational boundary | Use controlled example works, a simulated catalog, observations and request sink. Allow explicit restart with visible loss of local state. Keep executable extensions under host control. | If arbitrary imported code, live writes or uninterrupted upgrades are required on day one, the [specific restrictions below](#what-can-start-and-what-must-wait) apply before promising them. |
-| Visual starting point | Use editable planar graphics for the first work. Plan for a bounded spatial view. Defer a common depth surface and permanent backend choice. | If ordinary diagram paths must pass behind machinery in shared depth, test that scene before fixing the graphics interface. |
+| **1 · Amend the milestone** | Keep the desktop [four-pump handoff and tank](first-milestone.md#the-demonstration). Add a small unfamiliar task chosen by another author, a hosted edit and two distinct observation contracts. | The extra checks expose special cases in tools and hosts. If commissioned artwork import is the first saleable task, bring real artwork and import fidelity into scope. |
+| **2 · Amend authoring and delivery** | Use one coherent editable project revision, possibly many files. Allow SDK construction and modification of a semantic Document independent of text. Rebuild only the selected work for compatible environments. | Preserve source associations and validate the full delivered content. A guarantee of long-lived compatibility would also require migration and provider evidence now. |
+| **3 · Amend the operational boundary** | Retain simulated observations and requests, host authority and explicit restart. Check the actual candidate before teardown. Give each load attempt, inspection and operation its own response rules. | A failed restart may leave a stopped view. Uninterrupted upgrades, live writes or arbitrary code would trigger the [additional conditions below](#what-can-start-and-what-must-wait). |
+| **4 · Retain the planar start** | Keep editable planar graphics. Test that hit, focus and geometry semantics survive independent views and display changes. Treat SVG as provisional. | If ordinary paths must enter shared depth, test that scene before fixing the graphics interface. A bounded spatial view remains an option. |
 
 The working stack below is my engineering recommendation. The team can revise it on evidence within those constraints. There is no need for a separate owner decision on each package, helper type or optimization.
 
@@ -47,7 +49,7 @@ At four seconds the two right pumps still show the same 55 m³/h. East now shows
 |---|---|
 | [Ordinary JSON serialization](../../experiments/transition/handoff.test.mjs) lost the old program map and callable getters. Explicit preparation carried six reachable definitions and 28 expressions. Both deliveries matched the earlier replay across 576 comparisons of 40 marks and four routes. | Define a deliberate exchange of meaning. Both paths used the earlier traversal and motion logic. This measures neither independent correctness nor a speed advantage. |
 | In [plain HTML and React](../../experiments/transition/browser.mjs), changing a served module's bytes and importing the same URL again in the same page kept 1010 rpm. The server saw only one request to that URL despite `no-store`. A distinct URL gave 600. Both hosts took the local data update offline and showed 600. | A trusted deployment can publish immutable versioned modules. Files supplied by a host need no new executable origin with the data route. The [HTML module map](https://html.spec.whatwg.org/multipage/webappapis.html#module-map) distinguishes module requests by URL and type. HTTP cache policy alone cannot give an edit a fresh identity. |
-| Each host matched 48 projected frames, retained the panel on a missing mandatory capability and ignored an old inspection reply. Five installs produced five setups and stops in plain HTML and ten of each in React development [Strict Mode](https://react.dev/reference/react/StrictMode). | Explicit lifetime handling works in this example. The counts cover one observer per setup. They say nothing about graphics memory, a long-running site or a full embedded editor. |
+| Each host matched 48 projected frames, retained the panel on a missing mandatory capability and ignored an inspection reply from a retired session. Five installs produced five setups and stops in plain HTML and ten of each in React development [Strict Mode](https://react.dev/reference/react/StrictMode). | These sequential loads cover one observer per setup. [Overlapping loads and same-session replies](architecture-review.md#five-checks-against-the-reviewed-revision) violate the proposed current-selection policy. The original counts say nothing about graphics memory, a long-running site or a full embedded editor. |
 | The [replacement trials](../../experiments/transition/lifetime.test.mjs) exposed a cost of preserving the old session. Four old handles plus four new ones needed eight during overlap. With capacity four the new work could run after stopping the old one, but acquisition failure then left no live session. | Start by checking requirements before stopping and provide an honest restart. Requiring uninterrupted fallback would impose a new host resource contract. |
 
 ### The most important failure passed the equivalence check
@@ -58,6 +60,8 @@ This is a deliberately incomplete producer, outside the old fixture's expected i
 
 The [full reproduction notes](../../experiments/transition/README.md) distinguish the direct checks, browser measurements, model comparisons and their limits. The harness knows these fixtures, accepts trusted files, and omits the plant renderer, device protocols and operational control. **Reuse its questions and expected results. Build product code independently.**
 
+**Correction on deltas.** The original test merged fields before calling the evaluator. It tested the merged result only. In the [new stream trial](../../experiments/transition/review/streams.test.mjs) an adapter receives raw deltas and owns a baseline for one binding. Recovery requires explicit evidence under that host's contract. The [three different histories](architecture-review.md#who-owns-a-baseline) illustrate why simply comparing the final reading is insufficient.
+
 ## One work across the product
 
 Start with a single repository and a small set of library functions used by every entry point. Give each piece of information one place where an edit can originate. Make the change from one revision to another explicit.
@@ -66,10 +70,11 @@ Start with a single repository and a small set of library functions used by ever
      Designer, SDK, CLI or agent
                   │ edit an identified revision
                   ▼
-     source files + pinned dependencies
-                  │ parse, resolve, check
+     project source, assets and dependency pins
+                  │ resolve and check source, assets and dependencies
                   ▼
-     Document + source associations ───► inspect, diagnose, plan edits
+     Document ◄── SDK construction      (emit and reopen to persist)
+                  ├──► inspect and plan edits with source associations
                   │ select an entry and its dependencies
                   ▼
      work data + requirements + origins
@@ -84,9 +89,11 @@ The diagram describes responsibilities. Preview can skip writing a file and stil
 
 ### Author and edit
 
-- **One written representation for a revision.** Prefer a small dedicated declarative language covering static structure and dynamic relationships. Keep the original text, comments, tokens and ranges. Derive the semantic Document for valid content. Preserve an incomplete buffer separately from the last checked revision and label a stale preview. A visual edit produces an undoable change to that source. SDK-created work can start from a Document and emit initial text.
+- **One editable project revision.** Prefer a small dedicated declarative language covering static structure and dynamic relationships. Keep the original files, comments, tokens, ranges and pinned resource associations. Document represents the resolved meaning. The SDK can construct, inspect, change and check a Document in memory, then emit a project whose meaning survives reopening. When editing existing text, preserve unrelated content. Keep an incomplete draft separate from the last checked revision and label a stale preview.
 - **Share meaning through queries and checked changes.** Let people and tools resolve a property, its effective supplier, possible inputs, authority, callers and edit scope. Identify the expected revision, public target and previous association before applying a change. Reparse and recheck the affected work. Refuse or re-resolve when a concurrent change invalidates the intended target. Preserve untouched content including valid expressions outside the inspector. Allow unsupported content to remain in source with diagnostics. Never silently run or strip it.
 - **Use explicit roles internally where they make checks simpler.** An input, default, local draft, computed read and public contribution can share inspection without identical storage or powers. Local declarations and scoped references are enough initially. Pin the selected definitions, assets and provider requirements. Introduce independent library distribution only after a second project actually needs it.
+
+A visual edit, a command and an undo all need the same [project and target checks](architecture-review.md#1-source-and-document). Start by refusing an inverse against a different project revision. Keep the prior change available to inspect. A new edit can re-resolve the affected uses and ask for confirmation of any ambiguous association. Check all affected files and callers together before publishing. If storage cannot commit a coordinated edit safely, use a new revision in a separate location or refuse that operation.
 
 The [authoring comparison](authoring.md) found a clean merge of a placement and a pipe edit in structured source where annotated artwork conflicted. The [three language candidates](domain-language.md#what-the-experiments-established) then agreed across the tested examples. Neither result chooses a final grammar. Start with small full-file reparses and targeted source patches, and reconsider incremental parsing on measured edit delays. Keeping SVG as the source would buy external drawing tool access while making native inheritance, geometry rewrites and instance behavior part of DSJ's lasting language. Retain linked artwork and a deliberately converted editable subset as future options.
 
@@ -97,6 +104,8 @@ Make builds deterministic over the selected entry, source revisions, exact trans
 Version the language, the delivery reader and provider promises independently where they can change independently. Start with one supported combination and diagnostics on incompatibility. Pin examples and upgrade tests before promising backward compatibility. Reject an unsupported mandatory feature before starting subscriptions. Use an explicit reduced representation only if the promised task survives. A missing spatial inspection cannot be silently replaced by numbers. A known meter temporarily without data should normally leave independent meters working.
 
 A build is no authority to execute. Validate the actual delivered data, required references and expression operations again at the receiving boundary. Limit expansion, assets and work per activation. Resolve logical ports with host-supplied descriptions and permissions. Inspecting a catalog, parsing and building should perform no operational action. Grant a separate right for requests. This admission check is product work still to build. The experiment checks only a synthetic panel requirement.
+
+The [expanded trial](../../experiments/transition/review/hosts.mjs) delivered six pumps with a new conditional to both hosts. A two-slot sorting display then computed correctly and loaded into an empty panel. Identify the actual task, drawing and interaction requirements of the selected entry. Reject missing or duplicate programs, inconsistent references and even dormant unsupported operations. A successful first frame cannot establish [delivery completeness or startup readiness](architecture-review.md#admission-and-restart).
 
 ### Run and explain
 
@@ -117,7 +126,9 @@ Check both sides of a conditional for validity, read only the active side and re
 
 Separate observation, local changes, decisions and outward effects. Prefer one owner for a simple action. For contributions, name the public combination, frame, eligible participants and failure or withdrawal rule. A gesture and a later reply can share a decision even across turns. Preserve its evidence and determine when it closes before dispatch. Recheck permission, binding and target, correlate feedback and retire callbacks before cleanup. Scope an explanation to evidence retained and allowed. An operator needs a truthful status. A maintainer may need the originating source range, missed alternative and reason for rejection.
 
-**Replacement policy for the first milestone.** Identify the newest explicit load attempt separately from the currently visible work. Check candidates without effects. On failure keep the prior work visibly identified. After acceptance, explain the loss of local state and explicitly restart. If reacquisition fails, display unavailable or stopped and offer a fresh load of a known revision. Never promise rollback of sent requests. The [six load orders](../../experiments/transition/lifetime.test.mjs) show why a late successful preparation cannot silently take over. The trial policy even preserves the original after the latest request fails. A host that wants a different choice should expose it.
+**Replacement policy for the first milestone.** Identify the newest explicit load attempt at selection time, before any asynchronous read. Track the visible work separately. Only the current attempt may publish a success, a failure or a status change. On rejection keep the prior authorized view identified. Retire older attempts even when the newest fails. After admission, explain the loss of local state and explicitly restart. If reacquisition fails, display unavailable or stopped and offer a fresh load of a known revision. Never promise rollback of sent requests. Test the [six load orders](../../experiments/transition/lifetime.test.mjs) through the actual picker, including late errors and disposal.
+
+For a current-selection inspector, associate a reply with the selected occurrence and its request even when revisiting the same target. For submitted operations, preserve separate correlated outcomes. For observations, designate one owner of reconstruction from partial inputs and reestablish evidence after gaps, permission changes or rebinds. The [host comparison](architecture-review.md#5-host-integration-and-observation-ownership) explains where the contracts differ.
 
 ## Technical starting point
 
@@ -130,6 +141,8 @@ Use strict TypeScript, ES modules and one npm workspace with a lockfile. Build t
 One language across browser and tools reduces the number of implementations that must understand a revision. The [JavaScript fixtures](../../experiments/language/README.md) give a working reference for that choice. They do not measure the team's TypeScript productivity. Plain JavaScript would have a smaller build and weaker static help with the distinction between authored, admitted and live data. A native or Wasm core could help with measured geometry or evaluation costs, or serve a required non-browser host. It would add a boundary for frequent reads, edits, errors and memory ownership before we know the bottleneck. Introduce it behind a measured operation if needed.
 
 Use a small parser that retains tokens and source ranges. Begin with declarations, nested placement, typed ports, literal and bound properties, quantity checks, lazy choices and named visual responses. Keep the first delivery inspectable as versioned structured data, for example a JSON envelope with closed operation tags. Compile to those operations during build, check them on load and bind to installed functions. A cheap initial implementation can use the checked expression tree directly. Avoid shipping a second authoring compiler inside every display.
+
+Keep the vocabulary of one delivery version bounded while allowing new combinations in authored libraries. [The hold indication](architecture-review.md#3-expressiveness-and-execution) shows where a present-value rule needs history. Separate what the author can express from whether the evaluator uses installed functions or generated code. Revisit compilation with a measured workload and preserve the distinction between checked behavior and script privileges.
 
 | Alternative | Why take it seriously | Decision for now |
 |---|---|---|
@@ -146,11 +159,15 @@ The [original policy tests](evidence.md#source-editing-and-script-loading) and t
 
 SVG's native interaction still needs an explicit choice of [hit surface](https://www.w3.org/TR/SVG2/interact.html), effective coordinate frame, focus handling and keyboard equivalent. Test a moved parent, clipped liquid, overlapping indicators and rotated text. Use ordinary HTML for a draft control. A renderer owns disposable display resources. Recreating one must leave session authority and history under session control.
 
+Generate resource identifiers per mount. Compare explicit hit expectations with the rendered result. In [a second-view trial](../../experiments/transition/review/graphics.mjs) removing a sibling changed the clip used for input when both reused an identifier. Even correct scoping leaves the cost of [rebuilding text, accessibility and picking](architecture-review.md#4-svg-and-what-could-survive-a-change) if the surface changes.
+
 **Why this choice is provisional.** The [first screen comparison](evidence.md#browser-rendering) warns against dense SVG updates. The [water comparison](water-evidence.md#hardware-observations) measured 1.9 ms p95 synchronous work for dense Canvas 2D versus 11.1–11.4 ms for one cached CanvasKit path on the recorded hardware. That comparison excluded SVG and did not measure physical presentation. [Font caching](water-evidence.md#typography-changed-the-outcome) also changed memory behavior. A [stale rotor](graphics-evidence.md#a-stale-color-that-the-frame-timings-missed) escaped timing metrics. Selecting a permanent renderer from a single column would be unjustified.
 
 Use Canvas 2D as the first challenger if a representative trace misses the agreed input or presentation budget after narrowing SVG updates. Budget for text layout, hit indexes and accessibility. Prefer a dedicated vector compositor if demanding clips, typography or materials repay its deployment and resource cost. Reuse the [spatial section](water.md#where-2d-and-3d-should-meet) as a future capability test. A bounded view can own depth, camera, picks and projected anchors. A required inspection must fail clearly if depth is absent. Move toward a shared scene engine if ordinary authored paths must enter that depth stack or sample other surfaces. Require evidence on precision, text, recovery and input before the move. Avoid funding parallel production renderers now.
 
 Expose a small framework-independent browser mount with explicit disposal and scoped callbacks. Keep host adapters responsible for resource descriptions, observation delivery, application navigation and request outcomes. The React experiment is evidence for a foreign host, with no dependence on React in the panel. I would allow a conventional UI framework for Designer panels, keep the actual drawing under one owner and leave the framework out of the SDK. A custom element or separately hosted editor can follow when a customer needs declarative integration or independent deployment. First prove a saved work can travel without Designer. Use the same Runtime to run it from a static page and inside a host.
+
+Also exercise [one hosted authoring task](architecture-review.md#embedding-a-part-or-a-whole) through the SDK. This puts revision ownership and save refusal under a real shell without requiring full Designer integration.
 
 ## What can start and what must wait
 

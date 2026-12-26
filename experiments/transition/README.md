@@ -2,6 +2,8 @@
 
 [Phase III assessment](../../docs/research/engineering-readiness.md) · [Proposed engineering milestone](../../docs/research/first-milestone.md) · [Approved directions](../../docs/research-directions.md)
 
+**Follow-up to [409ac7d](https://github.com/clinkzzzzzzzz/dsj/commit/409ac7de3ee0bad4f19b2515dc811795aaa114b8).** The [independent review trials](review/README.md) reproduce five failures or evidence gaps. The original browser loads below are sequential. The separate selection model never governed the file picker. The original delta assertion supplies an already combined value. Use the new tests for actual partial updates, overlapping loads and repeated interactions.
+
 This disposable experiment links two earlier fixtures, sends their checked meaning across a process boundary and deliberately tries an incomplete input. It uses trusted local examples. It has no equipment access, general work loader or production API.
 
 ![Reduced shaft panel in the React host. The two right meters agree on flow but read different shaft speeds.](panel.png)
