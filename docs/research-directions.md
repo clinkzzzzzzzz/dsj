@@ -43,6 +43,21 @@ On 24 December 2026, the owner accepted nine domain directions after reviewing [
 
 The [outstanding research questions](research/values-open-questions.md) describe what remains to be investigated.
 
+### Phase II behavior
+
+The owner approved all eight revised Behavior directions from [a18e202](https://github.com/clinkzzzzzzzz/dsj/commit/a18e20200fa9a1b3ff986a832d5bf7865e4a9045) in [PR #6](https://github.com/clinkzzzzzzzz/dsj/pull/6). The approval was recorded on 26 December 2026. The [initial study](research/behavior.md), [composition follow-up](research/behavior-composition-review.md) and [final investigation](research/behavior-authoring-and-cooperation.md#eight-approved-behavior-directions) preserve the evidence and corrections.
+
+1. **Reusable behavior.** Let authors build responses from simpler relationships, test them locally, replace a part and publish independently useful behavior with its own interface and revisions. A reusable behavior can have uses and activations without placement. Components supply placement. Keep simple bindings direct.
+2. **Evidence for change.** Distinguish current conditions, transitions and occurrences. Preserve the necessary grouping, multiplicity, ordering and time evidence.
+3. **History.** Make what starts, continues and ends a history discoverable. Distinguish progress from participation, visibility, availability and permission where they can diverge.
+4. **Public composition.** Publish how effects, state and interactions combine, including stages, frames, interruption and withdrawal. Check joint obligations across relevant histories and declare what happens when they cannot be met. Expose uncertainty when compatibility cannot be established.
+5. **Operational target.** Preserve the intended use and destination through activation, dispatch and feedback. Separate ending local interest from canceling an external operation. Status recovery and execution guarantees depend on the host.
+6. **Review and diagnosis.** Include relevant past causes, future consequences and reasons an eligible alternative lost, was excluded or remains unknown. Make limits on reconstruction clear. Scope recording to the task, available evidence and permissions.
+7. **Reuse and change.** Preserve or deliberately remap dependencies, timing, ownership and authority through extraction, local refactoring and upgrades. Review continuity and authority separately for live changes.
+8. **Consequential follow-ups.** For each consequential choice identify its responsible scope, coherent evidence, eligible participants, what counts as an answer, when and how the choice closes, and when further work or outward effects are allowed. Explain supersession and bound runaway consequences across delays.
+
+The [open Behavior questions](research/behavior-open-questions.md) carry forward the remaining uncertainties. These directions leave the form of behavior definitions, authoring controls, decision policies, scheduling, history storage and live migration open. They require no universal Behavior object or single conflict policy.
+
 ## Open technical decisions
 
 The Property and declaration models, DSL syntax, document format, internal representation, storage and implementation mechanisms remain open. This includes validation algorithms, scheduling strategies, constraint solving, rendering backend, execution engine, technology stack and production architecture. The [research reports](research/) and [experiments](../experiments/) provide evidence for these directions. No experimental implementation has been selected for production.

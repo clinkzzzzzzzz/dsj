@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locate · DSJ behavior experiment</title>
+<style>
+  * {box-sizing:border-box}
+  body {margin:auto;max-width:1200px;padding:38px 32px;background:#f3f5f5;color:#172f3b;
+    font:15px/1.45 system-ui,sans-serif}
+  h1,h2,p {margin:0}
+  h1 {font-size:30px;letter-spacing:-.8px;margin:5px 0}
+  h2 {font-size:17px}
+  small {font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.4px;color:#14695f}
+  header,.row {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  header {margin-bottom:26px}
+  main,.pair {display:grid;gap:16px}
+  main {grid-template-columns:minmax(0,1.6fr) minmax(335px,1fr)}
+  .pair {grid-template-columns:1fr 1fr}
+  section,aside {background:white;border:1px solid #d4dddf;border-radius:12px;padding:19px}
+  section {display:grid;gap:12px}
+  .clock {margin-top:16px;gap:7px}
+  .muted,label {color:#47606d;font-size:14px}
+  .chip {color:#16685f;background:#e3f4ee;padding:3px 8px;border-radius:5px;font-size:13px}
+  .meter {font-variant-numeric:tabular-nums;font-weight:650;color:#036659}
+  svg {display:block;background:#eef3f5;width:100%;border-radius:7px}
+  button,input,textarea {font:inherit}
+  button {font-weight:600;font-size:14px;background:white;color:#24424b;border:1px solid #bacad1;
+    border-radius:7px;padding:8px 12px;cursor:pointer}
+  .primary {background:#096a60;color:white;border-color:#096a60}
+  button:disabled {opacity:.45;cursor:default}
+  button:enabled:hover {box-shadow:inset 0 0 0 2px #5aa99f}
+  input {accent-color:#096a60}
+  input[type=number] {width:82px;border:1px solid #bacad1;border-radius:5px;padding:5px 7px;color:#153644}
+  input[type=range] {width:100%;margin:5px 0}
+  aside {display:flex;flex-direction:column;gap:13px}
+  textarea {resize:vertical;min-height:286px;flex:1;width:100%;padding:15px;background:#162e3b;color:#e7f4f5;
+    border:0;border-radius:7px;font:14px/1.55 monospace}
+  #status {margin-top:16px;min-height:24px;font-size:14px;color:#145950}
+  #status.error {color:#a53b1b}
+  @media(max-width:950px) {main {grid-template-columns:1fr}}
+  @media(max-width:610px) {.pair {grid-template-columns:1fr} body {padding:18px}}
+</style>
+<header>
+  <div><small>DSJ &nbsp; / &nbsp; Behavior research</small>
+  <h1>One fade, two drawings</h1>
+  <p class="muted">Extract the pump response, then try it on the valve. Each drawing has its own events.</p></div>
+  <button id="undo" disabled>Undo edit</button>
+</header>
+<main>
+<div>
+<div class="pair">
+<section>
+  <div class="row"><h2>P-101 · Pump</h2><span class="chip" id="pumpState"></span></div>
+  <svg viewBox="0 0 260 172" role="img" aria-label="Pump with a fading outer ring">
+    <path d="M0 85H64M148 49H260" stroke="#a4b7bf" stroke-width="22"/>
+    <path d="M76 145L95 107H165L184 145Z" fill="#536e7c"/>
+    <path d="M174 87A46 46 0 1 1 130 39H195V62H167Z" fill="#d6e1e7" stroke="#234755" stroke-width="4"/>
+    <circle cx="128" cy="85" r="36" fill="#294956"/>
+    <g transform="translate(128 85)" fill="#e4efef">
+      <path id="blade" d="M-3 -5 Q-22 -20 -4 -31 Q15 -26 4 -6Z"/>
+      <use href="#blade" transform="rotate(90)"/><use href="#blade" transform="rotate(180)"/>
+      <use href="#blade" transform="rotate(270)"/><circle r="6"/>
+    </g>
+    <circle id="halo" cx="128" cy="85" r="60" stroke="#00a087" stroke-width="7" fill="none"/>
+  </svg>
+  <div class="row"><span>Find → halo</span><output id="pumpLight" class="meter"></output></div>
+  <label><input type="checkbox" id="pumpAgain" checked> Repeat Find at 1 s</label>
+  <div class="row"><label for="pumpDuration">Duration (s)</label><input type="number" min=".25" step=".25" id="pumpDuration"></div>
+  <div class="row"><button class="primary" id="extract">Extract fade</button><button id="togglePump">Remove</button></div>
+</section>
+<section>
+  <div class="row"><h2>XV-04 · Valve</h2><span class="chip" id="valveState"></span></div>
+  <svg viewBox="0 0 260 172" role="img" aria-label="Valve with a fading underline">
+    <path d="M0 87H260" stroke="#a4b7bf" stroke-width="22"/>
+    <g stroke="#234755" stroke-width="4" stroke-linejoin="round">
+      <path d="M130 87V41 M101 34H159V44H101Z" fill="#536e7c"/>
+      <path d="M74 55L130 87L74 119Z" fill="#d6e1e7"/>
+      <path d="M186 55L130 87L186 119Z" fill="#7893a1"/>
+      <circle cx="130" cy="87" r="10" fill="#d6e1e7"/>
+    </g>
+    <path id="underline" d="M69 140H191" stroke="#00a087" stroke-linecap="round" stroke-width="8"/>
+  </svg>
+  <div class="row"><span>Locate → line</span><output id="valveLight" class="meter"></output></div>
+  <label><input type="checkbox" id="valveAgain"> Repeat Locate at 1 s</label>
+  <div class="row"><label for="valveDuration">Duration (s)</label><input type="number" min=".25" step=".25" id="valveDuration"></div>
+  <div class="row"><button id="inherit">Use default</button><button id="removeValve">Remove</button></div>
+</section>
+</div>
+<section class="clock">
+  <div class="row"><h2>Replay</h2><output class="meter" id="now"></output></div>
+  <input id="time" aria-label="Elapsed seconds" type="range" min="0" max="4" step=".25" value="1.5">
+  <p class="muted">Both events start at 0 s. Scrub to see what happens after the repeat.</p>
+</section>
+</div>
+<aside>
+  <div class="row"><h2>Reusable response</h2><button id="save">Save JSON</button></div>
+  <textarea id="source" spellcheck="false" aria-label="Response text" placeholder="Extract the local fade or paste a saved response here."></textarea>
+  <p class="muted">For a new revision, change the number and try “ignore while active” in place of “restart”. Apply it to one drawing.</p>
+  <div class="row"><button class="primary" id="adoptValve">Apply to valve</button><button id="adoptPump">Apply to pump</button></div>
+</aside>
+</main>
+<p id="status" role="status">The pump starts with a local fade. This example uses simulated inputs.</p>
+<script src="find.js"></script>
+<script>
+
+const byId = (id) => document.getElementById(id)
+  const source = byId('source'), historyOfEdits = []
+  let uses = { pump: Find.local(), valve: null }
+
+  function show(message, error = false) {
+    byId('status').textContent = message
+    byId('status').className = error ? 'error' : ''
+  }
+  function draw() {
+    const time = byId('time').valueAsNumber
+    byId('now').textContent = time.toFixed(2) + ' s'
+    for (const [key, use] of Object.entries(uses)) {
+      const events = byId(key + 'Again').checked ? [0, 1] : [0]
+      const level = use ? Find.sample(use, events, time) : 0
+      byId(key === 'pump' ? 'halo' : 'underline').setAttribute('opacity', level)
+      byId(key + 'Light').textContent = use ? (level * 100).toFixed(1) + '%' : '—'
+      byId(key + 'State').textContent = !use ? 'No fade' : use.fade ? 'Local' :
+        'r' + use.edition.revision + (use.override === undefined ? '' : ' · custom')
+      const control = byId(key + 'Duration')
+      control.disabled = byId(key + 'Again').disabled = !use
+      control.value = use ? (use.override ?? use.fade?.seconds ?? use.edition.fade.seconds) : ''
+    }
+    byId('extract').disabled = !uses.pump?.fade
+    byId('togglePump').textContent = uses.pump ? 'Remove' : 'Add fade'
+    byId('removeValve').disabled = !uses.valve
+    byId('inherit').disabled = uses.valve?.override === undefined
+    byId('undo').disabled = !historyOfEdits.length
+    for (const key of ['adoptValve', 'adoptPump', 'save']) byId(key).disabled = !source.value.trim()
+  }
+
+  // Each explicit adoption takes a private copy. The text can then be revised
+  // without changing either use. Only the single field on the left is overridden.
+  function editionForUse() {
+    const edition = JSON.parse(source.value)
+    const fields = (e) => JSON.stringify(e, ['name', 'revision', 'trigger', 'result', 'requires',
+      'fade', 'seconds', 'power', 'repeat'])
+    for (const use of Object.values(uses)) {
+      if (use?.edition && use.edition.revision === edition.revision &&
+          fields(use.edition) !== fields(edition))
+        throw Error('This revision is in use. Give the revised text a new number.')
+    }
+    return edition
+  }
+  function edit(action) {
+    const before = { ...uses }
+    const previousText = source.value
+    try {
+      const message = action()
+      historyOfEdits.push({ before, previousText, afterText: source.value })
+      show(message)
+    } catch (error) {
+      uses = before
+      source.value = previousText
+      show(error.message, true)
+    }
+    draw()
+  }
+  byId('undo').onclick = () => {
+    const { before, previousText, afterText } = historyOfEdits.pop()
+    uses = before
+    if (source.value === afterText) source.value = previousText
+    show('Reverted the last drawing edit.')
+    draw()
+  }
+  byId('extract').onclick = () => edit(() => {
+    if (source.value.trim()) throw Error('Save any edits and clear the response text before extracting.')
+    const edition = Find.release(uses.pump)
+    if (uses.valve?.edition) edition.revision = uses.valve.edition.revision + 1
+    uses.pump = Find.adopt(uses.pump, edition)
+    source.value = JSON.stringify(edition, null, 2)
+    return 'Extracted the fade. The pump keeps its own Find event and halo.'
+  })
+  for (const key of ['pump', 'valve']) {
+    byId(key === 'pump' ? 'adoptPump' : 'adoptValve').onclick = () => edit(() => {
+      uses[key] = Find.adopt(uses[key] ?? Find[key], editionForUse())
+      return 'Applied the text to the ' + key + ' only.'
+    })
+    byId(key + 'Duration').onchange = (e) => edit(() => {
+      uses[key] = Find.duration(uses[key], e.target.valueAsNumber)
+      return 'Changed only the ' + key + ' duration.'
+    })
+    byId(key + 'Again').onchange = draw
+  }
+  byId('togglePump').onclick = () => edit(() => {
+    uses.pump = uses.pump ? null : Find.local()
+    return uses.pump ? 'Added a local fade.' : 'Removed the pump response.'
+  })
+  byId('removeValve').onclick = () => edit(() => {
+    uses.valve = null
+    return 'Removed the valve response.'
+  })
+  byId('inherit').onclick = () => edit(() => {
+    uses.valve = Find.duration(uses.valve, undefined)
+    return 'Restored the valve’s published duration.'
+  })
+  byId('save').onclick = () => {
+    const link = document.createElement('a')
+    link.href = URL.createObjectURL(new Blob([source.value], { type: 'application/json' }))
+    link.download = 'locate.json'
+    link.click()
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000)
+    show('Saved the response text as written. Adoption checks compatibility.')
+  }
+  source.oninput = () => {
+    draw()
+    show('Editing response text. Only Apply changes a drawing.')
+  }
+  byId('time').oninput = draw
+  draw()
+</script>
+</html>

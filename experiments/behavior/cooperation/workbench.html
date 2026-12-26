@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From drawing to response · DSJ research</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0 auto; max-width:1280px; font:15px/1.42 system-ui,sans-serif; padding:22px; color:#183444; background:#f2f5f5 }
+h1,h2,p { margin:0 }
+h1 {font-size:25px;letter-spacing:-.6px}
+h2 {font-size:17px}
+header,.bar {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header { margin-bottom:18px }
+small, .hint {color:#4b6472;font-size:13px}
+main {display:grid; grid-template-columns:minmax(630px,1.5fr) minmax(370px,1fr);gap:16px;align-items:start}
+section {background:white;border:1px solid #cedbdd;border-radius:10px;padding:18px;margin-bottom:12px}
+select,button,input,textarea {color:inherit;font:inherit;border:1px solid #adbec5;border-radius:5px;background:white;padding:5px}
+button {cursor:pointer;padding:6px 11px;font-weight:600}
+button:hover, button:focus-visible {background:#e8f8f4}
+button.primary {background:#06675e;color:white;border-color:#06675e}
+button:disabled {opacity:.5;cursor:default}
+table {border-collapse:collapse;width:100%;text-align:left;margin:12px 0}
+td,th {padding:4px;border-bottom:1px solid #dee8ec}
+th {font-size:13px;font-weight:600;color:#526576}
+td select {width:100%}
+td input {width:74px}
+td button {padding:3px 9px}
+.match, .active {background:#e3f5ee}
+#checks, #reason {white-space:pre-wrap;font-size:14px;padding:10px 12px;margin:10px 0;background:#edf6f6;border-left:3px solid #08756e}
+#checks {max-height:116px;overflow:auto}
+#checks.bad, #error {background:#fff2dd;border-color:#ad5900;color:#844100}
+#time {width:100%;accent-color:#06675e}
+#frame {font:600 18px ui-monospace,monospace}
+#source {font:13px/1.45 ui-monospace,monospace;padding:10px;width:100%;margin:12px 0;height:195px}
+svg {width:100%;background:#102e41;border-radius:8px;margin-top:12px}
+svg text {font:14px system-ui;fill:#d7e8ed}
+#events select {padding:2px}
+@media(max-width:1060px) {main {display:block}section {overflow:auto}}
+</style>
+<header><h1>From drawing to response</h1><small>DSJ / Behavior research &nbsp;·&nbsp; Simulated inputs only</small></header>
+<main>
+<div>
+<section>
+<div class="bar"><h2>Build a response</h2><div>
+<button id="undo">Undo</button> <button class="primary" id="add">Add rule</button></div></div>
+<table><thead><tr><th>#</th><th>Run</th><th>Fault</th><th>Output</th><th>Action</th><th>Level</th><th>Seconds</th><th></th></tr></thead><tbody id="rules"></tbody></table>
+<p class="hint">Use * for any observation, including ? (unknown). Give each connected output one rule per case. Unconnected outputs stay at zero.</p>
+<div id="checks" role="status"></div>
+<p class="hint">Travel at 1 gives one turn or one belt pitch per second. Light at 1 gives full intensity. Approach takes the chosen time for a full scale change. Pulse alternates the chosen level and zero over one period. Unknown suspends the illustration and restarts its level from zero.</p>
+</section>
+<section>
+<div class="bar"><h2>Same rules in text</h2><button id="apply">Apply text</button></div>
+<textarea id="source" aria-label="Rules in text" spellcheck="false"></textarea>
+<p id="error" role="alert"></p>
+<p class="hint">Each row holds run, fault, output, action and its arguments. Apply or <button id="discard">Discard draft</button> before changing the table. Copy the list to try it in another window.</p>
+</section>
+</div>
+<div>
+<section>
+<div class="bar"><h2>Replay</h2><select id="drawing" aria-label="Drawing"><option>Pump</option><option>Belt</option></select><output id="frame"></output></div>
+<svg viewBox="0 0 440 148" role="img" aria-label="Simulated travel and independent light">
+<defs>
+<path id="blade" d="M-7 -8 Q-26 -39 -2 -47 Q19 -51 24 -32 Q5 -31 7 -8 Z"/>
+<clipPath id="window"><rect x="22" y="46" width="216" height="56" rx="28"/></clipPath>
+</defs>
+<g fill="#183e52" stroke="#7da1b4" stroke-width="3">
+<g id="pump"><path d="M129 42V22H234V47H143V86H20V61H129Z"/>
+<circle cx="129" cy="74" r="59"/>
+<g transform="translate(129 74)"><g id="rotor" fill="#75decb" stroke="none">
+<use href="#blade"/><use href="#blade" transform="rotate(120)"/><use href="#blade" transform="rotate(240)"/>
+<circle r="14"/><circle r="6" fill="#183e52"/><circle cy="-38" r="4" fill="#14394c"/></g></g></g>
+<g id="belt" display="none"><rect x="22" y="46" width="216" height="56" rx="28"/>
+<g clip-path="url(#window)"><path id="stripe" stroke="#75decb" stroke-width="12" d="M-30 40l24 70 M18 40l24 70 M66 40l24 70 M114 40l24 70 M162 40l24 70 M210 40l24 70"/></g></g>
+<circle cx="344" cy="62" r="23"/><circle id="lamp" cx="344" cy="62" r="18" fill="#ffb563" stroke="none"/>
+</g>
+<text id="status" x="344" y="110" text-anchor="middle"></text>
+</svg>
+<input type="range" id="time" aria-label="Replay second" min="0" max="9" step="0.125" value="0">
+<p id="inputs"></p>
+<div id="reason"></div>
+<h2>Change the observations</h2>
+<table><thead><tr><th>Seconds</th><th>Run</th><th>Fault</th></tr></thead><tbody id="events"></tbody></table>
+<p class="hint">Move the slider to replay from zero. Each row replaces both observations. A missing input stays visible even when a rule ignores it.</p>
+</section>
+</div>
+</main>
+<script src="rules.js"></script>
+<script src="workbench.js"></script>
+</html>
