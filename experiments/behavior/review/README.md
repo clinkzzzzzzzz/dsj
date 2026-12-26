@@ -1,6 +1,6 @@
 # Can another author reuse the response?
 
-[Follow-up report](../../../docs/research/behavior-composition-review.md) · [First round](../README.md) · [Proposals for review](../../../docs/research/behavior.md#decisions-for-the-owner)
+[Follow-up report](../../../docs/research/behavior-composition-review.md) · [First round](../README.md) · [Approved Behavior directions](../../../docs/research-directions.md#phase-ii-behavior)
 
 Disposable experiments with simulated events and local drawings. The text format, adoption checks and callback rules serve only these comparisons. There are no equipment connections, work-supplied scripts or production dependencies.
 

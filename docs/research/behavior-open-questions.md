@@ -1,16 +1,26 @@
 # Open questions from behavior
 
-**Phase II · Research inputs · Updated 25 December 2026**
+**Phase II · Research inputs from [PR #6](https://github.com/clinkzzzzzzzz/dsj/pull/6) · Updated 26 December 2026**
 
-[Behavior report](behavior.md) · [First follow-up](behavior-composition-review.md) · [Third investigation](behavior-authoring-and-cooperation.md) · [Current proposals](behavior-authoring-and-cooperation.md#eight-proposals-for-owner-review) · [Earlier questions](values-open-questions.md) · [Accepted directions](../research-directions.md)
+[Behavior report](behavior.md) · [First follow-up](behavior-composition-review.md) · [Final investigation](behavior-authoring-and-cooperation.md#eight-approved-behavior-directions) · [Earlier questions](values-open-questions.md) · [Approved Behavior directions](../research-directions.md#phase-ii-behavior)
 
-The examples below identify evidence that could change the proposals. They set no implementation sequence or acceptance criteria.
+The Behavior research topic is complete. The owner approved [all eight revised directions](../research-directions.md#phase-ii-behavior) from [a18e202](https://github.com/clinkzzzzzzzz/dsj/commit/a18e20200fa9a1b3ff986a832d5bf7865e4a9045). The questions from all three investigations remain available for subsequent topics. The examples set no implementation sequence or acceptance criteria.
+
+## Where uncertainty remains
+
+| Approved directions | Questions carried forward |
+|---|---|
+| 1 · Reusable behavior | [Authoring and language](#authoring-and-domain-language) covers unaided creation, control vocabulary, discovery and preservation of meaning across visual and textual edits. |
+| 2, 3 and 7 · Evidence, history and change | [Components and upgrades](#components-sharing-and-upgrades) and [runtime and time](#runtime-time-and-dependencies) cover late participation, shared history, evidence gaps, reconstruction, live migration and their costs. |
+| 4 · Public composition | [Interaction and graphics](#interaction-graphics-and-materials) covers moving targets, feedback through geometry, visibility and legibility. The [third investigation](#questions-after-the-third-investigation) also leaves open how far tools can check joint obligations across time. |
+| 5 and 8 · Operational targets and consequential choices | [Coordination across owners](#follow-up-actions-across-owners) and [host integration](#hosts-and-operations) cover decision closure, delayed work, authorization changes, feedback loss and recovery. |
+| 6 and 8 · Diagnosis and limits | [Scripts and verification](#scripts-verification-and-diagnostics) and [runtime](#runtime-time-and-dependencies) cover automatic checks, termination, enforcement, retention, access and the cost of explaining earlier causes. |
 
 ## Questions after the third investigation
 
-### Evidence that could change the domain recommendations
+### Limits of the available evidence
 
-| New evidence | Next discriminating question |
+| Evidence from the final investigation | Remaining question |
 |---|---|
 | [Competing proposals](behavior-authoring-and-cooperation.md#one-selection-two-authorized-replies) were treated differently across a delay. | Can authors distinguish a sole decision maker, an explicit race and advice from every eligible provider? Try a required adviser leaving while its substitute joins. What can close the choice when each adviser waits for the other owner's decision? |
 | [A rule split](behavior-authoring-and-cooperation.md#a-valid-edit-that-starts-the-wrong-clock) changed six histories with identical individual cases. | Can an author reliably distinguish a new activation from continuing the same fault when changing cases, extracting a helper or replacing the source? What if only intervals of observation are known? |
@@ -24,7 +34,7 @@ The examples below identify evidence that could change the proposals. They set n
 - **Host integration.** The [panel](behavior-authoring-and-cooperation.md#authoring-a-panel-that-can-close) had a surviving station and queryable receipts. Try feedback expiry, independent clocks, partial permissions and two views issuing one intent across a reconnect. Which guarantees can each host actually support?
 - **Rendering and interaction.** Compare picking the displayed surface, a stable interaction surface and a captured target under camera motion and delayed picks. Test whether uncertainty, clipping or reduced motion makes individually valid cues unreadable together.
 
-The earlier questions below remain useful. The new trials cover small examples of coordination, reopening and editing. They leave the broader product questions open.
+The earlier questions below remain useful. The final trials covered small examples of coordination, reopening and editing. They leave the broader product questions open.
 
 ## Authoring and domain language
 
@@ -46,7 +56,7 @@ The [ruler trial](behavior.md#shared-by-whom) ran with two readers and exact inc
 
 ## Follow-up actions across owners
 
-The [nested selection](behavior-composition-review.md#how-east-overwrote-west) has one selection owner. The revised trial admits at most one next selection and limits synchronous chains.
+The [nested selection](behavior-composition-review.md#how-east-overwrote-west) has one selection owner. The revised trial grouped immediate proposals and limited synchronous chains. The [delayed trials](behavior-authoring-and-cooperation.md#one-selection-two-authorized-replies) exposed the limits of both protections. Direction 8 establishes the need to identify who decides and when a choice closes. The coordination mechanism remains open.
 
 - Which participants need all occurrences, which need only the latest state and what can they read during a response? Try a selection change inside a child that simultaneously retires its parent and removes an observer in another view.
 - Can two owners each publish a coherent result and still show a mismatched label and machine when combined? Compare a shared decision, explicit dependency ordering and displaying the last coherent pair with its age.

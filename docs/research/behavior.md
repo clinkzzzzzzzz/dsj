@@ -1,12 +1,12 @@
 # Behavior in industrial graphics
 
-**Phase II · Independent research for owner review · 24 December 2026**
+**Phase II · Initial behavior investigation · 24 December 2026 · [Eight revised directions approved](../research-directions.md#phase-ii-behavior)**
 
-**Latest review · 25 December.** [Who gets to decide what happens next?](behavior-authoring-and-cooperation.md) tests delayed competition, creation from an empty rule list and changes during execution. See the [current assessment of all eight proposals](behavior-authoring-and-cooperation.md#eight-proposals-for-owner-review).
+**Research complete.** The owner approved all eight directions from [a18e202](https://github.com/clinkzzzzzzzz/dsj/commit/a18e20200fa9a1b3ff986a832d5bf7865e4a9045). The [final investigation](behavior-authoring-and-cooperation.md#eight-approved-behavior-directions) records how the conclusions changed after testing delayed competition, creation from an empty rule list and changes during execution.
 
-**First follow-up.** [What travels with a behavior?](behavior-composition-review.md) tests independent publication, overlapping effects and nested selection. It corrects a limitation of the annotation experiment. The [eight proposals below](#decisions-for-the-owner) preserve the conclusions after the first two investigations.
+**First follow-up.** [What travels with a behavior?](behavior-composition-review.md) tests independent publication, overlapping effects and nested selection. It corrects a limitation of the annotation experiment. The [historical table](#proposals-after-the-first-two-investigations) preserves the conclusions reached at that point.
 
-[Product Vision](../product-vision.md) · [Accepted directions](../research-directions.md) · [Reproduce the experiments](../../experiments/behavior/README.md) · [Decisions for the owner](#decisions-for-the-owner) · [Open questions](behavior-open-questions.md)
+[Product Vision](../product-vision.md) · [Accepted directions](../research-directions.md) · [Reproduce the experiments](../../experiments/behavior/README.md) · [Open questions](behavior-open-questions.md)
 
 [Inspection belt](#the-mark-that-came-back) · [Alternatives](#how-much-model-do-we-need) · [Authoring](#from-a-drawing-to-a-reusable-response) · [Composition](#a-second-author-arrives) · [Time and events](#when-does-a-change-count) · [Lifetime](#which-history-survives) · [Operations](#from-a-press-to-external-feedback) · [Verification](#what-can-we-explain-and-verify)
 
@@ -24,7 +24,7 @@ A pump slows its illustrative rotation during a trip. At three seconds the trip 
 - [Phase I and component composition](../research-directions.md) give us the authored Document, shared declaration and publication semantics, placeable components, explicit public capabilities and independent histories unless sharing is intentional. A scene is an entry role.
 - [The nine values directions](../research-directions.md#phase-ii-values-properties-bindings-and-dependencies) cover common inspection, separate permissions, simple supply and public composition, one-way bindings, dependency distinctions, observation evidence, quantities and precision, reversible edits and verification across callers.
 
-I found **no conflict** with these decisions. The [component study](component-composition.md#which-identities-matter) traced a placement through nested uses. The [values study](values-properties-bindings-dependencies.md#dependencies-without-choosing-an-evaluator) traced possible and actual reads. This report investigates [what #5 left open](values-open-questions.md#behavior) when an earlier read, event or intervention still matters. All new proposals await owner review.
+I found **no conflict** with these decisions. The [component study](component-composition.md#which-identities-matter) traced a placement through nested uses. The [values study](values-properties-bindings-dependencies.md#dependencies-without-choosing-an-evaluator) traced possible and actual reads. This report investigates [what #5 left open](values-open-questions.md#behavior) when an earlier read, event or intervention still matters.
 
 ### How I tested the idea
 
@@ -321,9 +321,9 @@ Use the same scenarios across preview, standalone and embedded execution with eq
 
 The ability to rebuild a drawing does not imply the ability to reconstruct an interaction. Binding all state to a renderer, retaining all history indefinitely and making every property carry an execution lifecycle each impose costs the examples do not justify.
 
-## Decisions for the owner
+## Proposals after the first two investigations
 
-**Proposals after the first follow-up.** The [follow-up](behavior-composition-review.md) revises 1 and 4 and adds 7 and 8. The [third investigation](behavior-authoring-and-cooperation.md#eight-proposals-for-owner-review) reassesses every row, including a correction to 8. Each proposal remains open for owner review. The previously approved directions stand unchanged.
+**Historical wording.** The [first follow-up](behavior-composition-review.md) revised 1 and 4 and added 7 and 8. The third investigation retained 2 and 5, amended 1, 3, 4, 6 and 7, and replaced the broad wording of 8 after the [delayed selection counterexample](behavior-authoring-and-cooperation.md#one-selection-two-authorized-replies). The [approved directions](../research-directions.md#phase-ii-behavior) supersede this table.
 
 | Proposed direction | Reason to adopt | Cost or limit |
 |---|---|---|
@@ -336,4 +336,4 @@ The ability to rebuild a drawing does not imply the ability to reconstruct an in
 | 7. Preserve or deliberately remap captured relationships, dependencies, timing, ownership and authority on extraction, adoption and upgrade. | A repeat rule changed eight of sixteen histories without changing the interface. | Some responses must stay local until a suitable capability is available. |
 | 8. Give consequential follow-ups a responsible owner, coherent observations, explicit rights and a policy for conflicts and runaway chains. | An obsolete cause can initiate valid-looking work. Queuing alone can leave mixed observations. | Delivery and interruption promises vary. No global execution strategy or rollback guarantee follows. |
 
-**Leave open** the surface vocabulary, declaration forms, Document layout, execution engine, clock and scheduling mechanisms, storage, migration, rendering and host protocols. The [follow-up questions](behavior-open-questions.md) identify tests likely to change these recommendations. The strongest remaining uncertainties concern what ordinary authors can predict, what hosts can guarantee and which explanations can be provided affordably.
+**Implementation choices remain open.** These include the surface vocabulary, declaration forms, Document layout, execution engine, clock and scheduling mechanisms, storage, migration, rendering and host protocols. The [follow-up questions](behavior-open-questions.md) preserve uncertainties about what ordinary authors can predict, what hosts can guarantee and which explanations can be provided affordably.

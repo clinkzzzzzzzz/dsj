@@ -1,12 +1,12 @@
 # What travels with a behavior?
 
-**Phase II · Independent follow-up for [PR #6](https://github.com/clinkzzzzzzzz/dsj/pull/6) · 24 December 2026 · For owner review**
+**Phase II · First follow-up for [PR #6](https://github.com/clinkzzzzzzzz/dsj/pull/6) · 24 December 2026 · [Eight revised directions approved](../research-directions.md#phase-ii-behavior)**
 
-[Initial investigation](behavior.md) · [Accepted directions](../research-directions.md) · [Try the experiments](../../experiments/behavior/review/README.md) · [Decisions for the owner](behavior.md#decisions-for-the-owner) · [Open questions](behavior-open-questions.md)
+[Initial investigation](behavior.md) · [Try the experiments](../../experiments/behavior/review/README.md) · [Final investigation](behavior-authoring-and-cooperation.md) · [Open questions](behavior-open-questions.md)
 
 [Domain boundary](#what-an-author-can-own) · [Extract and publish](#from-one-pump-to-another-project) · [Composition](#five-authors-move-one-point) · [Nested selection](#how-east-overwrote-west) · [Implications](#what-the-product-needs-to-preserve)
 
-**Subsequent investigation · 25 December.** [Who gets to decide what happens next?](behavior-authoring-and-cooperation.md) extends the authoring and composition trials. The competing proposal result below holds during synchronous notification. [Delayed proposals](behavior-authoring-and-cooperation.md#one-selection-two-authorized-replies) can instead select different targets without a diagnostic. See the [reassessed proposals](behavior-authoring-and-cooperation.md#eight-proposals-for-owner-review).
+**Subsequent investigation · 25 December.** [Who gets to decide what happens next?](behavior-authoring-and-cooperation.md) extends the authoring and composition trials. The competing proposal result below holds during synchronous notification. [Delayed proposals](behavior-authoring-and-cooperation.md#one-selection-two-authorized-replies) can instead select different targets without a diagnostic. The [approved revision of direction 8](behavior-authoring-and-cooperation.md#eight-approved-behavior-directions) accounts for this correction.
 
 ## What changed
 
@@ -14,7 +14,7 @@
 
 **I also withdraw the implication that the original annotation example was sufficient evidence of independent composition.** The reviewer's nested selection produced west's manual with east's label. The result depended on which provider was registered first. I reproduced it on [the submitted commit](https://github.com/clinkzzzzzzzz/dsj/blob/a5343cb9045597a9f475cae0e52b53fb877e5531/experiments/behavior/events.test.mjs#L47-L73). The fixture protected individual replies while leaving a partly processed selection free to start more work. Even a corrected final picture can hide differences in which providers ran and what they saw.
 
-The [Product Vision](../product-vision.md) and the owner-approved component and values directions still fit. What follows distinguishes observations, examples and proposals. The [updated decision table](behavior.md#decisions-for-the-owner) brings both rounds together. No new direction has been accepted.
+The [Product Vision](../product-vision.md) and the owner-approved component and values directions still fit. What follows distinguishes observations, examples and proposals. The [historical table](behavior.md#proposals-after-the-first-two-investigations) records the proposals from the first two rounds. The owner approved the subsequent revisions in [a18e202](https://github.com/clinkzzzzzzzz/dsj/commit/a18e20200fa9a1b3ff986a832d5bf7865e4a9045).
 
 ## What an author can own
 
@@ -209,8 +209,8 @@ Giving the lookup a way to propose a selection **only while that lookup is curre
 
 An explanation of the wrong label should be able to say *east started manual, manual proposed west, west invalidated east, then an east label tried to start*. An explanation of the wrong redirect needs the originating lookup, its retirement and the authority used to start south. A list of current property values supplies neither answer. Recording everything indefinitely would go beyond the evidence and the product's responsibilities.
 
-### Scope of the recommendation
+### Scope of the first follow-up
 
-I would strengthen [directions 1 and 4 and add 7 and 8](behavior.md#decisions-for-the-owner) for owner consideration. Keep the earlier proposals on time, history, operational targets and inspection, including their limits. The follow-up supplies a reason to support behavior as independently authored content, to preserve its meaning during extraction and upgrades, and to specify how responses can cause further responses. It gives no reason to make every behavior placeable, make every rule public or turn every computed property into a stateful use.
+This investigation [strengthened 1 and 4 and added 7 and 8](behavior.md#proposals-after-the-first-two-investigations), retaining the earlier proposals on time, history, operational targets and inspection, including their limits. The follow-up supplies a reason to support behavior as independently authored content, to preserve its meaning during extraction and upgrades, and to specify how responses can cause further responses. It gives no reason to make every behavior placeable, make every rule public or turn every computed property into a stateful use.
 
 The hardest remaining tests involve actual authors, a third-party library with transitive dependencies, mixed permissions, and coordination between multiple independent owners. The [remaining questions](behavior-open-questions.md) include failure cases the single-owner experiment cannot resolve. None of the probes evaluates production performance, provider isolation or a live industrial system.

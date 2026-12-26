@@ -1,6 +1,6 @@
 # What does the next input reveal?
 
-[Behavior report](../../docs/research/behavior.md) · [Owner review](../../docs/research/behavior.md#decisions-for-the-owner) · [Open questions](../../docs/research/behavior-open-questions.md)
+[Behavior report](../../docs/research/behavior.md) · [Approved Behavior directions](../../docs/research-directions.md#phase-ii-behavior) · [Open questions](../../docs/research/behavior-open-questions.md)
 
 These disposable probes compare histories, decisions and observable results. The examples use invented requirements, existing station fixtures and local callbacks. They neither connect to equipment nor implement a general behavior engine.
 

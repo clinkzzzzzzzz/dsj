@@ -1,6 +1,6 @@
 # From an empty drawing to several live responses
 
-[Research and assessment](../../../docs/research/behavior-authoring-and-cooperation.md) · [Owner decisions](../../../docs/research/behavior-authoring-and-cooperation.md#eight-proposals-for-owner-review) · [Previous experiments](../review/README.md)
+[Final investigation](../../../docs/research/behavior-authoring-and-cooperation.md) · [Approved Behavior directions](../../../docs/research-directions.md#phase-ii-behavior) · [Previous experiments](../review/README.md)
 
 Disposable comparisons for PR #6. All sources are simulated. No plant connection, command sender or production code is involved. The table, test policies, timing arithmetic and example interfaces are local to the experiments.
 
