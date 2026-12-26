@@ -2,6 +2,8 @@
 
 20 December 2026 · Independent research for owner review
 
+**Historical Phase I study.** For the current project context see the [research index](../../README.md), [approved directions](../research-directions.md) and [Phase III engineering proposal](engineering-readiness.md).
+
 **Domain language research** · [A language for declaring a working picture](domain-language.md) · [Compare three sources and replay the edits](../../experiments/language/README.md)
 
 **Authoring research** · [What an author saves when a pump moves](authoring.md) · [Candidate documents and editing trials](../../experiments/authoring/README.md)
