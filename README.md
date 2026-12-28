@@ -2,15 +2,42 @@
 
 DSJ connects data with visual expression. The [Product Vision](docs/product-vision.md) describes a development kit for authoring, reusing and running interactive industrial graphics.
 
-**Phase III is complete. DSJ is ready for Phase IV — Formal Product Engineering.** The owner approved the [four architectural decisions](docs/research-directions.md#phase-iii-decisions), [initial technology direction](docs/research-directions.md#approved-initial-technology) and [five-step milestone](docs/research/first-milestone.md) from [PR #7](https://github.com/clinkzzzzzzzz/dsj/pull/7). The repository currently contains research and disposable experiments. Product implementation and acceptance are ahead.
+**Phase IV · Step 1 — One Moving Mark** is ready to try. Construct a Document in TypeScript, edit and reopen its `.dsj` source, prepare a Work and run it with simulated data in Node or a desktop browser. This first vocabulary covers one directed mark and a rotation driven by a named speed input. No device, Designer or external service is required.
 
-## Start with One Moving Mark
+## Run the example
 
-In [Phase IV, Step 1](docs/research/first-milestone.md#step-1--one-moving-mark), create one rotating mark in the SDK without prior text. Emit and reopen the source, check it, prepare and validate the Work, then run the same timed inputs through the Runtime from the CLI and a browser. Check the angles against an independent calculation and show useful failures for a wrong unit, incomplete observation and missing program.
+Use Node.js **22.23.1** ([.nvmrc](.nvmrc)) and npm **10.9.8** from the repository root. With nvm, `nvm install` selects the pinned Node version. Use `npm install --global npm@10.9.8` if your npm version differs.
 
-The [next steps](docs/research/first-milestone.md#order-of-work) add reuse and simulated inputs, visual and text editing, host integration and independent handoff. The aim is for another author to change the [four-pump station](docs/product-vision.md#5-a-scenario-for-reviewing-the-vision) and for a developer to run the revised Work without rebuilding a compatible host or Runtime. An independently authored tank and an unfamiliar non-equipment work test whether the same tools serve other tasks.
+```sh
+npm ci
+npm run dev
+```
 
-Deliver working capabilities in reviewable changes with automated tests and documented behavior. Use the [product acceptance checks](docs/research/first-milestone.md#acceptance-checks) as each capability arrives. Some research tests pass by reproducing failures. Keep the examples as evidence and build the product independently of `experiments/`.
+Open [the local viewer](http://127.0.0.1:4173/). Press Play if reduced motion is enabled. Choose **0 s**, **1 s**, **2 s**, **3 s** and expect **0°, 60°, 60°, 30°**. At 2 s the reverse reading has just arrived. The next second takes the mark back to 30°. **Inspect Work** shows the exact delivery loaded by this viewer.
+
+![DSJ Runtime paused at 2 s with the mark at 60 degrees and a reverse input of −300 rpm](docs/images/one-moving-mark.png)
+
+## Build, replay and verify
+
+```sh
+npm run build
+npm run --silent dsj -- run build/site/mark.work.json examples/trace.json
+npx playwright install --only-shell chromium
+npm run check
+```
+
+`npm run check` runs formatting checks, the strict build and the Node and real Chromium tests. Linux CI uses `npx playwright install --with-deps --only-shell chromium` to install browser system dependencies as well. Use `npm start` to serve the current build on loopback. Stop the server with Ctrl+C.
+
+[Follow the Step 1 guide](docs/one-moving-mark.md) to create a project, change a literal and a binding, deliver the revision without rebuilding the viewer, reproduce failures and inspect test evidence.
+
+- [SDK example](examples/create.ts) · [Editable project](examples/rotor.dsj) · [Revision](examples/revise.ts) · [Observation trace](examples/trace.json)
+- [Product code](packages/dsj/src) · [Browser host](demo) · [Tests](tests) · [Continuous checks](.github/workflows/check.yml)
+
+## What comes next
+
+The [approved sequence](docs/research/first-milestone.md#order-of-work) continues with shared definitions and inputs, the editing loop, embedded use and intent, then independent handoff. Repeated components, Designer, partial streams, file replacement within a session and host operations are future work. The SDK and formats remain provisional. This simulation makes no site or equipment-control claims.
+
+The owner concluded Phases I–III with [PR #7](https://github.com/clinkzzzzzzzz/dsj/pull/7). The historical reports and disposable experiments remain separate. Some of their tests deliberately reproduce failures. The product build and tests use their own examples and have no dependency on `experiments/`.
 
 ## Decisions and research evidence
 
