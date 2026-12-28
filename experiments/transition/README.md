@@ -1,6 +1,8 @@
 # Can the host stay installed when the work changes?
 
-[Phase III assessment](../../docs/research/engineering-readiness.md) · [Proposed engineering milestone](../../docs/research/first-milestone.md) · [Approved directions](../../docs/research-directions.md)
+[Phase III assessment](../../docs/research/engineering-readiness.md) · [Approved engineering milestone](../../docs/research/first-milestone.md) · [Approved decisions](../../docs/research-directions.md#phase-iii-decisions)
+
+**Phase III is complete.** The owner approved the revised engineering direction. These fixtures remain disposable. The [later closure failure](review/README.md#close-during-a-file-read) shows how the observer count can return to zero and then rise again. The [product checks](../../docs/research/first-milestone.md#recheck-the-review-failures-in-the-product) require verification through the actual Phase IV integrations.
 
 **Follow-up to [409ac7d](https://github.com/clinkzzzzzzzz/dsj/commit/409ac7de3ee0bad4f19b2515dc811795aaa114b8).** The [independent review trials](review/README.md) reproduce five failures or evidence gaps. The original browser loads below are sequential. The separate selection model never governed the file picker. The original delta assertion supplies an already combined value. Use the new tests for actual partial updates, overlapping loads and repeated interactions.
 

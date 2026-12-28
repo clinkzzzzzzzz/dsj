@@ -1,6 +1,8 @@
 # DSJ research directions
 
-The approved [Product Vision](product-vision.md) remains unchanged.
+The approved [Product Vision](product-vision.md) remains unchanged. It sets the product commitments. The accepted Phase I and II directions below describe what authors, developers and operators should be able to rely on.
+
+**Phase III is complete.** Go to the [four approved decisions](#phase-iii-decisions), [initial technology](#approved-initial-technology), [first engineering milestone](#first-engineering-milestone) or [open technical decisions](#open-technical-decisions).
 
 ## Accepted directions
 
@@ -58,6 +60,47 @@ The owner approved all eight revised Behavior directions from [a18e202](https://
 
 The [open Behavior questions](research/behavior-open-questions.md) carry forward the remaining uncertainties. These directions leave the form of behavior definitions, authoring controls, decision policies, scheduling, history storage and live migration open. They require no universal Behavior object or single conflict policy.
 
+## Phase III decisions
+
+On 28 December 2026 the owner concluded Phase III and approved scoped **Phase IV — Formal Product Engineering**. The approval covers the four revised decisions, initial technology direction and five-step milestone in [PR #7](https://github.com/clinkzzzzzzzz/dsj/pull/7) at [`82ff7c1251524bfef8085f3900a9536b237482ec`](https://github.com/clinkzzzzzzzz/dsj/commit/82ff7c1251524bfef8085f3900a9536b237482ec).
+
+The [original proposal](https://github.com/clinkzzzzzzzz/dsj/commit/409ac7de3ee0bad4f19b2515dc811795aaa114b8) is historical. The [reassessment](research/architecture-review.md) and [review discussion](https://github.com/clinkzzzzzzzz/dsj/pull/7#issuecomment-8092519608) explain the changes to decisions 1–3 and the limits of decision 4. The [readiness report](research/engineering-readiness.md) gives the rationale and alternatives. Approval establishes the following boundaries for engineering. Product acceptance still requires evidence from the integrated tools.
+
+### 1. Initial engineering milestone
+
+Deliver editable industrial graphics on desktop browsers. Another author must be able to create, modify and diagnose a work, and another developer must be able to build, deliver and integrate it using the documented capabilities. Demonstrate [the four-pump station and independently authored tank](research/first-milestone.md#the-demonstration). Once the tools exist, have another author choose a small unfamiliar non-equipment work. Include a hosted binding edit and two simulated observation contracts, one with read-only snapshots and one with ordered partial updates. Demonstrate updates by delivering the revised Work alone to unchanged compatible hosts.
+
+### 2. Authoring, Document and Work delivery
+
+- An editable **project revision** can span source files, resources and pinned dependencies. Preserve relevant source associations, comments, expressions and unrelated content. Check the revision, intended semantic target and affected associations for edits and inverses. Refuse blind replay of stale changes. Recheck and publish affected definitions, references, files and callers together.
+- **Document** represents the authored meaning. The SDK must support construction, inspection, modification and validation without Designer or prior text. Emitting project source and reopening it must preserve that meaning.
+- **Work** is the independently rebuildable delivery for a selected entry. Within installed Runtime and host capabilities, a developer can update the Work alone. Check the actual content, dependencies, required capabilities and supported semantics at admission. The [delivery trials](research/architecture-review.md#2-how-independently-a-work-can-evolve) show why a declaration alone is insufficient.
+
+### 3. Operations and Runtime
+
+Use controlled examples, simulated catalogs, observations, requests and feedback. The host owns the application, permissions, execution of operations and integration with external systems. External systems retain equipment authority. Validate a candidate before retiring the existing authorized view. Make restart explicit and show the actual state and recovery options if activation fails.
+
+Distinguish the active view, pending load, current inspection and each submitted operation. Correlate results with the responsible choice and lifetime, including errors and status updates. Retire obsolete callbacks and release resources on closure, replacement or loss of authority. Identify who reconstructs each observation baseline and interprets partial updates. Make unavailable evidence visible. [These checks](research/first-milestone.md#recheck-the-review-failures-in-the-product) use simulation. Live operations, arbitrary exchanged executable code, seamless migration and uninterrupted replacement are outside this milestone.
+
+### 4. Initial graphics direction
+
+Start with editable planar graphics using SVG and HTML provisionally. Keep authored geometry, transforms, visual relationships, interaction intent, expected hits, component identity, histories and operational targets meaningful across replacement of temporary display objects. Preserve room for other renderers, advanced effects, GPU acceleration, spatial views and mixed 2D/3D work. The [graphics evidence](research/architecture-review.md#4-svg-and-what-could-survive-a-change) leaves the permanent backend open.
+
+### Approved initial technology
+
+- Use strict TypeScript and ES modules in one repository and npm workspace, with a reproducible toolchain and locked dependencies. Use Node.js for the CLI and engineering tools.
+- Use a dedicated declarative domain language. Share semantic capabilities across Designer, SDK, CLI, Runtime and external authoring tools where appropriate. Keep the SDK and browser Runtime integration framework-independent. Support DOM-independent checking and headless execution.
+- Deliver versioned, structured Work using checked operations supported by the installed Runtime. Begin browser drawing and interaction with SVG and HTML.
+- Automate checks of semantic behavior, engineering correctness and browser integration. Compare with independent expectations as well as across tools.
+
+These are [starting choices](research/engineering-readiness.md#technical-starting-point). Practical evidence can justify changing them within the approved boundaries.
+
+### First engineering milestone
+
+The owner approved [the five objectives, dependencies and review checkpoints](research/first-milestone.md#order-of-work). Begin with **One Moving Mark**, then develop **Shared Definition and Inputs**, **Editing Loop**, **Embedded Use and Intent** and **Independent Handoff**. The [acceptance checks](research/first-milestone.md#acceptance-checks) apply to the product. Some [research checks](../experiments/transition/review/README.md) pass precisely when a failure occurs.
+
 ## Open technical decisions
 
-The Property and declaration models, DSL syntax, document format, internal representation, storage and implementation mechanisms remain open. This includes validation algorithms, scheduling strategies, constraint solving, rendering backend, execution engine, technology stack and production architecture. The [research reports](research/) and [experiments](../experiments/) provide evidence for these directions. No experimental implementation has been selected for production.
+Engineers can refine the design, divide work into reviewable changes and investigate specific uncertainties as they arise. Public APIs and packages, Property and declaration models, grammar, parsing, internal and stored representations, project and Work formats, validation and execution algorithms, scheduling, constraint solving, UI frameworks, rendering backends and optimizations remain open. No experiment is approved as production code. There is no long-term public compatibility guarantee.
+
+Bring changes to the Product Vision, accepted domain commitments, approved boundaries or milestone objectives back to the owner. Ordinary implementation refinements within them need no new approval. The [open-question map](research/first-milestone.md#where-outstanding-questions-go) connects earlier research to engineering checks. [Wider commitments](research/engineering-readiness.md#what-can-start-and-what-must-wait) need evidence specific to the claim.

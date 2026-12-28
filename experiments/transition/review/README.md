@@ -1,6 +1,6 @@
 # What the successful station handoff missed
 
-[Architecture review](../../../docs/research/architecture-review.md) · [Original handoff](../README.md) · [Engineering checks](../../../docs/research/first-milestone.md#acceptance-checks)
+[Architecture review](../../../docs/research/architecture-review.md) · [Original handoff](../README.md) · [Approved decisions](../../../docs/research-directions.md#phase-iii-decisions) · [Product checks](../../../docs/research/first-milestone.md#recheck-the-review-failures-in-the-product)
 
 **These checks pass when the failures reproduce.** They characterize [409ac7d](https://github.com/clinkzzzzzzzz/dsj/commit/409ac7de3ee0bad4f19b2515dc811795aaa114b8). The only change to the existing driver is an optional call after its normal checks on each host. The tested [panel](../panel.mjs), [projector](../projection.mjs), [preparation](../handoff.mjs), earlier tests and host bundles are unchanged. The added cases run in fresh pages served by the same driver. No devices, production code or exchanged executable extensions are involved.
 
@@ -27,6 +27,25 @@ Use your Chromium path or omit the export for an installed Playwright browser. T
 | [Incomplete work](hosts.mjs) | Remove only `TreatmentPlant.east.rightSpeed` from the program list. Confirm a new generation before the first sample. | Both hosts accepted the file. The first evaluation threw `TypeError: Cannot read properties of undefined (reading 'get')`. Zero controls and one observer remained. Explicit reloading restored the panel. |
 | [Undo](changes.test.mjs) | Move east from 20 to 44. Reorder east and west with their north and south bindings, leaving `[44,20]` in place. Use the earlier inverse. | The checker accepts west at 20 and east at 460. The original inverse works on the original edit. |
 | [Three histories](streams.test.mjs) | Feed the complete selector at seconds 0 and 2. At second 1 supply true, null or no field directly. Test both the old replay and the data projection. | The middle reading is 600, unknown or 1010 rpm. Final readings agree at 600 rpm, with illustrated angles 120°, 60° and 161°. These are display angles, never physical position. |
+
+### Close during a file read
+
+The owner reproduced this further failure on [`82ff7c1`](https://github.com/clinkzzzzzzzz/dsj/commit/82ff7c1251524bfef8085f3900a9536b237482ec). During Phase III finalization a separate run on Linux with Chromium 156.0.8078.47 confirmed all four cases below. It used the unchanged host bundles and a temporary variant of the [review driver](hosts.mjs). The standard `--review` command above covers the earlier cases only.
+
+To repeat, use a fresh page for each host and candidate. In a temporary copy of the review, replace the trial loop and subsequent cases with this sequence using its existing helpers.
+
+1. Run `await load('Start', current)` and `await check(600)`. Confirm four pump controls and one active observer.
+2. Run `await hold(old)` for a supported candidate or `await hold(unsupported)` for the rejection case. The file input has started reading A and its text is waiting to be returned.
+3. Run `await page.evaluate(() => window.trial.unmount())`. Verify `(await state()).observers` and `await page.locator('button').count()` are both zero.
+4. Release A with `await finish(expected)` using the observed status in the table as `expected`. Check the observer count again. If it returned to one, send a sample with `await check(1010)`. Inspect the controls and status, then close the page.
+
+| Host and late candidate | Observed status | Result after closure |
+|---|---|---|
+| Plain HTML, supported | `A.json` | Reopened with one observer. Four controls reappeared on the next sample. |
+| React, supported | `Previous panel retained · Cannot update an unmounted root.` | Stayed unmounted with zero observers, but published an obsolete error. |
+| Both hosts, unsupported | `Previous panel retained · Unsupported panel requirements` | Zero observers and no controls. Neither host had a panel to retain. |
+
+These strings identify the failure. In the [integrated product](../../../docs/research/first-milestone.md#recheck-the-review-failures-in-the-product), obsolete successes and failures must leave the closed view, its status, resources and any later mount alone.
 
 ## Additional contrasts
 

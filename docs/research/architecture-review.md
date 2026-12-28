@@ -1,10 +1,12 @@
 # Independent review of engineering readiness
 
-**Phase III · Follow-up to [409ac7d](https://github.com/clinkzzzzzzzz/dsj/commit/409ac7de3ee0bad4f19b2515dc811795aaa114b8) · Proposals for owner review**
+**Phase III complete · Independent review of [409ac7d](https://github.com/clinkzzzzzzzz/dsj/commit/409ac7de3ee0bad4f19b2515dc811795aaa114b8) · Revised direction approved 28 December 2026**
 
-[Decision brief](engineering-readiness.md#decisions-requested-from-the-owner) · [Revised milestone](first-milestone.md) · [Reproduce the trials](../../experiments/transition/review/README.md) · [Approved directions](../research-directions.md)
+[Readiness report](engineering-readiness.md#approved-architectural-decisions) · [Approved milestone](first-milestone.md) · [Reproduce the trials](../../experiments/transition/review/README.md) · [Approved decisions](../research-directions.md#phase-iii-decisions)
 
-**Begin scoped engineering after approval.** The review changes what I would require of the first build. In particular, a working checker, a passing scheduling model and a working panel can still fail together. Exercise the decisions at the real editing, loading, observation and input boundaries from the first changes. No result here requires changing the Product Vision or reopening an approved domain direction.
+The owner approved the revised direction in [PR #7](https://github.com/clinkzzzzzzzz/dsj/pull/7) at [`82ff7c1`](https://github.com/clinkzzzzzzzz/dsj/commit/82ff7c1251524bfef8085f3900a9536b237482ec). The five checks and six numbered assessments below preserve the review's reasoning and proposed solutions. The [closure finding](#closure-during-an-outstanding-read) came from the owner's subsequent review of that revision.
+
+**Ready for scoped engineering.** A working checker, a passing scheduling model and a working panel can still fail together. Exercise the decisions at the real editing, loading, observation and input boundaries from the first changes. No result here requires changing the Product Vision or reopening an approved domain direction.
 
 ## Five checks against the reviewed revision
 
@@ -19,6 +21,16 @@ I reproduced all five observations with the original fixtures. The [browser driv
 | [Partial input](../../experiments/transition/review/streams.test.mjs) | Retained, explicitly unavailable and directly omitted selectors produced 120°, 60° and 161° respectively at second 2. All ended at 600 rpm in both evaluators. | **Evidence correction.** My original spread expression tested an already assembled observation. It said nothing about acquiring, maintaining or losing a baseline. |
 
 The first three errors happen in trusted local examples. Restricting the origin of a work would leave them intact. Conversely, these are failures of disposable fixtures. A different source language, renderer or scripting engine would still face each decision below.
+
+## Closure during an outstanding read
+
+The owner reproduced a sixth failure on `82ff7c1`. Load a functioning work, delay the next file read, close and unmount the view, confirm zero observers, then let the read complete. The [reproduction notes](../../experiments/transition/review/README.md#close-during-a-file-read) include the separate finalization replay.
+
+- Plain HTML reopened the view. One observer became active and four pump controls returned on the next sample.
+- React stayed unmounted, but the obsolete attempt changed the status and reported “Cannot update an unmounted root.”
+- With an unsupported candidate, both hosts claimed the previous panel had been retained when no panel remained.
+
+The newest choice can still be obsolete. Closing revokes its ability to install, acquire resources or publish status, including errors. The [Step 2 and 4 checks](first-milestone.md#recheck-the-review-failures-in-the-product) verify the view and resources again after completion and across remount. This extends the evidence for the existing closure requirement.
 
 ## 1. Source and Document
 
@@ -129,6 +141,15 @@ Success would support a controlled handoff, portable composition within the test
 
 ## Readiness after review
 
-**No further general research phase or additional owner gate is warranted.** The [four decisions](engineering-readiness.md#decisions-requested-from-the-owner) cover the needed scope. The first engineering change can join SDK construction, source checking, one moving mark, input validation and independent replay expectations. Follow the [revised sequence](first-milestone.md#order-of-work). Budget for source preservation, activation diagnostics and cross-surface input tests from the beginning. Retrofitting these after authors depend on positional edits, incidental ordering or DOM identity would threaten existing works.
+**No further general research phase or additional owner gate is warranted.** The [four decisions](../research-directions.md#phase-iii-decisions) cover the needed scope. The first engineering change can join SDK construction, source checking, one moving mark, input validation and independent replay expectations. Follow the [approved sequence](first-milestone.md#order-of-work). Budget for source preservation, activation diagnostics and cross-surface input tests from the beginning. Retrofitting these after authors depend on positional edits, incidental ordering or DOM identity would threaten existing works.
 
 Failures block the affected promise. An unsafe inverse blocks that edit. Missing capabilities block the requested work. Uncertain evidence blocks the dependent assertion or action. A missing real site contract blocks a deployment claim. None prevents engineering against controlled, declared inputs. Product acceptance, real operations, broad compatibility, full Designer embedding and permanent graphics choices still require their own evidence.
+
+## Verification at Phase III completion
+
+On 28 December 2026 the unchanged experiments ran from a clean export with locked dependencies, Node 22.23.1, npm 10.9.8 and Chromium 156.0.8078.47 on Linux.
+
+- All 103 Node tests passed across transition (9 original and 12 review), Behavior (52), values (24) and water (6). The four composition probes, authoring and language suites and archived water checks also passed.
+- Chromium ran both handoff hosts, the review trials, the SVG/Canvas comparison and four earlier browser exercises. The shaft panel and two Behavior screenshots matched the archived images byte for byte. The [separate closure replay](../../experiments/transition/review/README.md#close-during-a-file-read) reproduced the failures in both hosts.
+
+Some checks pass when a defect appears. These results preserve research evidence under controlled inputs. They establish no product acceptance, deployment support, usability or performance guarantee.

@@ -2,6 +2,8 @@
 
 **21 December 2026 · Architecture research for PR #1**
 
+**Historical Phase I recommendation.** The compositor comparison below informs future choices. [Phase III approved SVG and HTML](../research-directions.md#4-initial-graphics-direction) for the initial planar milestone. The spatial examples remain evidence for later work.
+
 [Product Vision](../product-vision.md) · [Technical plan](technical-plan.md) · [Earlier station study](graphics.md) · [Evidence and protocol](water-evidence.md) · [Run both works](../../experiments/water/README.md)
 
 **DSJ connects data with visual expression.** At five seconds the pump loses both flow and shaft telemetry. The plant diagram takes away the moving bands, marks the instruments and withholds the derived total. In the cutaway, the streamlines disappear, the shaft holds and the pressure reading remains. At six seconds the same numeric zero seen before the outage is valid again. This is a more demanding design test than making the rotor turn.

@@ -1,10 +1,10 @@
 # First engineering milestone · Hand off an editable station
 
-**Phase III · Proposed engineering plan · 26 December 2026 · Pending owner approval**
+**Phase IV — Formal Product Engineering · First milestone approved by the owner on 28 December 2026**
 
-[Readiness and architecture](engineering-readiness.md) · [Owner's scenario](../product-vision.md#5-a-scenario-for-reviewing-the-vision) · [Accepted directions](../research-directions.md) · [Evidence](../../experiments/transition/README.md)
+[Start with Step 1](#step-1--one-moving-mark) · [Five checkpoints](#order-of-work) · [Acceptance checks](#acceptance-checks) · [Outstanding questions](#where-outstanding-questions-go) · [Owner's scenario](../product-vision.md#5-a-scenario-for-reviewing-the-vision)
 
-Revised after the [independent review](architecture-review.md). The [original proposal](https://github.com/clinkzzzzzzzz/dsj/blob/409ac7de3ee0bad4f19b2515dc811795aaa114b8/docs/research/first-milestone.md) and [failure reproductions](../../experiments/transition/review/README.md) explain why several checks now have to run through the actual tools.
+The [Phase III decision record](../research-directions.md#phase-iii-decisions) adopts the [26 December revision](https://github.com/clinkzzzzzzzz/dsj/blob/82ff7c1251524bfef8085f3900a9536b237482ec/docs/research/first-milestone.md) of [PR #7](https://github.com/clinkzzzzzzzz/dsj/pull/7). The [independent review](architecture-review.md) explains what changed from the [original proposal](https://github.com/clinkzzzzzzzz/dsj/blob/409ac7de3ee0bad4f19b2515dc811795aaa114b8/docs/research/first-milestone.md). The later [failure on closure during a read](../../experiments/transition/review/README.md#close-during-a-file-read) illustrates the existing closure requirement.
 
 **Finish when a second engineer can change and deliver a work without changing DSJ or its host.** The result is a small usable authoring, simulation and integration kit. A person should be able to use it to review a proposed station and its data connections before equipment exists. A developer should be able to put that same station inside an application.
 
@@ -24,19 +24,30 @@ The combination is intentional. A renderer gallery would miss source loss. A com
 
 ## Order of work
 
+These five steps are approved engineering objectives and review checkpoints. Choose the implementation, task breakdown and PR sizes as the work develops. Use small, reviewable changes across the milestone. Document how to run each capability and what its checks demonstrate.
+
 Start with one repository, one install and test entry point, a pinned toolchain and continuous checks. Keep production imports out of `experiments/` and dependencies on the probes out of the product. Copy useful observations into product-owned tests with their assumptions. Give every step an executable user action. Keep the product usable between changes.
 
 | Order and dependency | Smallest coherent change | Exit evidence |
 |---|---|---|
-| **1 · One moving mark** after approval | Create a Document in the SDK without text, emit a minimal project, reopen and check it. Include a named speed input, geometry and a rotation relationship. Prepare, validate and replay it with supplied time in the CLI and a browser. | Change a literal and a binding and see the same outcomes. Locate a wrong unit in source. Check expected angles, an incomplete full sample and a missing program before adding features. |
-| **2 · Shared definition and inputs** after 1 | Add scoped placements, public inputs, defaults, entry selection and per-use motion. Reach four pumps. Try read-only complete snapshots and an adapter receiving raw partial updates. Load work from a real file control. | Inspect the source and occurrence behind each read. Compare both streams across loss and recovery. Exercise overlapping loads, rejection and explicit restart before expanding the editor. |
-| **3 · Editing loop** starts with 1, completes on 2 | Put direct creation, drag, inspection, source view, preview and undo over shared edits. Add anchors, one curve, clipping, a reusable indication and two simultaneous cues. Exercise an external rewrite and a public rename. | Preserve unrelated source. Check the combined project from disk. Refuse a stale inverse. Test two independent views and moved hit targets against known geometry. |
-| **4 · Embedded use and intent** starts with 2, uses 3 for final review | Embed the work in a foreign shell. In a separate authoring context, let that shell inspect and propose a binding edit via the SDK. Exercise drafts, simulated acceptance and rejection, feedback and disposal. | Use both observation contracts. Respect host save refusal and read-only use. Inject startup failure, changed capabilities, retargeting and late replies within and across sessions. Check effects and resource release. |
-| **5 · Independent handoff** after 3 and 4 | Give the project and task to someone who did not build the example. Have a developer integrate it using only the documented boundary. Run the tank and unfamiliar task on the same installed product. | Record edits, help, diagnosis, scripts and unsupported tasks. Fix silent misrouting or data loss and rerun. Report limitations with the build. |
+| **1 · One Moving Mark** | Create a Document in the SDK without text, emit a minimal project, reopen and check it. Include a named speed input, geometry and a rotation relationship. Prepare, validate and replay it with supplied time in the CLI and a browser. | Change a literal and a binding. Check the intended result in both tools. Locate a wrong unit in source. Check expected angles, an incomplete full sample and a missing program before adding features. |
+| **2 · Shared Definition and Inputs** after 1 | Add scoped, nested placements, public inputs, defaults, entry selection and per-use motion. Reach four pumps. Try read-only complete snapshots and an adapter receiving raw partial updates. Load work from a real file control. | Inspect the source and occurrence behind each read. Compare both streams across loss and recovery. Exercise overlapping loads, rejection, closure during a read and explicit restart before expanding the editor. |
+| **3 · Editing Loop** starts with 1, completes on 2 | Put direct creation, drag, inspection, source view, preview and undo over shared edits. Add anchors, one curve, clipping, a reusable indication and two simultaneous cues. Exercise an external rewrite and a public rename. | Preserve unrelated source. Check the combined project from disk. Refuse a stale inverse. Test two independent views and moved hit targets against known geometry. |
+| **4 · Embedded Use and Intent** starts with 2, uses 3 for final review | Embed the work in a foreign shell. In a separate authoring context, let that shell inspect and propose a binding edit via the SDK. Exercise drafts, simulated acceptance and rejection, feedback and disposal. | Use both observation contracts. Respect host save refusal and read-only use. Inject startup failure, changed capabilities, retargeting and late replies within and across sessions. Check effects and resource release. |
+| **5 · Independent Handoff** after 3 and 4 | Give the project and task to someone who did not build the example. Have a developer integrate it using only the documented boundary. Run the tank and unfamiliar task on the same installed product. | Record edits, help, diagnosis, scripts and unsupported tasks. Fix silent misrouting or data loss and rerun. Report limitations with the build. |
 
-**First engineering change.** Put the SDK-created source, an explicit expected-angle test, a neutral check result with file and range, and a browser mount on the same review. Compare creation in memory with parsing that source. The first trace needs just one input. Add the full selector trace in step 2. Avoid creating a package for every noun. An empty module skeleton or a demo whose displayed readings come from handwritten host formulas would not meet step 1.
+### Step 1 · One Moving Mark
+
+Use the [approved starting technology](../research-directions.md#approved-initial-technology). The first engineering change should let a reviewer follow one mark from creation to motion.
+
+1. Construct, inspect and validate a Document in memory. Emit source and reopen it without Designer. Compare the checked geometry, input, units and rotation relationship. Modify a literal and a binding and verify the intended changes survive reopening.
+2. Prepare a Work, validate the delivered content and run it with supplied time through the same Runtime from the CLI without a DOM and in a browser mount. Check the visible rotation as well as the computed values. Host code supplies inputs and time, leaving the rotation calculation to the work.
+3. Use independently calculated expectations. For example, under the [illustrative rate below](#one-calculation-independent-of-either-evaluator), supply 600, 0 and −300 rpm at seconds 0, 1 and 2. From zero degrees expect 60°, 60° and 30° at seconds 1, 2 and 3. One input suffices here. Add the full selector trace in Step 2.
+4. Report a wrong unit with a tool-independent diagnostic including file and range. Omit a required input in a complete sample and require rejection or visible uncertainty. Remove a required program from the delivered Work and require rejection before execution. Automate these cases alongside the successful path.
 
 ### Working boundaries for contributors
+
+These responsibilities help check the workflow. Engineers can choose the internal models and module boundaries.
 
 | Area | Owns | Dependency rule |
 |---|---|---|
@@ -49,7 +60,7 @@ Start with local, explicitly referenced project files and one experimental work 
 
 ## Acceptance checks
 
-These are proposed pass criteria for the product. Existing experiments supply inputs and counterexamples. Passing their tests is insufficient to accept the milestone.
+These are approved criteria for future product acceptance. Existing experiments supply inputs and counterexamples. Passing their tests is insufficient to accept the milestone.
 
 ### One calculation independent of either evaluator
 
@@ -70,16 +81,17 @@ Repeat with sparse paints, branch reordering and no paints until the end. Inspec
 
 ### Recheck the review failures in the product
 
-The [research tests](../../experiments/transition/review/README.md) assert what went wrong. Write product tests for the expected outcomes here. Exercise the real tools, equivalent host entry points and public status displays. A separate policy model can help generate schedules.
+The [first five reproductions](architecture-review.md#five-checks-against-the-reviewed-revision) and the [later closure failure](architecture-review.md#closure-during-an-outstanding-read) are evidence of defects in disposable fixtures. Some [research tests](../../experiments/transition/review/README.md) assert what went wrong. Product tests must demonstrate the outcomes below through actual editing, loading, observation and host integration, including public status displays and resource counts. A separate policy model can help generate schedules.
 
 | Step | Input or failure | Product pass criterion |
 |---|---|---|
-| 1–2 · Delivery | Remove a required program, duplicate its target, introduce an unsupported operation in a dormant arm or omit a referenced resource. Try a missing mandatory interaction. | Refuse before retiring the authorized view. Identify the failure and the active revision. Validate the actual content even when declarations look compatible. A deliberate failure after teardown instead reports stopped or unavailable and permits a clean reload. |
-| 2 · Partial observations | Start without a baseline. Inject a gap, loss, a late packet, quality-only changes, reconnect and A → B → A. Send raw deltas to the designated reconstruction owner. | Compare with independent full observations. At second 2 in the [three histories](../../experiments/transition/review/streams.test.mjs), require 120° for legitimately retained input, 60° for explicit loss, and rejection or visible uncertainty for an incomplete snapshot. Never accept the spurious 161°. |
-| 2 and 4 · Replacement | Select A, then B. Complete B first with success and failure separately. Return a late A success or error. Exercise all six orders of three choices and close during a read. | Only the newest explicit attempt can change work or status. On its rejection keep the preexisting authorized view and show the rejection. No late attempt can reopen a closed view. |
-| 3 · Editing | Reorder east and west with identical bytes at the old coordinate. Add a caller during a public rename spanning a library and a client. Simulate failure saving the second file. | Refuse the old inverse. Verify the intended station and association on a new edit. Replan or refuse the rename. Only a complete project can be published. Preserve a recoverable prior revision. |
+| 1–2 · [Work admission](architecture-review.md#admission-and-restart) | Remove a required program, duplicate its target, break a reference, introduce an unsupported operation in a dormant arm or omit a required resource or interaction. Try a startup failure after teardown. | Check actual content even when declarations look compatible. Reject an invalid candidate before retiring the authorized view. Identify the failure and active revision. Release candidate resources. If restart fails after teardown, show stopped or unavailable and permit a clean reload. |
+| 2 · [Partial observations](architecture-review.md#who-owns-a-baseline) | Send raw deltas to the designated reconstruction owner. Start without a baseline. Inject a gap, explicit loss, a late packet, quality-only changes, reconnect and A → B → A. | Require valid evidence for recovery. Compare with independent full observations. The [three experimental histories](../../experiments/transition/review/streams.test.mjs) ended at 600 rpm. At second 2 require 120° for legitimately retained input, 60° for explicit loss, and rejection or visible uncertainty for an incomplete snapshot. Never accept the spurious 161°. |
+| 2 and 4 · [Overlapping loads](../../experiments/transition/review/hosts.mjs) | Select A, then B. Complete B first with success and rejection separately. Return a late A success or error. Exercise all six completion orders of three choices. | Only the newest explicit attempt can publish work or status. If B is rejected, retain the prior authorized view and B's diagnostic. A stays obsolete. Release any resources A acquired without disturbing the active view. |
+| 2 and 4 · [Closure during a read](../../experiments/transition/review/README.md#close-during-a-file-read) | In standalone and embedded hosts, hold a file read, close and unmount, verify zero observers for that view, then release the read. Cover a valid file, an unsupported candidate and a read error. Repeat across a fresh mount. | No late attempt can reopen a closed view, update an unmounted root, publish a success, error or retention claim, or affect a new mount. Check that no controls return, no new resources are acquired and any outstanding handles are released. Verify cleanup again after completion. |
+| 3 · [Editing and undo](architecture-review.md#1-source-and-document) | Reorder east and west with identical bytes at the old coordinate. Change a dependency or add a caller during a public rename spanning a library and a client. Simulate failure saving the second file. | Refuse blind replay of stale edits and inverses. Verify the intended station and association on a new edit. Replan or refuse the rename. Only a complete checked project can be published. Preserve a recoverable prior revision. |
 | 3–4 · Views | Mount two views with overlapping local names, distinct clips and input permissions. Move the parent, remove a sibling and reload the drawing surface. | Check expected hits, explicitly inactive overlays, focus and keyboard action. The sibling cannot change another view's picks, draft, subscriptions or history. Use independent point expectations, without requiring another production renderer. |
-| 4 · Feedback | Select east then west, then revisit east. Deliver older inspection replies last. Also issue two independently tracked simulated requests and reverse their responses. | The current inspector remains tied to the newest selection. Each request retains its own outcome regardless of which inspector is visible. Revoke a permission before dispatch and confirm zero sends. |
+| 4 · [Feedback within one session](architecture-review.md#which-response-belongs-here) | Select east then west, then revisit east. Deliver older inspection replies last. Also issue two independently tracked simulated requests and reverse their responses. | Only the current selection occurrence and request may update the inspector. Preserve each submitted operation's correlated outcome in its own history regardless of which inspector is visible. Revoke a permission before dispatch and confirm zero sends. |
 
 Use a read-only snapshot profile and an ordered update profile with simulated requests. Preserve equivalent readings where both provide equivalent evidence. The first profile must explain a disabled optional action or reject a required one. In the second, change the mapping or permission during use and retire the old authority. In the hosted editing exercise, refuse a stale save without overwriting the project. Keep authoring privileges out of the display-only mount.
 
@@ -100,7 +112,7 @@ Save the exact project, selected versions, host capabilities, input trace, expec
 
 ## Where outstanding questions go
 
-The [values questions](values-open-questions.md) and [behavior questions](behavior-open-questions.md) remain the detailed records. The earlier studies also raise language, trust, graphics and component questions. This table assigns the next useful evidence and the decision it would change. No new approval is inferred.
+The [values questions](values-open-questions.md) and [behavior questions](behavior-open-questions.md) remain the detailed records. The earlier studies also raise language, trust, graphics and component questions. This table connects them to engineering checks and identifies when more evidence would change a decision. The last column and [later exercises](#what-follows-a-successful-handoff) describe possible extensions beyond this milestone.
 
 | Work area | Answer during engineering | Continue or reopen when |
 |---|---|---|

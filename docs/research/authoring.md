@@ -1,6 +1,8 @@
 # What an author saves when a pump moves
 
-**Authoring model and document architecture · Research for owner review · 22 December 2026**
+**Historical Phase I authoring comparison · 22 December 2026**
+
+The [language study](domain-language.md) revised the structured-record preference below. See the [approved project, Document and Work boundaries](../research-directions.md#2-authoring-document-and-work-delivery) for the current direction. The examples define no production format.
 
 [Product Vision](../product-vision.md) · [Technical plan](technical-plan.md) · [Station study](graphics.md) · [Water works](water.md) · [Visual evidence](water-evidence.md) · [Run the editing trials](../../experiments/authoring/README.md)
 

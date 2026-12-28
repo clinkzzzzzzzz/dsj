@@ -1,6 +1,8 @@
 # A language for declaring a working picture
 
-**Domain language and authoring experience · 22 December 2026 · Research for owner review**
+**Historical Phase I language comparison · 22 December 2026**
+
+The [Phase I directions](../research-directions.md#phase-i) and [approved initial technology](../research-directions.md#approved-initial-technology) establish the dedicated declarative language direction. The candidate grammars and parser strategies here remain experimental.
 
 [Product Vision](../product-vision.md) · [Previous authoring comparison](authoring.md) · [Read and edit the examples](../../experiments/language/README.md) · [JSONC](../../experiments/language/water.jsonc) · [Object language](../../experiments/language/water.dsj) · [Wiring table](../../experiments/language/water.yaml)
 
