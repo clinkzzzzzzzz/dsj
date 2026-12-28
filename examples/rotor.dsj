@@ -1,0 +1,10 @@
+input shaft: rpm
+input reserve: rpm
+
+mark rotor {
+  pivot (200, 200)
+  tip (200, 78)
+  width 14
+}
+
+rotate rotor from 0 deg at shaft * 0.1 deg/s/rpm

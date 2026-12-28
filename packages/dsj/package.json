@@ -1,0 +1,12 @@
+{
+  "name": "@dsj/kit",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./dist/sdk.js",
+    "./runtime": "./dist/runtime.js",
+    "./svg": "./dist/svg.js"
+  },
+  "bin": { "dsj": "./bin/dsj.js" }
+}

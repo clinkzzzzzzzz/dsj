@@ -1,0 +1,8 @@
+{
+  "samples": [
+    { "at": 0, "values": { "shaft": 600, "reserve": 150 } },
+    { "at": 1, "values": { "shaft": 0, "reserve": 300 } },
+    { "at": 2, "values": { "shaft": -300, "reserve": -150 } }
+  ],
+  "end": 3
+}
