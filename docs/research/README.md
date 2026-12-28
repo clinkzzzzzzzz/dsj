@@ -1,12 +1,14 @@
 # DSJ technology selection and architecture feasibility
 
-20 December 2026 · Independent research for owner review
+20 December 2026 · Independent technology study
+
+**Historical Phase I study.** The recommendations and validation order below record the original investigation. For current project status see the [project overview](../../README.md), [approved Phase III decisions](../research-directions.md#phase-iii-decisions) and [Phase IV engineering sequence](first-milestone.md#order-of-work).
 
 **Domain language research** · [A language for declaring a working picture](domain-language.md) · [Compare three sources and replay the edits](../../experiments/language/README.md)
 
 **Authoring research** · [What an author saves when a pump moves](authoring.md) · [Candidate documents and editing trials](../../experiments/authoring/README.md)
 
-**Latest graphics review** · [Two water works and the revised recommendation](water.md) · [Visual comparisons and measurements](water-evidence.md) · [Run the experiments](../../experiments/water/README.md)
+**Phase I graphics review** · [Two water works and the revised recommendation](water.md) · [Visual comparisons and measurements](water-evidence.md) · [Run the experiments](../../experiments/water/README.md)
 
 ## 1. Decision brief
 
@@ -301,6 +303,8 @@ These are invitations to test specific uncertainties. No repository structure, d
 4. **Resolve execution policy.** Compare generated JS and fixed operations for the same small corpus under actual host headers. Include missing values, decimal thresholds, conditional reads and cyclic definitions. Test malformed or over-budget scripts separately. If no trusted code channel exists, keep portable works inert until isolation is demonstrated.
 5. **Prove composition and delivery.** Run the four-pump counterexample, independent source startup failures, late callbacks, no-read static art, same-value recovery and change-of-library export through CLI, Designer, standalone and a foreign framework host. Check cleanup and revision conflicts. Reject a path that only works with the original Designer inventory.
 6. **Only after owner authorization**, deliver a small end-to-end vector and text kit, then reusable behaviors, additional editing tools, richer effects and optional 3D according to measured demand. Preserve the same examples as regression tests.
+
+**Subsequent decision.** The owner authorized the [scoped engineering milestone](../research-directions.md#first-engineering-milestone). The broader possibilities in this Phase I sequence remain research context.
 
 ### Questions for the owner
 

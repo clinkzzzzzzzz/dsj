@@ -2,6 +2,8 @@
 
 **Graphics, authoring and data-driven behavior · Independent research for PR #1**
 
+**Historical Phase I recommendation.** The [water study](water.md) revisited the scene-engine proposal. The [approved planar starting point](../research-directions.md#4-initial-graphics-direction) uses SVG and HTML provisionally. The depth and material trials below inform future graphics decisions.
+
 [Owner-approved Product Vision](../product-vision.md) · [Overall technical plan](technical-plan.md) · [Measurements and reproduction](graphics-evidence.md) · [First study](README.md)
 
 ## Decision in brief

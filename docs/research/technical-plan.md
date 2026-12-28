@@ -1,6 +1,6 @@
 # DSJ as a complete development kit
 
-**Technical planning and architectural exploration · Owner review**
+**Historical Phase I technical plan.** The [Phase III decisions](../research-directions.md#phase-iii-decisions) and [approved engineering sequence](first-milestone.md#order-of-work) supersede the proposed research sequence and working preferences below. The comparisons remain useful when revisiting a choice.
 
 The [owner-approved Product Vision](../product-vision.md) establishes product direction. This plan explores implementation choices. The [initial study](README.md) and [experimental record](evidence.md) preserve earlier evidence. Their recommendations remain hypotheses. The [station study](graphics.md) follows the data-to-graphics relationship through editing, execution and selection.
 

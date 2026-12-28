@@ -1,0 +1,26 @@
+// Alternate work. Reuse the imposed entry name, no Train or pump.
+component Slot {
+  input blocked: bool
+  input full: bool
+  Text message {
+    at: [0, 0]
+    text <- choose(blocked, 'HOLD', choose(full, 'COLLECT', 'WAIT'))
+    missing: "?"
+  }
+}
+
+work TreatmentPlant {
+  input beltStopped: bool
+  input upperFull: bool
+  input lowerFull: bool
+  Slot upper {
+    at: [10, 30]
+    blocked <- beltStopped
+    full <- upperFull
+  }
+  Slot lower {
+    at: [10, 60]
+    blocked <- beltStopped
+    full <- lowerFull
+  }
+}

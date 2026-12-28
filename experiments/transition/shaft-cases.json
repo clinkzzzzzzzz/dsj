@@ -1,0 +1,10 @@
+[
+  { "second": 0, "backup": false, "mainRpm": 600,  "spareRpm": 600,  "source": "middle.rpm", "shownRpm": 600,  "degrees": 0 },
+  { "second": 1, "backup": true,  "mainRpm": 600,  "spareRpm": 600,  "source": "south.rpm",  "shownRpm": 600,  "degrees": 60 },
+  { "second": 2, "backup": true,  "mainRpm": 600,  "spareRpm": 0,    "source": "south.rpm",  "shownRpm": 0,    "degrees": 120 },
+  { "second": 3, "backup": true,  "mainRpm": 600,  "spareRpm": null, "source": "south.rpm",  "shownRpm": null, "degrees": 120 },
+  { "second": 4, "backup": true,  "mainRpm": 600,  "spareRpm": 0,    "source": "south.rpm",  "shownRpm": 0,    "degrees": 120 },
+  { "second": 5, "backup": true,  "mainRpm": 600,  "spareRpm": -300, "source": "south.rpm",  "shownRpm": -300, "degrees": 120 },
+  { "second": 6, "backup": null,  "mainRpm": 600,  "spareRpm": -300, "source": null,         "shownRpm": null, "degrees": 90 },
+  { "second": 7, "backup": false, "mainRpm": 600,  "spareRpm": -300, "source": "middle.rpm", "shownRpm": 600,  "degrees": 90 }
+]
