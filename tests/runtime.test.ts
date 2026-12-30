@@ -72,6 +72,37 @@ test("state and admitted meaning are isolated per run, with no wrapping of accum
   assert.equal(b.frame(10).degrees, -60);
 });
 
+test("decimal intervals retain their length near the time and angle limits", () => {
+  const work = delivery();
+  work.programs[0].degreesPerSecondPerRpm = 1_000_000;
+  const values = { shaft: 1_000_000, reserve: 0 };
+  // At this rate a microsecond adds 1,000,000° and a millisecond reaches the limit.
+  const sample = { at: 999999.999, values };
+  const run = replay(work, { samples: [sample], end: 1_000_000 });
+  assert.equal(run.at(999999.999001).degrees, 1_000_000);
+  assert.equal(run.at(1_000_000).degrees, 1_000_000_000);
+  const split = replay(work, {
+    samples: [sample, { at: 999999.999001, values: { ...values, shaft: -1_000_000 } }],
+    end: 1_000_000,
+  });
+  assert.equal(split.frames[1]!.degrees, 1_000_000);
+  assert.equal(split.at(1_000_000).degrees, -998_000_000);
+
+  const live = new Runtime(work);
+  live.observe({ at: 0, values });
+  assert.equal(live.frame(0.0000005).degrees, 500_000);
+  assert.equal(live.frame(0.001).degrees, 1_000_000_000);
+  rejects("ANGLE_RANGE", () => live.frame(0.001001));
+});
+
+test("zero time and stopped motion have the same sign in memory and in JSON", () => {
+  const work = delivery();
+  work.programs[0].degreesPerSecondPerRpm = -0.1;
+  const run = replay(work, { samples: [{ at: -0, values: { shaft: 0, reserve: 1 } }], end: 1 });
+  assert.equal(run.frames[0]!.degreesPerSecond, 0);
+  assert.deepEqual(run.frames, JSON.parse(JSON.stringify(run.frames)));
+});
+
 test("explicit loss is unknown and holds the angle until recovery", () => {
   const runtime = new Runtime(delivery());
   runtime.observe(trace.samples[0]);

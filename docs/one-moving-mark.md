@@ -117,7 +117,9 @@ console.log(runtime.frame(0.5))
 NODE
 ```
 
-Expect 30° with the original Work. The controlled format uses finite JavaScript numbers. Source literals and [Work and trace JSON](../packages/dsj/src/json.ts) use decimal notation with up to six fractional digits. File readers reject duplicate members and unsupported precision before using decoded numbers. A host supplying already-decoded objects owns information lost during decoding. Geometry, initial angle, gain and readings are bounded by ±1,000,000. Time spans 0–1,000,000 s. Projected angles outside ±1,000,000,000° are rejected. The Runtime retains turns and the renderer wraps the display. The example table uses exact integer expectations. Other calculations use binary floating point and the demo rounds angles to tenths.
+Expect 30° with the original Work. The controlled format uses finite JavaScript numbers. Source literals and [Work and trace JSON](../packages/dsj/src/json.ts) use decimal notation with up to six fractional digits. File readers reject duplicate members and unsupported precision before using decoded numbers. A host supplying already-decoded objects owns information lost during decoding. Geometry, initial angle, gain and readings are bounded by ±1,000,000. Time spans 0–1,000,000 s. Projected angles outside ±1,000,000,000° are rejected.
+
+When both times are representable in whole microseconds, the Runtime subtracts integer microseconds. For example, 999999.999 s to 1000000 s lasts exactly one millisecond. Finer host clocks keep their supplied resolution. Rates and accumulated angles use binary floating point, so fractional results can still have rounding error. The example table uses exact integer expectations. Zero has the same meaning for either sign, including when a negative gain multiplies zero rpm. The Runtime retains turns, the renderer wraps the display and the demo rounds angles to tenths.
 
 ## Review evidence and limits
 
