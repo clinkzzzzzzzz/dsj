@@ -150,6 +150,27 @@ test("wrong units point to the complete offending token with a half-open range",
   );
 });
 
+test("the input limit points to the first excess declaration", () => {
+  const prefix = Array.from({ length: 62 }, (_, i) => `input aux${i}: rpm\n`).join("");
+  const full = prefix + text;
+  assert.equal(openProject({ file, text: full }).document.inputs.length, 64);
+  const over = full.replace("input reserve", "input extra: rpm\ninput reserve");
+  const offset = over.indexOf("input reserve");
+  assert.throws(
+    () => openProject({ file, text: over }),
+    (error: unknown) => {
+      assert(error instanceof DsjError);
+      assert.equal(error.diagnostic.code, "INPUTS");
+      assert.deepEqual(error.diagnostic.source, {
+        file,
+        start: { line: 65, column: 1, offset },
+        end: { line: 65, column: 6, offset: offset + 5 },
+      });
+      return true;
+    },
+  );
+});
+
 test("reject unsound quantities, unresolved names, duplicates, unsupported syntax and trailing content", () => {
   for (const [before, after, code] of [
     ["from 0 deg", "from10 deg", "SYNTAX"],

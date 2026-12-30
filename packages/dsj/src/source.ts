@@ -95,7 +95,10 @@ export function openProject({ file, text }: Source): Project {
     const inputs: { name: string; unit: string }[] = [];
     locations.inputs = range(current.start, current.end);
     while (current.value === "input") {
-      if (inputs.length === 64) fail("INPUTS", "inputs", "At most 64 inputs are supported.");
+      if (inputs.length === 64) {
+        locations.inputs = range(current.start, current.end);
+        fail("INPUTS", "inputs", "At most 64 inputs are supported.");
+      }
       take();
       const path = `inputs[${inputs.length}]`;
       const name = word(path + ".name");
