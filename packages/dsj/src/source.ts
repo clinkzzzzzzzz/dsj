@@ -144,7 +144,11 @@ export function planEdit(base: Source, edit: RotationEdit) {
   const project = openProject(base);
   const intended = editRotation(project.document, edit);
   const { start, end } = project.locations["rotation." + edit.field]!;
+  const before = project.text.slice(0, start.offset);
   const replacement = String(intended.rotation[edit.field]);
+  // A minus can delimit a number in `from-5deg`. Without it, the scanner
+  // would consume the new digits as part of the preceding word.
+  const separator = /\w$/.test(before) && /^\d/.test(replacement) ? " " : "";
   return (current: Source): Project => {
     if (current.file !== project.file || current.text !== project.text) {
       fail(
@@ -153,7 +157,7 @@ export function planEdit(base: Source, edit: RotationEdit) {
         `Reopen '${project.file}' and review the rotation of '${project.document.mark.name}' before editing.`,
       );
     }
-    const text = project.text.slice(0, start.offset) + replacement + project.text.slice(end.offset);
+    const text = before + separator + replacement + project.text.slice(end.offset);
     const updated = openProject({ file: project.file, text });
     if (emit(updated.document) !== emit(intended)) {
       fail("EDIT_MISMATCH", "rotation", "Reopening the patch changed the intended meaning.");

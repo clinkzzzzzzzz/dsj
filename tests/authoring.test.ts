@@ -75,6 +75,49 @@ test("a literal edit and a rebind each change the intended relationship and noth
   );
 });
 
+test("editing an initial angle keeps the keyword separate and preserves surrounding text", () => {
+  for (const [before, value, after] of [
+    ["from-5 deg", 10, "from 10 deg"],
+    ["from-5deg", 0, "from 0deg"],
+    ["from-0.000000deg", -0, "from 0deg"],
+    ["from-01.250deg", 0.000001, "from 0.000001deg"],
+    ["from-5deg", -12.5, "from-12.5deg"],
+    ["from -5 deg", 10, "from 10 deg"],
+    ["from// angle\r\n-5// unit\r\ndeg", 10, "from// angle\r\n10// unit\r\ndeg"],
+  ] as const) {
+    const original = "// 🛠 from-5 deg\r\n" + text.replace("from 0 deg", before);
+    const project = openProject({ file, text: original });
+    const edit = { field: "initial", value } as const;
+    const apply = planEdit(project, edit);
+    const changed = apply(project);
+    assert.equal(changed.text, "// 🛠 from-5 deg\r\n" + text.replace("from 0 deg", after));
+    assert.deepEqual(openProject(changed).document, editRotation(project.document, edit));
+    const range = changed.locations["rotation.initial"]!;
+    assert.equal(changed.text.slice(range.start.offset, range.end.offset), String(value));
+    rejects("STALE_EDIT", () => apply(changed));
+  }
+});
+
+test("compact rotation edits compose on the reopened ranges through preparation and replay", () => {
+  const original = text.replace(
+    "from 0 deg at shaft * 0.1 deg/s/rpm",
+    "from-5deg at shaft*-0.1deg/s/rpm",
+  );
+  const project = openProject({ file, text: original });
+  const tilted = planEdit(project, { field: "initial", value: 10 })(project);
+  const faster = planEdit(tilted, { field: "gain", value: 0.2 })(tilted);
+  const rebound = planEdit(faster, { field: "input", value: "reserve" })(faster);
+  assert.equal(
+    rebound.text,
+    original.replace("from-5deg at shaft*-0.1", "from 10deg at reserve*0.2"),
+  );
+  const work = prepare(openProject(rebound).document);
+  assert.deepEqual(
+    replay(work, trace).frames.map((frame) => frame.degrees),
+    [10, 40, 100, 70],
+  );
+});
+
 test("a still-valid token at the old location cannot authorize an edit", () => {
   const apply = planEdit({ file, text }, { field: "initial", value: -60 });
   const renamed = text.replaceAll("rotor", "wheel");
@@ -109,6 +152,7 @@ test("wrong units point to the complete offending token with a half-open range",
 
 test("reject unsound quantities, unresolved names, duplicates, unsupported syntax and trailing content", () => {
   for (const [before, after, code] of [
+    ["from 0 deg", "from10 deg", "SYNTAX"],
     ["0 deg", "0 rad", "UNIT"],
     ["deg/s/rpm", "deg/s/Hz", "UNIT"],
     ["0.1", "0.123456700000000001", "PRECISION"],

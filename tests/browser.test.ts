@@ -3,6 +3,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } f
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
+import { planEdit } from "@dsj/kit";
 import type { Frame } from "@dsj/kit/runtime";
 import { context } from "esbuild";
 import { chromium, type Page } from "playwright";
@@ -68,8 +69,11 @@ test("delivered Work in Chromium", async (t) => {
   const evidence = "build/evidence";
   mkdirSync(evidence, { recursive: true });
 
+  const compact = { file, text: text.replace("from 0 deg", "from-5deg") };
+  const tilted = planEdit(compact, { field: "initial", value: 30 })(compact);
   for (const [name, source, expected] of [
     ["original", text, [0, 60, 60, 30]],
+    ["initial", tilted.text, [30, 90, 90, 60]],
     ["gain", text.replace("0.1", "0.2"), [0, 120, 120, 60]],
     ["rebound", execute("build/examples/revise.js", file), [0, 30, 90, 60]],
   ] as const) {
